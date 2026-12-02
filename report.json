@@ -1,15 +1,15 @@
 {
-  "ok": false,
+  "ok": true,
   "summary": {
-    "ok": false
+    "ok": true
   },
   "build": {
-    "commit": "31ddb7ee5162ca5e510b4df4705cba9c4c4a945c",
+    "commit": "5932fad9e7d238df56f5320e144905e798b1d027",
     "branch": "main",
     "dirty": false,
     "buildVersion": "{\"v\":\"1796104334\"}",
-    "startedAt": "2026-12-02T16:40:00.216Z",
-    "finishedAt": "2026-12-02T16:40:48.380Z",
+    "startedAt": "2026-12-02T16:42:51.489Z",
+    "finishedAt": "2026-12-02T16:43:40.274Z",
     "node": "v24.22.3",
     "platform": "linux"
   },
@@ -19,7 +19,7 @@
       "file": "tests/worker.test.mjs",
       "status": "pass",
       "attempt": 1,
-      "durationMs": 3177,
+      "durationMs": 1526,
       "tests": 29,
       "pass": 29,
       "fail": 0,
@@ -30,7 +30,7 @@
       "file": "tests/partner.test.mjs",
       "status": "pass",
       "attempt": 1,
-      "durationMs": 12111,
+      "durationMs": 10969,
       "tests": 40,
       "pass": 40,
       "fail": 0,
@@ -41,7 +41,7 @@
       "file": "tests/zerofriction.test.mjs",
       "status": "pass",
       "attempt": 1,
-      "durationMs": 4130,
+      "durationMs": 2548,
       "tests": 41,
       "pass": 41,
       "fail": 0,
@@ -52,7 +52,7 @@
       "file": "tests/zt.test.mjs",
       "status": "pass",
       "attempt": 1,
-      "durationMs": 7071,
+      "durationMs": 6877,
       "tests": 38,
       "pass": 38,
       "fail": 0,
@@ -63,7 +63,7 @@
       "file": "tests/geo.test.mjs",
       "status": "pass",
       "attempt": 1,
-      "durationMs": 4719,
+      "durationMs": 4675,
       "tests": 12,
       "pass": 12,
       "fail": 0,
@@ -74,7 +74,7 @@
       "file": "tests/native.test.mjs",
       "status": "pass",
       "attempt": 1,
-      "durationMs": 147,
+      "durationMs": 148,
       "tests": 6,
       "pass": 6,
       "fail": 0,
@@ -85,7 +85,7 @@
       "file": "tests/approval.test.mjs",
       "status": "pass",
       "attempt": 1,
-      "durationMs": 239,
+      "durationMs": 172,
       "tests": 10,
       "pass": 10,
       "fail": 0,
@@ -96,7 +96,7 @@
       "file": "tests/push.test.mjs",
       "status": "pass",
       "attempt": 1,
-      "durationMs": 655,
+      "durationMs": 241,
       "tests": 3,
       "pass": 3,
       "fail": 0,
@@ -107,7 +107,7 @@
       "file": "tests/guard.test.mjs",
       "status": "pass",
       "attempt": 1,
-      "durationMs": 2621,
+      "durationMs": 2089,
       "tests": 8,
       "pass": 8,
       "fail": 0,
@@ -136,7 +136,7 @@
       "expected": [
         200
       ],
-      "ms": 425
+      "ms": 268
     },
     {
       "url": "https://najda-cats.com/version.json",
@@ -145,7 +145,7 @@
       "expected": [
         200
       ],
-      "ms": 625,
+      "ms": 269,
       "version": "1796104334"
     },
     {
@@ -155,7 +155,7 @@
       "expected": [
         200
       ],
-      "ms": 641
+      "ms": 251
     },
     {
       "url": "https://staging-najda.najda-cats.workers.dev/",
@@ -164,7 +164,7 @@
       "expected": [
         200
       ],
-      "ms": 668
+      "ms": 506
     },
     {
       "url": "https://staging-najda.najda-cats.workers.dev/version.json",
@@ -173,7 +173,7 @@
       "expected": [
         200
       ],
-      "ms": 652,
+      "ms": 494,
       "version": "1796062695"
     },
     {
@@ -183,7 +183,7 @@
       "expected": [
         200
       ],
-      "ms": 438,
+      "ms": 475,
       "version": "31ddb7ee5162ca5e510b4df4705cba9c4c4a945c"
     },
     {
@@ -193,7 +193,7 @@
       "expected": [
         200
       ],
-      "ms": 1542
+      "ms": 1125
     },
     {
       "url": "https://najda-api-staging.najda-cats.workers.dev/active",
@@ -202,7 +202,7 @@
       "expected": [
         200
       ],
-      "ms": 655
+      "ms": 936
     },
     {
       "url": "https://najda-api.najda-cats.workers.dev/push/key",
@@ -211,7 +211,7 @@
       "expected": [
         200
       ],
-      "ms": 938
+      "ms": 780
     },
     {
       "url": "https://najda-cats.com/.git/config",
@@ -220,7 +220,7 @@
       "expected": [
         404
       ],
-      "ms": 637
+      "ms": 466
     },
     {
       "url": "https://najda-cats.com/site-worker.js",
@@ -229,7 +229,7 @@
       "expected": [
         404
       ],
-      "ms": 375
+      "ms": 472
     },
     {
       "url": "https://najda-cats.com/.dev.vars",
@@ -238,65 +238,11 @@
       "expected": [
         404
       ],
-      "ms": 622
+      "ms": 507
     }
   ],
-  "stagingLive": {
-    "commit": "31ddb7ee5162ca5e510b4df4705cba9c4c4a945c",
-    "official": "admin",
-    "partner": "admin"
-  },
-  "liveE2E": [
-    {
-      "id": "reporter",
-      "channel": "browser",
-      "result": "pass",
-      "ms": 6533
-    },
-    {
-      "id": "adopter",
-      "channel": "browser",
-      "result": "pass",
-      "ms": 5094
-    },
-    {
-      "id": "admin-boundary",
-      "channel": "browser",
-      "result": "pass",
-      "ms": 4415
-    },
-    {
-      "id": "volunteer",
-      "channel": "browser",
-      "result": "pass",
-      "ms": 4835
-    },
-    {
-      "id": "web-push-delivery",
-      "channel": "push",
-      "result": "fail",
-      "ms": 9277
-    },
-    {
-      "id": "official",
-      "channel": "telegram",
-      "result": "blocked",
-      "ms": 0
-    },
-    {
-      "id": "partner",
-      "channel": "telegram",
-      "result": "blocked",
-      "ms": 0
-    }
-  ],
-  "liveEvidence": [
-    "out/live/live-rescue-control.png"
-  ],
-  "defects": [
-    {
-      "kind": "رحلة حية",
-      "detail": "تسليم واستقبال Web Push"
-    }
-  ]
+  "stagingLive": null,
+  "liveE2E": [],
+  "liveEvidence": [],
+  "defects": []
 }
