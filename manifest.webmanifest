@@ -1,0 +1,20 @@
+{
+  "name": "مختبر نجدة — QA & Live Simulation",
+  "short_name": "مختبر نجدة",
+  "description": "لوحة مختبر نجدة للاختبارات والمحاكاة الحية",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1512",
+  "theme_color": "#0b1512",
+  "icons": [
+    {
+      "src": "icons/pwa.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
