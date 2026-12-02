@@ -3,6 +3,7 @@ const incomplete = document.querySelector('#qa-incomplete');
 const timeline = document.querySelector('#qa-timeline');
 const next = document.querySelector('#qa-next');
 const replay = document.querySelector('#qa-replay');
+const run = document.querySelector('#qa-run');
 const examples = {
   rescue: ['إرسال بلاغ إنقاذ', 'التحقق من الدليل والموقع', 'إنشاء بطاقة حالة', 'متطوع يستلم المهمة', 'تحديث الحالة بعد الإنقاذ'],
   adoption: ['إرسال إعلان تبنّي', 'التحقق من الصورة', 'نشر بطاقة تبنّي', 'مراجعة طلب التبنّي'],
@@ -35,10 +36,11 @@ function append(text) {
   timeline.append(item);
 }
 function advance() {
+  if (!remaining.length) return;
   append(remaining.shift());
   next.disabled = remaining.length === 0;
 }
-document.querySelector('#qa-run').addEventListener('click', () => {
+run.addEventListener('click', () => {
   const id = scenario.value;
   timeline.replaceChildren();
   append('محاكاة توضيحية في المتصفح — لا يتصل هذا السيناريو بالبيئة الحية.');
@@ -49,20 +51,36 @@ next.addEventListener('click', advance);
 replay.addEventListener('click', async () => {
   const id = scenario.value;
   replay.disabled = true;
+  run.disabled = true;
   next.disabled = true;
+  remaining = [];
   timeline.replaceChildren();
   try {
     const response = await fetch('./report.json');
     if (!response.ok) throw new Error('Report unavailable');
     const report = await response.json();
     append(`إعادة عرض ناتج CI المسجّل · ${report.build.commit.slice(0, 12)}`);
-    for (const name of suites[id]) {
+    const traces = await Promise.all(suites[id].map(async name => {
       const result = report.suites.find(suite => suite.name === name);
-      append(result ? `${name}: ${result.pass} من ${result.tests} نجح (${Math.round(result.durationMs)} ms)` : `${name}: لم تُشغّل في هذه الجولة`);
-    }
+      if (!result) return [`${name}: لم تُشغّل في هذه الجولة`];
+      const response = await fetch(`./out/traces/${name}.log`);
+      const rows = response.ok ? (await response.text()).split('\n') : [];
+      return [
+        `${name}: ${result.pass} من ${result.tests} نجح (${Math.round(result.durationMs)} ms)`,
+        ...rows.flatMap(line => {
+          const attempt = line.match(/^Attempt (\d+)$/);
+          if (attempt) return [`${name} — محاولة ${attempt[1]}`];
+          const check = line.match(/^(ok|not ok) (\d+)$/);
+          return check ? [`${name} — اختبار ${check[2]}: ${check[1] === 'ok' ? 'ناجح' : 'فشل'}`] : [];
+        }),
+      ];
+    }));
+    remaining = traces.flat();
+    advance();
   } catch {
     append('تعذّر قراءة نتائج الجولة.');
   } finally {
     replay.disabled = false;
+    run.disabled = false;
   }
 });
