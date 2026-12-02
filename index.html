@@ -23,12 +23,12 @@ ul.defects li{padding:12px 14px;border-bottom:1px solid #1c372e}ul.defects li:la
 <p class="sub">محاكاة للبوت والقروب الرسمي ومجموعات الشركاء والجغرافيا والهوية والتنبيهات، ولقطات من الموقع ببيانات اصطناعية، وفحص HTTP حي للبيئات.</p>
 <div class="grid">
   <div class="kpi"><b>سليم ✅</b><span>الحكم النهائي</span></div>
-  <div class="kpi"><b>186/186</b><span>اختبارات ناجحة</span></div>
+  <div class="kpi"><b>187/187</b><span>اختبارات ناجحة</span></div>
   <div class="kpi"><b>11</b><span>لقطة شاشة</span></div>
   <div class="kpi"><b>12/12</b><span>فحص حي سليم</span></div>
   <div class="kpi"><b>0</b><span>عيب مكتشف</span></div>
 </div>
-<div class="meta"><span>commit <code>96f290b084383655941005e47307827614c42389</code></span><span>branch <code>main</code></span><span>build <code>{&quot;v&quot;:&quot;1796104334&quot;}</code></span><span>2026-12-02T05:59:44.659Z</span><span>Node v24.22.3</span></div>
+<div class="meta"><span>commit <code>2d302b5985799de52965a5732bd521bf90df5777</code></span><span>branch <code>main</code></span><span>build <code>{&quot;v&quot;:&quot;1796104334&quot;}</code></span><span>2026-12-02T16:14:38.286Z</span><span>Node v24.22.3</span></div>
 <h2>تشغيل سيناريو وإعادة عرضه</h2>
 <section class="note">
 <p>المحاكاة في المتصفح تعمل ببيانات اصطناعية فقط. إعادة العرض تقرأ نتائج الاختبارات المسجّلة؛ ولا ترسل شيئًا إلى Telegram.</p>
@@ -38,34 +38,36 @@ ul.defects li{padding:12px 14px;border-bottom:1px solid #1c372e}ul.defects li:la
 <button id="qa-run">شغّل محاكاة</button>
 <button id="qa-next" disabled>الخطوة التالية</button>
 <button id="qa-replay">إعادة عرض نتائج CI</button>
+<button id="qa-live-replay">إعادة عرض الاختبارات الحية</button>
 <ol id="qa-timeline" aria-live="polite"></ol>
 <p><a href="https://github.com/Ahmed99ab/najda/actions/workflows/lab.yml">إعادة تشغيل الاختبارات في GitHub (يتطلب صلاحية المستودع)</a></p>
 </section>
 <script src="replay.js" defer></script>
 <h2>تحقق حيّ موثّق</h2>
-<section class="note">
-<p>نفس نسخة الموقع والبوت: <code>96f290b084383655941005e47307827614c42389</code> · فحص الجغرافيا والموقع والـ API ناجح.</p>
-<p>Telegram حي، قراءة فقط: هوية بوت التجربة مؤكدة. القروب الرسمي: تحقق من عضوية البوت كمسؤول؛ الشريك: تحقق من عضوية البوت كمسؤول.</p></section>
+<section class="note"><p>لا يوجد تحقق محمي ناجح منشور لهذه الجولة. نتائج المحاكاة وفحوص HTTP أدناه منفصلة.</p></section>
+<h2>رحلات حيّة: المتصفح وTelegram وWeb Push</h2>
+<p class="note">لم تُشغّل رحلات حية في هذه الجولة.</p>
+
 <h2>حزم الاختبار</h2><table><thead><tr><th>الحزمة</th><th>الحالة</th><th>اختبارات</th><th>ناجح</th><th>فاشل</th><th>المدة</th><th>التتبع</th></tr></thead><tbody><tr class="pass">
     <td>worker</td>
     <td><span class="pill pass">ناجح</span></td>
-    <td>28</td><td>28</td><td>0</td>
-    <td>1.3s</td>
+    <td>29</td><td>29</td><td>0</td>
+    <td>2.0s</td>
     <td><a href="out/traces/worker.log">trace</a></td></tr><tr class="pass">
     <td>partner</td>
     <td><span class="pill pass">ناجح</span></td>
     <td>40</td><td>40</td><td>0</td>
-    <td>10.9s</td>
+    <td>11.2s</td>
     <td><a href="out/traces/partner.log">trace</a></td></tr><tr class="pass">
     <td>zerofriction</td>
     <td><span class="pill pass">ناجح</span></td>
     <td>41</td><td>41</td><td>0</td>
-    <td>3.3s</td>
+    <td>2.7s</td>
     <td><a href="out/traces/zerofriction.log">trace</a></td></tr><tr class="pass">
     <td>zt</td>
     <td><span class="pill pass">ناجح</span></td>
     <td>38</td><td>38</td><td>0</td>
-    <td>7.7s</td>
+    <td>6.9s</td>
     <td><a href="out/traces/zt.log">trace</a></td></tr><tr class="pass">
     <td>geo</td>
     <td><span class="pill pass">ناجح</span></td>
@@ -90,44 +92,44 @@ ul.defects li{padding:12px 14px;border-bottom:1px solid #1c372e}ul.defects li:la
     <td>guard</td>
     <td><span class="pill pass">ناجح</span></td>
     <td>8</td><td>8</td><td>0</td>
-    <td>2.8s</td>
+    <td>2.0s</td>
     <td><a href="out/traces/guard.log">trace</a></td></tr></tbody></table>
 <h2>الفحص الحي للبيئات</h2><table><thead><tr><th>الرابط</th><th>الحالة</th><th>المتوقع</th><th>الزمن</th><th>النتيجة</th></tr></thead><tbody><tr class="pass">
     <td><a href="https://najda-cats.com/" target="_blank" rel="noreferrer">https://najda-cats.com/</a></td>
-    <td>200</td><td>200</td><td>349ms</td>
+    <td>200</td><td>200</td><td>745ms</td>
     <td><span class="pill pass">سليم</span></td></tr><tr class="pass">
     <td><a href="https://najda-cats.com/version.json" target="_blank" rel="noreferrer">https://najda-cats.com/version.json</a></td>
-    <td>200 · <code>1796104334</code></td><td>200</td><td>226ms</td>
+    <td>200 · <code>1796104334</code></td><td>200</td><td>291ms</td>
     <td><span class="pill pass">سليم</span></td></tr><tr class="pass">
     <td><a href="https://najda-cats.com/.well-known/assetlinks.json" target="_blank" rel="noreferrer">https://najda-cats.com/.well-known/assetlinks.json</a></td>
-    <td>200</td><td>200</td><td>277ms</td>
+    <td>200</td><td>200</td><td>180ms</td>
     <td><span class="pill pass">سليم</span></td></tr><tr class="pass">
     <td><a href="https://staging-najda.najda-cats.workers.dev/" target="_blank" rel="noreferrer">https://staging-najda.najda-cats.workers.dev/</a></td>
-    <td>200</td><td>200</td><td>371ms</td>
+    <td>200</td><td>200</td><td>493ms</td>
     <td><span class="pill pass">سليم</span></td></tr><tr class="pass">
     <td><a href="https://staging-najda.najda-cats.workers.dev/version.json" target="_blank" rel="noreferrer">https://staging-najda.najda-cats.workers.dev/version.json</a></td>
-    <td>200 · <code>1796062695</code></td><td>200</td><td>361ms</td>
+    <td>200 · <code>1796062695</code></td><td>200</td><td>465ms</td>
     <td><span class="pill pass">سليم</span></td></tr><tr class="pass">
     <td><a href="https://najda-api-staging.najda-cats.workers.dev/version.json" target="_blank" rel="noreferrer">https://najda-api-staging.najda-cats.workers.dev/version.json</a></td>
-    <td>200 · <code>96f290b084383655941005e47307827614c42389</code></td><td>200</td><td>299ms</td>
+    <td>200 · <code>96f290b084383655941005e47307827614c42389</code></td><td>200</td><td>828ms</td>
     <td><span class="pill pass">سليم</span></td></tr><tr class="pass">
     <td><a href="https://najda-api.najda-cats.workers.dev/active" target="_blank" rel="noreferrer">https://najda-api.najda-cats.workers.dev/active</a></td>
-    <td>200</td><td>200</td><td>1210ms</td>
+    <td>200</td><td>200</td><td>2679ms</td>
     <td><span class="pill pass">سليم</span></td></tr><tr class="pass">
     <td><a href="https://najda-api-staging.najda-cats.workers.dev/active" target="_blank" rel="noreferrer">https://najda-api-staging.najda-cats.workers.dev/active</a></td>
-    <td>200</td><td>200</td><td>376ms</td>
+    <td>200</td><td>200</td><td>941ms</td>
     <td><span class="pill pass">سليم</span></td></tr><tr class="pass">
     <td><a href="https://najda-api.najda-cats.workers.dev/push/key" target="_blank" rel="noreferrer">https://najda-api.najda-cats.workers.dev/push/key</a></td>
-    <td>200</td><td>200</td><td>462ms</td>
+    <td>200</td><td>200</td><td>719ms</td>
     <td><span class="pill pass">سليم</span></td></tr><tr class="pass">
     <td><a href="https://najda-cats.com/.git/config" target="_blank" rel="noreferrer">https://najda-cats.com/.git/config</a></td>
-    <td>404</td><td>404</td><td>289ms</td>
+    <td>404</td><td>404</td><td>664ms</td>
     <td><span class="pill pass">سليم</span></td></tr><tr class="pass">
     <td><a href="https://najda-cats.com/site-worker.js" target="_blank" rel="noreferrer">https://najda-cats.com/site-worker.js</a></td>
-    <td>404</td><td>404</td><td>279ms</td>
+    <td>404</td><td>404</td><td>362ms</td>
     <td><span class="pill pass">سليم</span></td></tr><tr class="pass">
     <td><a href="https://najda-cats.com/.dev.vars" target="_blank" rel="noreferrer">https://najda-cats.com/.dev.vars</a></td>
-    <td>404</td><td>404</td><td>276ms</td>
+    <td>404</td><td>404</td><td>351ms</td>
     <td><span class="pill pass">سليم</span></td></tr></tbody></table>
 <h2>لقطات الموقع (بيانات تجريبية)</h2><div class="gallery"><figure><a href="out/shots/home.png" target="_blank"><img loading="lazy" src="out/shots/home.png" alt="home.png"></a><figcaption>home</figcaption></figure><figure><a href="out/shots/list.png" target="_blank"><img loading="lazy" src="out/shots/list.png" alt="list.png"></a><figcaption>list</figcaption></figure><figure><a href="out/shots/report_open.png" target="_blank"><img loading="lazy" src="out/shots/report_open.png" alt="report_open.png"></a><figcaption>report_open</figcaption></figure><figure><a href="out/shots/report_approx.png" target="_blank"><img loading="lazy" src="out/shots/report_approx.png" alt="report_approx.png"></a><figcaption>report_approx</figcaption></figure><figure><a href="out/shots/report_pending.png" target="_blank"><img loading="lazy" src="out/shots/report_pending.png" alt="report_pending.png"></a><figcaption>report_pending</figcaption></figure><figure><a href="out/shots/report_done.png" target="_blank"><img loading="lazy" src="out/shots/report_done.png" alt="report_done.png"></a><figcaption>report_done</figcaption></figure><figure><a href="out/shots/composer.png" target="_blank"><img loading="lazy" src="out/shots/composer.png" alt="composer.png"></a><figcaption>composer</figcaption></figure><figure><a href="out/shots/me.png" target="_blank"><img loading="lazy" src="out/shots/me.png" alt="me.png"></a><figcaption>me</figcaption></figure><figure><a href="out/shots/act.png" target="_blank"><img loading="lazy" src="out/shots/act.png" alt="act.png"></a><figcaption>act</figcaption></figure><figure><a href="out/shots/adopt.png" target="_blank"><img loading="lazy" src="out/shots/adopt.png" alt="adopt.png"></a><figcaption>adopt</figcaption></figure><figure><a href="out/shots/adopt_open.png" target="_blank"><img loading="lazy" src="out/shots/adopt_open.png" alt="adopt_open.png"></a><figcaption>adopt_open</figcaption></figure></div>
 <h2>العيوب</h2><ul class="defects"><li class="good">لا توجد عيوب قابلة للتكرار في هذه الجولة.</li></ul>
