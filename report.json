@@ -4,12 +4,12 @@
     "ok": true
   },
   "build": {
-    "commit": "205c119140589573ce6b71b84da6dbefda485bb6",
+    "commit": "2875baee015a0f1912eebed7426438e301155a27",
     "branch": "main",
     "dirty": false,
     "buildVersion": "{\"v\":\"1796104334\"}",
-    "startedAt": "2026-12-02T04:18:57.943Z",
-    "finishedAt": "2026-12-02T04:19:46.406Z",
+    "startedAt": "2026-12-02T04:29:07.812Z",
+    "finishedAt": "2026-12-02T04:29:56.173Z",
     "node": "v24.22.3",
     "platform": "linux"
   },
@@ -19,7 +19,7 @@
       "file": "tests/worker.test.mjs",
       "status": "pass",
       "attempt": 1,
-      "durationMs": 1891,
+      "durationMs": 1668,
       "tests": 27,
       "pass": 27,
       "fail": 0,
@@ -30,7 +30,7 @@
       "file": "tests/partner.test.mjs",
       "status": "pass",
       "attempt": 1,
-      "durationMs": 10797,
+      "durationMs": 11058,
       "tests": 40,
       "pass": 40,
       "fail": 0,
@@ -41,7 +41,7 @@
       "file": "tests/zerofriction.test.mjs",
       "status": "pass",
       "attempt": 1,
-      "durationMs": 3692,
+      "durationMs": 3457,
       "tests": 41,
       "pass": 41,
       "fail": 0,
@@ -52,7 +52,7 @@
       "file": "tests/zt.test.mjs",
       "status": "pass",
       "attempt": 1,
-      "durationMs": 7738,
+      "durationMs": 7635,
       "tests": 38,
       "pass": 38,
       "fail": 0,
@@ -63,7 +63,7 @@
       "file": "tests/geo.test.mjs",
       "status": "pass",
       "attempt": 1,
-      "durationMs": 4668,
+      "durationMs": 4663,
       "tests": 12,
       "pass": 12,
       "fail": 0,
@@ -74,7 +74,7 @@
       "file": "tests/native.test.mjs",
       "status": "pass",
       "attempt": 1,
-      "durationMs": 103,
+      "durationMs": 106,
       "tests": 6,
       "pass": 6,
       "fail": 0,
@@ -85,7 +85,7 @@
       "file": "tests/approval.test.mjs",
       "status": "pass",
       "attempt": 1,
-      "durationMs": 130,
+      "durationMs": 132,
       "tests": 10,
       "pass": 10,
       "fail": 0,
@@ -96,7 +96,7 @@
       "file": "tests/push.test.mjs",
       "status": "pass",
       "attempt": 1,
-      "durationMs": 243,
+      "durationMs": 239,
       "tests": 3,
       "pass": 3,
       "fail": 0,
@@ -107,7 +107,7 @@
       "file": "tests/guard.test.mjs",
       "status": "pass",
       "attempt": 1,
-      "durationMs": 3247,
+      "durationMs": 2628,
       "tests": 8,
       "pass": 8,
       "fail": 0,
@@ -136,7 +136,7 @@
       "expected": [
         200
       ],
-      "ms": 439
+      "ms": 614
     },
     {
       "url": "https://najda-cats.com/version.json",
@@ -145,7 +145,7 @@
       "expected": [
         200
       ],
-      "ms": 183,
+      "ms": 615,
       "version": "1796104334"
     },
     {
@@ -155,7 +155,7 @@
       "expected": [
         200
       ],
-      "ms": 344
+      "ms": 599
     },
     {
       "url": "https://staging-najda.najda-cats.workers.dev/",
@@ -164,7 +164,7 @@
       "expected": [
         200
       ],
-      "ms": 459
+      "ms": 635
     },
     {
       "url": "https://staging-najda.najda-cats.workers.dev/version.json",
@@ -173,8 +173,17 @@
       "expected": [
         200
       ],
-      "ms": 447,
+      "ms": 640,
       "version": "1796062695"
+    },
+    {
+      "url": "https://najda-api-staging.najda-cats.workers.dev/version.json",
+      "status": 200,
+      "ok": true,
+      "expected": [
+        200
+      ],
+      "ms": 649
     },
     {
       "url": "https://najda-api.najda-cats.workers.dev/active",
@@ -183,7 +192,7 @@
       "expected": [
         200
       ],
-      "ms": 1011
+      "ms": 1110
     },
     {
       "url": "https://najda-api-staging.najda-cats.workers.dev/active",
@@ -192,7 +201,7 @@
       "expected": [
         200
       ],
-      "ms": 979
+      "ms": 1100
     },
     {
       "url": "https://najda-api.najda-cats.workers.dev/push/key",
@@ -201,7 +210,7 @@
       "expected": [
         200
       ],
-      "ms": 561
+      "ms": 919
     },
     {
       "url": "https://najda-cats.com/.git/config",
@@ -210,7 +219,7 @@
       "expected": [
         404
       ],
-      "ms": 344
+      "ms": 742
     },
     {
       "url": "https://najda-cats.com/site-worker.js",
@@ -219,7 +228,7 @@
       "expected": [
         404
       ],
-      "ms": 391
+      "ms": 744
     },
     {
       "url": "https://najda-cats.com/.dev.vars",
@@ -228,7 +237,7 @@
       "expected": [
         404
       ],
-      "ms": 346
+      "ms": 733
     }
   ],
   "defects": []
