@@ -1,6 +1,6 @@
-const CACHE = "najda-qa-shell-v2";
-const SHELL = ["./", "./index.html", "./replay.js", "./manifest.webmanifest", "./icons/pwa.svg"];
-const NETWORK_FIRST = new Set(["visual-lab.js", "report.json", "index.html"]);
+const CACHE = "najda-qa-shell-v4";
+const SHELL = ["./", "./index.html", "./replay.js", "./visual-lab.js", "./card-studio.js", "./manifest.webmanifest", "./icons/pwa.svg"];
+const NETWORK_FIRST = new Set(["visual-lab.js", "card-studio.js", "report.json", "index.html"]);
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)));
   self.skipWaiting();
