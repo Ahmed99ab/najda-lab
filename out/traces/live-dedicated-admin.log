@@ -1,5 +1,5 @@
 source: browser
 journey: dedicated-admin
 result: blocked
-durationMs: 1
+durationMs: 0
 classification: blocked

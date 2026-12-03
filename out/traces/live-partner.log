@@ -1,6 +1,6 @@
 source: telegram
 journey: partner
-result: blocked
-reason: staging-400
-durationMs: 1065
-classification: blocked
+result: pass
+reason: تم التسليم ووصل رد البوت
+durationMs: 3706
+classification: real

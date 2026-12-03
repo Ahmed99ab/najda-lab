@@ -5,7 +5,7 @@
   const themes = {
     emerald: { label: "زمردي / ذهبي", ink: "#173b31", accent: "#d7a83e", soft: "#e8f4ed", deep: "#0e241d" },
     ivory: { label: "عاجي دافئ", ink: "#493a2d", accent: "#b87945", soft: "#fff6e8", deep: "#30251c" },
-    mint: { label: "نعناعي ناعم", ink: "#24564d", accent: "#6bbfa7", soft: "#effaf5", deep: "#183b35" },
+    mint: { label: "نعناعي ناعم", ink: "#165A46", accent: "#28765D", soft: "#D5E9DF", deep: "#165A46", sub: "#356B58" },
     forest: { label: "أخضر غابة داكن", ink: "#edf8ef", accent: "#88c57a", soft: "#173527", deep: "#0b2119" },
   };
   const types = {
@@ -27,7 +27,7 @@
     "تعديل · حذف · إلغاء",
     "خلل تقني واسترجاع",
   ];
-  const state = { theme: "emerald", type: "adoption", media: "single", mode: "light", status: "المعاينة محاكاة اصطناعية — لم تُرسل إلى Telegram." };
+  const state = { theme: "mint", type: "adoption", media: "single", mode: "light", status: "المعاينة محاكاة اصطناعية — لم تُرسل إلى Telegram." };
 
   const esc = value => String(value).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const photo = (theme, index = 0, composite = false) => {
@@ -51,7 +51,7 @@
   };
   const card = variant => {
     const t = themes[state.theme], d = types[state.type], dark = state.mode === "dark";
-    const bg = dark ? "#17231f" : "#ffffff", ink = dark ? "#f1fff6" : t.ink, sub = dark ? "#a9c5b5" : "#65766e";
+    const bg = dark ? "#17231f" : "#ffffff", ink = dark ? "#f1fff6" : t.ink, sub = dark ? "#a9c5b5" : (t.sub || "#65766e");
     return `<div class="cs-phone ${dark ? "is-dark" : ""}" style="--cs-accent:${t.accent};--cs-ink:${ink};--cs-sub:${sub};--cs-bg:${bg}">
       <div class="cs-tg-head"><span>‹</span><b>Telegram · ${variant === "original" ? "صورة أصلية" : "تركيب نجدة"}</b><span>⋮</span></div>
       <div class="cs-chat-bg"><div class="cs-date">اليوم</div><div class="cs-message"><div class="cs-sender">نجدة</div>
