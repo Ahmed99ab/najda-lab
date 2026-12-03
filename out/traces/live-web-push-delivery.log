@@ -1,5 +1,5 @@
 source: push
 journey: web-push-delivery
 result: blocked
-durationMs: 7346
+durationMs: 7242
 classification: blocked
