@@ -1,5 +1,5 @@
 source: browser
 journey: hidden-case-roundtrip
 result: pass
-durationMs: 5426
+durationMs: 4887
 classification: real
