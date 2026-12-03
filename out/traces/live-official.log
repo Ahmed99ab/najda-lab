@@ -2,5 +2,5 @@ source: telegram
 journey: official
 result: pass
 reason: تم التسليم ووصل رد البوت
-durationMs: 4823
+durationMs: 3138
 classification: real
