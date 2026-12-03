@@ -2,5 +2,5 @@ source: telegram
 journey: partner
 result: blocked
 reason: staging-400
-durationMs: 734
+durationMs: 1320
 classification: blocked
