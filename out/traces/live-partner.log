@@ -1,5 +1,6 @@
 source: telegram
 journey: partner
-result: blocked
-durationMs: 0
-classification: blocked
+result: pass
+reason: تم التسليم ووصل رد البوت
+durationMs: 3080
+classification: real

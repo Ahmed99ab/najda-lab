@@ -1,5 +1,5 @@
 source: browser
 journey: admin-boundary
 result: pass
-durationMs: 3764
+durationMs: 5962
 classification: real
