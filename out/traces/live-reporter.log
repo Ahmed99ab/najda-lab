@@ -1,0 +1,5 @@
+source: browser
+journey: reporter
+result: pass
+durationMs: 5312
+classification: real

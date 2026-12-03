@@ -1,0 +1,5 @@
+source: browser
+journey: dedicated-admin
+result: blocked
+durationMs: 0
+classification: blocked

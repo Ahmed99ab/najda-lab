@@ -1,0 +1,5 @@
+source: browser
+journey: hidden-case-roundtrip
+result: pass
+durationMs: 6619
+classification: real

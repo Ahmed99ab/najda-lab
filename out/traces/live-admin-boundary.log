@@ -1,0 +1,5 @@
+source: browser
+journey: admin-boundary
+result: pass
+durationMs: 3195
+classification: real

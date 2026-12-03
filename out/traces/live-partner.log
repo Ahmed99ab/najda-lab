@@ -1,0 +1,5 @@
+source: telegram
+journey: partner
+result: blocked
+durationMs: 0
+classification: blocked
