@@ -1,0 +1,197 @@
+{
+  "ok": false,
+  "commit": "428df0c6ff53bb0f5db6565846c33540abf98d67",
+  "at": "2026-12-04T04:41:56.131Z",
+  "violations": 2,
+  "checks": [
+    {
+      "name": "staging version live",
+      "url": "najda-api-staging.najda-cats.workers.dev/version.json",
+      "method": "GET",
+      "expected": "200",
+      "status": 200,
+      "ok": true,
+      "ms": 285
+    },
+    {
+      "name": "unsigned telegram webhook rejected",
+      "url": "najda-api-staging.najda-cats.workers.dev/telegram",
+      "method": "POST",
+      "expected": "403",
+      "status": 403,
+      "ok": true,
+      "ms": 128
+    },
+    {
+      "name": "push without token rejected",
+      "url": "najda-api-staging.najda-cats.workers.dev/push/test",
+      "method": "POST",
+      "expected": "401",
+      "status": 401,
+      "ok": true,
+      "ms": 158
+    },
+    {
+      "name": "identity without token rejected",
+      "url": "najda-api-staging.najda-cats.workers.dev/auth/active",
+      "method": "POST",
+      "expected": "401",
+      "status": 401,
+      "ok": true,
+      "ms": 34
+    },
+    {
+      "name": "staging geo without sim key rejected",
+      "url": "najda-api-staging.najda-cats.workers.dev/stg/geo",
+      "method": "POST",
+      "expected": "403",
+      "status": 403,
+      "ok": true,
+      "ms": 42
+    },
+    {
+      "name": "staging qa-case without sim key rejected",
+      "url": "najda-api-staging.najda-cats.workers.dev/stg/qa-case",
+      "method": "POST",
+      "expected": "403",
+      "status": 403,
+      "ok": true,
+      "ms": 30
+    },
+    {
+      "name": "staging control endpoints without owner session rejected",
+      "url": "najda-api-staging.najda-cats.workers.dev/stg/qa/run",
+      "method": "POST",
+      "expected": "401/403/404",
+      "status": 403,
+      "ok": true,
+      "ms": 59
+    },
+    {
+      "name": "staging private build not exposed",
+      "url": "najda-api-staging.najda-cats.workers.dev/_site/index.html",
+      "method": "GET",
+      "expected": "404",
+      "status": 404,
+      "ok": true,
+      "ms": 19
+    },
+    {
+      "name": "staging tooling not exposed",
+      "url": "najda-api-staging.najda-cats.workers.dev/desk/app.js",
+      "method": "GET",
+      "expected": "404",
+      "status": 404,
+      "ok": true,
+      "ms": 14
+    },
+    {
+      "name": "staging path traversal is dead",
+      "url": "najda-api-staging.najda-cats.workers.dev/media/%2e%2e%2fconfig.js",
+      "method": "GET",
+      "expected": "403/404",
+      "status": 404,
+      "ok": true,
+      "ms": 14
+    },
+    {
+      "name": "production version live",
+      "url": "najda-cats.com/version.json",
+      "method": "GET",
+      "expected": "200",
+      "status": 200,
+      "ok": true,
+      "ms": 102
+    },
+    {
+      "name": "production assetlinks live",
+      "url": "najda-cats.com/.well-known/assetlinks.json",
+      "method": "GET",
+      "expected": "200",
+      "status": 200,
+      "ok": true,
+      "ms": 58
+    },
+    {
+      "name": "production api active feed live",
+      "url": "najda-api.najda-cats.workers.dev/active",
+      "method": "GET",
+      "expected": "200",
+      "status": 200,
+      "ok": true,
+      "ms": 734
+    },
+    {
+      "name": "production push key live",
+      "url": "najda-api.najda-cats.workers.dev/push/key",
+      "method": "GET",
+      "expected": "200",
+      "status": 200,
+      "ok": true,
+      "ms": 294
+    },
+    {
+      "name": "production push without token rejected",
+      "url": "najda-api.najda-cats.workers.dev/push/test",
+      "method": "POST",
+      "expected": "401",
+      "status": 401,
+      "ok": true,
+      "ms": 138
+    },
+    {
+      "name": "production identity without token rejected",
+      "url": "najda-api.najda-cats.workers.dev/auth/active",
+      "method": "POST",
+      "expected": "401",
+      "status": 401,
+      "ok": true,
+      "ms": 42
+    },
+    {
+      "name": "production repo metadata is dead",
+      "url": "najda-cats.com/.git/config",
+      "method": "GET",
+      "expected": "404/403/405",
+      "status": 404,
+      "ok": true,
+      "ms": 73
+    },
+    {
+      "name": "production worker source is dead",
+      "url": "najda-cats.com/site-worker.js",
+      "method": "GET",
+      "expected": "404",
+      "status": 404,
+      "ok": true,
+      "ms": 44
+    },
+    {
+      "name": "production env vars are dead",
+      "url": "najda-cats.com/.dev.vars",
+      "method": "GET",
+      "expected": "404",
+      "status": 404,
+      "ok": true,
+      "ms": 33
+    },
+    {
+      "name": "staging-only routes absent on production",
+      "url": "najda-api.najda-cats.workers.dev/stg/qa-case",
+      "method": "POST",
+      "expected": "403/404",
+      "status": 200,
+      "ok": false,
+      "ms": 29
+    },
+    {
+      "name": "public report card alive",
+      "url": "najda-cats.com/report-card.html",
+      "method": "GET",
+      "expected": "200",
+      "status": 0,
+      "ok": false,
+      "ms": 12
+    }
+  ]
+}
