@@ -8,9 +8,15 @@
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0b1512">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="نجدة تجربة">
+<link rel="apple-touch-icon" href="icon-180.png">
 <title>Najda App Studio · ستوديو تطبيق نجدة</title>
-<link rel="icon" href="../icons/pwa.svg">
-<link rel="stylesheet" href="studio.css?v=1">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="studio.css?v=2">
 </head>
 <body>
 <header class="topbar">
@@ -20,7 +26,7 @@
     <select id="abdev" aria-label="جهاز المقارنة" hidden><option value="iphone">آيفون</option><option value="android">أندرويد</option><option value="tg">Mini App</option></select>
   </nav>
   <nav class="tools" aria-label="الأدوات">
-    <button data-panel="features">⚙️<span>الميزات</span></button><button data-panel="compare">📊<span>مقارنة</span></button><button data-panel="approve">✅<span>اعتماد</span></button><button data-panel="versions">💾<span>نسخ</span></button><button data-panel="sim">🎭<span>محاكاة</span></button><button data-panel="devices">🔌<span>أجهزة</span></button><button id="fullbtn" title="التطبيق بملء الشاشة">⛶<span>ملء الشاشة</span></button>
+    <button data-panel="chat">💬<span>المساعد</span></button><button data-panel="features">⚙️<span>الميزات</span></button><button data-panel="compare">📊<span>مقارنة</span></button><button data-panel="approve">✅<span>اعتماد</span></button><button data-panel="versions">💾<span>نسخ</span></button><button data-panel="sim">🎭<span>محاكاة</span></button><button data-panel="devices">🔌<span>أجهزة</span></button><button id="fullbtn" title="التطبيق بملء الشاشة">⛶<span>ملء الشاشة</span></button><button id="phonebtn" title="جرّبه على جوالك">📲<span>على جوالك</span></button>
   </nav>
 </header>
 <main id="stage" class="stage" aria-live="off"></main>
@@ -28,11 +34,14 @@
   <div class="phead"><b id="paneltitle"></b><button id="panelclose" aria-label="إغلاق">✕</button></div>
   <div id="panelbody" class="pbody"></div>
 </aside>
-<button id="exitfull" class="exitfull" title="رجوع للاستوديو">🧪</button>
+<button id="exitfull" class="exitfull" title="أدوات الاستوديو" aria-label="أدوات الاستوديو">🧪</button>
+<button id="chatfab" class="chatfab" title="مساعد التصميم" aria-label="مساعد التصميم">💬</button>
+<div id="install" class="install" hidden></div>
 <div id="flash" class="flash" role="status"></div>
 <noscript>الاستوديو يحتاج JavaScript.</noscript>
-<script src="data.js?v=1"></script>
-<script src="app.js?v=1"></script>
-<script src="studio.js?v=1"></script>
+<script src="data.js?v=2"></script>
+<script src="app.js?v=2"></script>
+<script src="assistant.js?v=1"></script>
+<script src="studio.js?v=2"></script>
 </body>
 </html>

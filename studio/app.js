@@ -38,13 +38,14 @@
     user(id) { return this.s.users.find(u => u.id === id) || { name: "؟", handle: "", hue: 0, role: "member" }; }
     track(ev) { this.store.track(this.side, ev); }
     get route() { return this.stack[this.stack.length - 1]; }
-    go(name, params = {}) { this.stack.push({ name, ...params }); this.overlay = null; this.render(); this.scrollTop(); this.store.emitNav(this); }
+    go(name, params = {}) { NS.onGo?.(); this.stack.push({ name, ...params }); this.overlay = null; this.render(); this.scrollTop(); this.store.emitNav(this); }
     back() { if (this.overlay) { this.overlay = null; this.render(); return true; } if (this.stack.length > 1) { this.stack.pop(); this.render(); this.store.emitNav(this); return true; } return false; }
     setTab(t) { this.tab = t; this.stack = [{ name: t }]; this.overlay = null; this.render(); this.scrollTop(); this.store.emitNav(this); }
+    scrollTopSmooth() { this.el.querySelector(".scr")?.scrollTo({ top: 0, behavior: "smooth" }); }
     scrollTop() { const m = this.el.querySelector(".scr"); if (m) m.scrollTop = 0; }
     toast(text, icon = "✅") { const t = document.createElement("div"); t.className = "toast"; t.innerHTML = `<span>${icon}</span>${esc(text)}`; this.el.appendChild(t); setTimeout(() => t.classList.add("out"), 1900); setTimeout(() => t.remove(), 2400); }
     push(n) { if (!this.on("liveSim") && !n.force) return; const b = document.createElement("div"); b.className = "pushbar"; b.innerHTML = `<b>${esc(n.icon)}</b><div><small>نجدة · الآن</small><div>${esc(n.text)}</div></div>`; b.dataset.act = "nav"; b.dataset.to = "notifications"; this.el.appendChild(b); setTimeout(() => b.classList.add("out"), 3200); setTimeout(() => b.remove(), 3700); }
-    haptic() { if (this.frame === "tg" && navigator.vibrate && navigator.userActivation?.isActive) navigator.vibrate(8); }
+    haptic(ms = 10) { if ((this.frame === "tg" || NS.realPhone) && navigator.vibrate && navigator.userActivation?.isActive) navigator.vibrate(ms); }
 
     // ---------- shared fragments ----------
     avatar(u, size = 34, ring = false) {
@@ -101,7 +102,7 @@
       if (this.frame === "tg" && back) return `<div class="hdr tgsub"><b>${esc(title)}</b></div>`;
       const unread = this.s.notifications.filter(n => !n.read).length;
       const cart = this.s.cart.reduce((a, c) => a + c.qty, 0);
-      return `<div class="hdr">${back ? `<button class="ic" data-act="back" aria-label="رجوع">→</button>` : ""}<b class="${back ? "" : "logo"}">${back ? esc(title) : "نجدة<small>🐾</small>"}</b><span class="sp"></span>${icons ? `${this.on("marketplace") ? `<button class="ic" data-act="nav" data-to="cart" aria-label="السلة">🛒${cart ? `<i class="dot">${ar(cart)}</i>` : ""}</button>` : ""}<button class="ic" data-act="nav" data-to="notifications" aria-label="التنبيهات">🔔${unread ? `<i class="dot">${ar(unread)}</i>` : ""}</button><button class="ic" data-act="nav" data-to="inbox" aria-label="الرسائل">✉️</button>` : ""}</div>`;
+      return `<div class="hdr">${back ? `<button class="ic" data-act="back" aria-label="رجوع">→</button>` : ""}<b class="${back ? "" : "logo"}">${back ? esc(title) : esc((this.cfg.custom || {}).appName || "نجدة") + "<small>🐾</small>"}</b><span class="sp"></span>${icons ? `${this.on("marketplace") ? `<button class="ic" data-act="nav" data-to="cart" aria-label="السلة">🛒${cart ? `<i class="dot">${ar(cart)}</i>` : ""}</button>` : ""}<button class="ic" data-act="nav" data-to="notifications" aria-label="التنبيهات">🔔${unread ? `<i class="dot">${ar(unread)}</i>` : ""}</button><button class="ic" data-act="nav" data-to="inbox" aria-label="الرسائل">✉️</button>` : ""}</div>`;
     }
 
     // ---------- screens ----------
@@ -362,7 +363,14 @@
       const tabs = [["home", "🏠", "الرئيسية"], ["explore", "🧭", "استكشف"], ["create", "➕", "نشر"], ["clips", "🎬", "مقاطع"], ["profile", "👤", "حسابي"]].filter(t => t[0] !== "clips" || this.on("clips"));
       const nav = `<nav class="tabs">${tabs.map(([k, i, l]) => `<button class="${this.tab === k ? "on" : ""} ${k === "create" ? "create" : ""}" data-act="tab" data-id="${k}" aria-label="${l}"><span>${i}</span><small>${l}</small></button>`).join("")}</nav>`;
       const sticky = sc.main && this.frame !== "tg" && !sc.noSticky ? `<button class="sticky btn pri" data-act="${sc.main.act}" data-id="${sc.main.id || ""}" data-to="${sc.main.to || ""}" data-ctype="${sc.main.ctype || ""}">${esc(sc.main.label)}</button>` : "";
-      this.el.className = `app v-${v} f-${this.frame}${sc.dark ? " dark-screen" : ""}${this.on("compactCards") ? " compact" : ""}`;
+      const cu = this.cfg.custom || {};
+      this.el.className = `app v-${v} f-${this.frame}${sc.dark ? " dark-screen" : ""}${this.on("compactCards") ? " compact" : ""}${cu.floatNav ? " float-nav" : ""}${Object.keys(cu.hide || {}).filter(k => cu.hide[k]).map(k => " hide-" + k).join("")}`;
+      this.el.style.cssText = "";
+      if (cu.acc) this.el.style.setProperty("--acc", cu.acc);
+      if (cu.acc2) this.el.style.setProperty("--acc2", cu.acc2);
+      if (cu.radius != null) this.el.style.setProperty("--radius", cu.radius + "px");
+      if (cu.gap != null) this.el.style.setProperty("--gap", cu.gap + "px");
+      if (cu.font) this.el.style.setProperty("--zoom", cu.font);
       this.el.innerHTML = `<div class="screen">${sc.html}${sticky}</div>${nav}${this.renderOverlay()}`;
       if (saved) this.restoreScroll(saved);
       this.afterRender();
@@ -477,7 +485,7 @@
       if (t.tagName === "A" || t.tagName === "BUTTON") e.preventDefault();
       e.stopPropagation();
       switch (a) {
-        case "tab": return this.setTab(id);
+        case "tab": if (id === this.tab && this.stack.length === 1) { this.scrollTopSmooth(); return; } return this.setTab(id);
         case "back": return this.back();
         case "nav": { const p = { id }; if (t.dataset.ctype) p.ctype = t.dataset.ctype; if (t.dataset.to === "create" && t.dataset.ctype) { this.tab = "create"; } return this.go(t.dataset.to, p); }
         case "profile": if (id === s.me && this.stack.length === 1 && this.tab === "profile") return; return this.go("profile", { id });
@@ -499,7 +507,7 @@
         case "story": this.overlay = { type: "story", i: +t.dataset.i, f: 0 }; this.track("storyOpen"); this.render(true); return;
         case "storytap": { if (e.target.closest("form,button")) return; const r = t.getBoundingClientRect(); const x = e.clientX - r.left; this.storyNext(x > r.width / 2 ? -1 : 1); return; } // RTL: left = next
         case "slike": this.toast("وصل إعجابك بالقصة", "🧡"); return;
-        case "join": { const c = s.communities.find(x => x.id === id); c.joined = !c.joined; if (c.joined) { this.track("join"); this.toast(`انضميت لـ ${c.name}`, "👥"); } this.store.commit(); return; }
+        case "join": { this.haptic(); const c = s.communities.find(x => x.id === id); c.joined = !c.joined; if (c.joined) { this.track("join"); this.toast(`انضميت لـ ${c.name}`, "👥"); } this.store.commit(); return; }
         case "filter": this.filter = id; this.render(true); return;
         case "afilter": this.route.af = id; this.render(true); return;
         case "lk": this.route.lk = id; this.render(true); return;
@@ -520,7 +528,7 @@
           this.store.commit(); return;
         }
         case "advanceApp": { const ap = s.applications.find(x => x.ref === id); ap.step = Math.min(3, ap.step + 1); ap.status = ["مستلم", "قيد المراجعة", "مقابلة", "مقبول 🎉"][ap.step]; this.store.notify({ icon: "🏡", text: `طلب التبني: ${ap.status}` }); this.store.commit(); return; }
-        case "addcart": { const c = s.cart.find(x => x.id === id); if (c) c.qty++; else s.cart.push({ id, qty: 1 }); this.track("addCart"); this.store.commit(); this.toast("انضاف للسلة", "🛒"); return; }
+        case "addcart": { this.haptic(); const c = s.cart.find(x => x.id === id); if (c) c.qty++; else s.cart.push({ id, qty: 1 }); this.track("addCart"); this.store.commit(); this.toast("انضاف للسلة", "🛒"); return; }
         case "qty": { const c = s.cart.find(x => x.id === id); c.qty += +t.dataset.d; if (c.qty <= 0) s.cart.splice(s.cart.indexOf(c), 1); this.store.commit(); return; }
         case "checkout": {
           const items = s.cart.map(c => { const p = s.products.find(x => x.id === c.id); return { id: p.id, qty: c.qty, price: p.price }; });

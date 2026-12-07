@@ -27,7 +27,7 @@
     ["compactCards", "بطاقات مضغوطة", "منشورات أصغر لعرض أكثر"],
     ["liveSim", "المحاكاة الحية", "تنبيهات ونشاط اصطناعي تلقائي"],
   ];
-  const VARIANTS = { sand: "A · رمل (فاتح دافئ)", night: "B · ليل الواحة (داكن)", palm: "C · نخلة (بطاقات عريضة)" };
+  const VARIANTS = { sand: "رمل (فاتح دافئ)", night: "ليل الواحة (داكن)", palm: "نخلة (بطاقات عريضة)" };
   const base = { stories: 1, clips: 1, autoplay: 1, communities: 1, marketplace: 1, doubleTapLike: 1, reactions: 0, urgencyBanner: 0, nearbyFirst: 0, suggestions: 1, fundraise: 0, tips: 0, charityCut: 0, smartMatch: 0, quickReplies: 0, viewCounts: 0, compactCards: 0, liveSim: 1 };
   const defaultConfigs = () => ({
     A: { variant: "sand", toggles: { ...base } },
@@ -61,7 +61,7 @@
     later(fn, ms) { const t = setTimeout(() => { this.timers = this.timers.filter(x => x !== t); fn(); }, ms); this.timers.push(t); },
     setPersona(id) { this.persona = id; },
     emitNav(app) { chrome(app); },
-    emitChrome(app) { chrome(app); },
+    emitChrome(app) { chrome(app); NS.themeColor?.(); },
   };
   NS.store = store;
 
@@ -138,14 +138,16 @@
     $("#abdev").hidden = !store.ui.compare;
   }
   document.addEventListener("click", e => {
-    const b = e.target.closest("[data-dev],[data-panel],[data-vote],#fullbtn,#exitfull,#panelclose");
+    const b = e.target.closest("[data-dev],[data-panel],[data-vote],#fullbtn,#exitfull,#panelclose,#phonebtn,#chatfab");
     if (e.target.closest("[data-chrome]")) return onChrome(e);
     if (!b) return;
     if (b.dataset.dev) { if (b.dataset.dev === "ab") store.ui.compare = !store.ui.compare; else { store.ui.device = b.dataset.dev; store.ui.compare = false; } store.save(); mount(); }
     if (b.dataset.panel) { store.ui.panel = store.ui.panel === b.dataset.panel ? null : b.dataset.panel; refreshPanel(); syncBar(); }
     if (b.dataset.vote) { store.state.votes[b.dataset.vote]++; store.save(); b.textContent = `✔ صوّت لـ ${b.dataset.vote}`; refreshPanel(true); }
-    if (b.id === "fullbtn") { store.ui.full = true; store.save(); mount(); }
-    if (b.id === "exitfull") { store.ui.full = false; store.save(); mount(); }
+    if (b.id === "fullbtn") { store.ui.full = true; store.ui.phoneStudio = false; store.ui.compare = false; store.save(); mount(); }
+    if (b.id === "exitfull") { store.ui.full = false; store.ui.phoneStudio = !!NS.realPhone; store.save(); mount(); if (NS.realPhone) flash("رجعت للاستوديو. اضغط ⛶ ترجع للتطبيق"); }
+    if (b.id === "chatfab") { store.ui.panel = store.ui.panel === "chat" ? null : "chat"; refreshPanel(); syncBar(); if (store.ui.panel) setTimeout(() => document.querySelector("#chatin")?.focus({ preventScroll: true }), 60); }
+    if (b.id === "phonebtn") { store.ui.panel = store.ui.panel === "phone" ? null : "phone"; refreshPanel(); syncBar(); }
     if (b.id === "panelclose") { store.ui.panel = null; refreshPanel(); syncBar(); }
   });
   $("#abdev")?.addEventListener("change", e => { store.ui.device = e.target.value; store.save(); mount(); });
@@ -154,13 +156,13 @@
   let editSide = "A";
   function refreshPanel(soft) {
     const p = $("#panel"); const kind = store.ui.panel;
-    p.hidden = !kind; document.body.classList.toggle("panel-open", !!kind);
+    p.hidden = !kind; document.body.classList.toggle("panel-open", !!kind); p.classList.toggle("chat-mode", kind === "chat");
     if (!kind) return;
     if (soft && p.contains(document.activeElement) && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
     const body = $("#panelbody"), top = body.scrollTop;
     body.innerHTML = PANELS[kind]();
     body.scrollTop = top;
-    $("#paneltitle").textContent = { features: "⚙️ الميزات والتصاميم", compare: "🆚 مقارنة A/B", approve: "✅ الاعتماد", versions: "💾 النسخ التجريبية", sim: "🎭 المحاكاة", devices: "🔌 الأجهزة" }[kind];
+    $("#paneltitle").textContent = { features: "⚙️ الميزات والتصاميم", compare: "🆚 مقارنة A/B", approve: "✅ الاعتماد", chat: "💬 مساعد التصميم", phone: "📲 جرّبه على جوالك", versions: "💾 النسخ التجريبية", sim: "🎭 المحاكاة", devices: "🔌 الأجهزة" }[kind];
   }
   const sideSeg = () => `<div class="seg big"><button class="${editSide === "A" ? "on" : ""}" data-pact="side" data-v="A">إعدادات A</button><button class="${editSide === "B" ? "on" : ""}" data-pact="side" data-v="B">إعدادات B</button></div>${store.ui.compare ? "" : `<p class="hint">الجهاز الواحد يعرض A. شغّل «مقارنة A/B» تشوف الاثنين جنب بعض.</p>`}`;
   const PANELS = {
@@ -189,6 +191,7 @@
       const n = { yes: items.filter(([k]) => st(k) === "yes").length, no: items.filter(([k]) => st(k) === "no").length };
       return `<p class="hint">قرارك هنا يصير «تذكرة» للتطوير: المعتمد بس ينبني في نجدة الحقيقية، وبعد كلمتك.</p><div class="vs"><div><b>${n.yes}</b>معتمد</div><div><b>${n.no}</b>مرفوض</div><div><b>${items.length - n.yes - n.no}</b>بانتظارك</div></div>
         ${items.map(([k, l]) => `<div class="aprow ${st(k) || ""}"><b>${esc(l)}</b><div class="abtn"><button data-pact="ap" data-k="${k}" data-v="yes" class="${st(k) === "yes" ? "on" : ""}">✅</button><button data-pact="ap" data-k="${k}" data-v="later" class="${st(k) === "later" ? "on" : ""}">⏳</button><button data-pact="ap" data-k="${k}" data-v="no" class="${st(k) === "no" ? "on" : ""}">❌</button></div><input data-pact="apnote" data-k="${k}" placeholder="ملاحظة…" value="${esc(ap[k]?.note || "")}"></div>`).join("")}
+        <h5>📝 طلبات التصميم من المساعد</h5>${(store.state.requests || []).length ? `<ul class="diff">${store.state.requests.map(r => `<li>[${esc(r.side)}] ${esc(r.text)}</li>`).join("")}</ul>` : '<p class="hint">اللي ما يقدر المساعد يسويه مباشرة ينحفظ هنا كطلب للمطوّر.</p>'}
         <div class="row2"><button class="btn pri" data-pact="exportApprovals">⬇️ تنزيل تقرير الاعتماد</button></div>`;
     },
     versions() {
@@ -206,6 +209,14 @@
         <h5>أحداث فورية</h5><div class="evgrid">${[["rescue", "🚑 بلاغ إنقاذ قريب"], ["comment", "💬 تعليقات متتالية"], ["follower", "👥 متابع جديد"], ["order", "🛍 طلب جديد للتاجر"], ["adopt", "🏡 تحديث طلب تبني"], ["found", "📍 أحد لقى قطة مفقودة"], ["viral", "🔥 منشورك انتشر"]].map(([k, l]) => `<button class="btn ghost" data-pact="event" data-v="${k}">${l}</button>`).join("")}</div>
         <h5>سرعة المحاكاة الحية</h5><label class="range"><input type="range" min="3" max="30" value="${store.ui.simSpeed}" data-pact="speed"><span>حدث كل ${store.ui.simSpeed} ثانية</span></label>
         <h5>المحتوى الاصطناعي</h5><ul class="diff"><li>${s.users.length} مستخدم (${s.users.filter(u => u.role === "creator").length} صانع، ${s.users.filter(u => u.role === "volunteer").length} متطوع، ${s.users.filter(u => u.role === "merchant").length} تاجر)</li><li>${s.posts.length} منشور · ${s.clips.length} مقطع · ${s.stories.length} قصص</li><li>${s.rescue.length} حالة إنقاذ · ${s.adopt.length} تبني · ${s.lost.length} مفقود/معثور</li><li>${s.products.length} منتج · ${s.orders.length} طلب وهمي · رصيد ${s.wallet} ر.س وهمي</li></ul>`;
+    },
+    phone() {
+      const url = new URL("./?full=1", location.href).href;
+      return `<p>افتح هذا الرابط من جوالك، ويفتح لك التطبيق التجريبي بملء الشاشة تلقائياً وبشكل نظام جوالك (آيفون أو أندرويد):</p>
+        <p class="urlbox" dir="ltr">${esc(url)}</p>
+        <h5>عشان يصير مثل التطبيق الحقيقي</h5>
+        <ul class="diff"><li><b>آيفون (Safari):</b> زر المشاركة ⬆️ ← «إضافة إلى الشاشة الرئيسية». يطلع لك أيقونة «نجدة تجربة» ويفتح بدون شريط المتصفح.</li><li><b>أندرويد (Chrome):</b> ⋮ ← «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</li><li>زر الرجوع بالجوال يرجعك داخل التطبيق، والاهتزاز يشتغل مع الإعجاب والمتابعة (أندرويد).</li><li>زر 🧪 الصغير يفتح لك أدوات الاستوديو (الميزات، A/B، النسخ).</li></ul>
+        <p class="hint">كل شي يبقى بجوالك بس، وبيانات اصطناعية. النسخ اللي تحفظها في الماك ما تنتقل للجوال إلا بالتصدير والاستيراد (💾).</p>`;
     },
     devices() {
       return `<p class="hint">الإطارات الحالية تشغّل نفس كود الاستوديو داخل المتصفح. المحاكيات الحقيقية تنضاف لاحقاً بنفس الواجهة (شوف studio/README.md).</p>${DEVICES.map(d => `<div class="snap ${d.enabled === false ? "off" : ""}"><div><b>${esc(d.label)}</b><small>${d.kind === "web-frame" ? `إطار ويب · ${d.w}×${d.h}` : esc(d.note)}</small></div>${d.enabled === false ? '<em>لاحقاً</em>' : `<button class="btn sm ${store.ui.device === d.id && !store.ui.compare ? "pri" : "ghost"}" data-dev="${d.id}">افتح</button>`}</div>`).join("")}
@@ -226,7 +237,7 @@
       case "resetMetrics": store.state.metrics = { A: {}, B: {} }; store.state.votes = { A: 0, B: 0 }; break;
       case "ap": { const ap = (store.state.approvals[t.dataset.k] ||= {}); ap.s = ap.s === v ? null : v; ap.at = Date.now(); break; }
       case "apnote": (store.state.approvals[t.dataset.k] ||= {}).note = t.value.slice(0, 300); store.save(); return;
-      case "exportApprovals": return download(`najda-studio-approvals-${stamp()}.json`, { kind: "najda-studio-approvals", at: new Date().toISOString(), configs: store.configs, approvals: store.state.approvals, votes: store.state.votes, metrics: store.state.metrics });
+      case "exportApprovals": return download(`najda-studio-approvals-${stamp()}.json`, { kind: "najda-studio-approvals", at: new Date().toISOString(), configs: store.configs, approvals: store.state.approvals, requests: store.state.requests || [], votes: store.state.votes, metrics: store.state.metrics });
       case "restore": { const s = loadSnaps().find(x => x.id === t.dataset.id); if (s && confirm(`ترجع لنسخة «${s.name}»؟ الحالية تنمسح إذا ما حفظتها.`)) apply(s); return; }
       case "exportSnap": { const s = loadSnaps().find(x => x.id === t.dataset.id); if (s) download(`najda-studio-${slug(s.name)}.json`, s); return; }
       case "delSnap": { if (!confirm("تحذف النسخة من هذا الجهاز؟")) return; saveSnaps(loadSnaps().filter(x => x.id !== t.dataset.id)); break; }
@@ -297,14 +308,52 @@
   }
   setInterval(() => document.querySelectorAll("[data-clock]").forEach(c => (c.textContent = clock())), 30000);
 
+  // ---- Real-phone niceties ----
+  // Hardware/gesture back goes back inside the prototype instead of leaving the page.
+  NS.onGo = () => { if (store.ui.full) history.pushState({ studio: 1 }, ""); };
+  addEventListener("popstate", () => { const a = store.apps[0]; if (store.ui.full && a) a.back(); });
+  function themeColor() {
+    const a = store.apps[0], m = document.querySelector('meta[name="theme-color"]'); if (!m) return;
+    m.content = !store.ui.full ? "#0b1512" : a?.el.classList.contains("dark-screen") ? "#000000" : ({ sand: "#fffdf8", night: "#0b1512", palm: "#fff6e8" }[a?.cfg.variant] || "#fffdf8");
+  }
+  NS.themeColor = themeColor;
+  let deferredInstall = null;
+  addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredInstall = e; installHint(false); });
+  function installHint(standalone) {
+    const box = $("#install");
+    if (standalone || !NS.realPhone || !store.ui.full || localStorage.getItem("najda-studio:install-dismissed")) { box.hidden = true; return; }
+    const ios = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+    if (!ios && !deferredInstall) { box.hidden = true; return; }
+    box.innerHTML = `<b>📲 خلّها مثل التطبيق</b><span>${ios ? "اضغط زر المشاركة ⬆️ تحت، ثم «إضافة إلى الشاشة الرئيسية»" : "ثبّتها على شاشتك وتفتح بدون المتصفح"}</span>${ios ? "" : '<button data-install="go">ثبّت</button>'}<button data-install="no" aria-label="إغلاق">✕</button>`;
+    box.hidden = false;
+  }
+  $("#install").addEventListener("click", async e => {
+    const b = e.target.closest("[data-install]"); if (!b) return;
+    if (b.dataset.install === "go" && deferredInstall) { deferredInstall.prompt(); await deferredInstall.userChoice.catch(() => {}); deferredInstall = null; }
+    localStorage.setItem("najda-studio:install-dismissed", "1"); $("#install").hidden = true;
+  });
+  if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("../sw.js", { scope: "../" }).catch(() => {});
+
   // ---- Boot ----
   const q = new URLSearchParams(location.search);
   if (q.get("device") && DEVICES.some(d => d.id === q.get("device") && d.enabled !== false)) store.ui.device = q.get("device");
   if (q.has("ab")) store.ui.compare = q.get("ab") !== "0";
   if (q.has("full")) store.ui.full = q.get("full") !== "0";
-  if (!saved && innerWidth < 560 && !q.has("full")) store.ui.full = false;
+  // Real phone: open straight into the app, full screen, matching the phone's own OS.
+  const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  const phone = matchMedia("(pointer: coarse)").matches && Math.min(screen.width, innerWidth) < 600;
+  NS.realPhone = phone || standalone;
+  if (NS.realPhone) {
+    if (!q.has("device")) store.ui.device = /Android/i.test(navigator.userAgent) ? "android" : "iphone";
+    if (standalone || (!q.has("full") && !store.ui.phoneStudio)) store.ui.full = true;
+    store.ui.compare = store.ui.full ? false : store.ui.compare;
+  }
+  document.body.classList.toggle("real-phone", NS.realPhone);
+  document.body.classList.toggle("standalone", standalone);
   mount();
+  installHint(standalone);
   refreshPanel();
   restartSim();
-  NS.debug = { store, simEvent, mount, snapshot, validate, FEATURES, VARIANTS };
+  NS.debug = NS.studio = { store, simEvent, mount, snapshot, validate, FEATURES, VARIANTS, PANELS, refreshPanel, syncBar, loadSnaps, saveSnaps, flash, defaultConfigs };
+  NS.onStudioReady?.();
 })();

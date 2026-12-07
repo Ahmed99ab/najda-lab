@@ -1,0 +1,19 @@
+{
+  "name": "نجدة · ستوديو التجربة",
+  "short_name": "نجدة تجربة",
+  "description": "نسخة تجريبية تفاعلية من تطبيق نجدة، ببيانات اصطناعية فقط",
+  "lang": "ar",
+  "dir": "rtl",
+  "id": "./?app=najda-studio",
+  "start_url": "./?full=1&src=homescreen",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fffdf8",
+  "theme_color": "#fffdf8",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

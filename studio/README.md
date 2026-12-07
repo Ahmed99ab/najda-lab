@@ -32,3 +32,18 @@ The disabled `ios-sim` and `android-emu` entries are placeholders for `kind: "si
    toggles (as launch arguments), versions and approvals keep working unchanged.
 
 This needs the owner's go-ahead first (§10: zero cost; macOS minutes are not free on private repositories).
+
+## On a real phone
+
+Opening the Studio on a phone (`pointer: coarse` and a narrow screen) goes straight into the app full screen, using
+the phone's own frame style (iPhone or Android). It can be installed to the home screen (`manifest.webmanifest`,
+`icon-*.png`, service worker `../sw.js`). Back button and gesture navigate inside the prototype. 🧪 opens the Studio
+tools and 💬 opens the design assistant.
+
+## Design assistant (`assistant.js`)
+
+A free, offline, rule-based assistant for short Gulf-Arabic commands ("احذف القصص"، "خله داكن"، "غيّر اللون أزرق"،
+"كبّر الخط"، "وريني السوق"، "تراجع"). It changes `configs[side].toggles`, `variant` and `configs[side].custom`
+(`acc`, `acc2`, `font`, `radius`, `gap`, `appName`, `floatNav`, `hide`). Those are saved in versions like
+everything else. Requests it can't apply go to `state.requests`, are listed in ✅ approvals and are included in the
+approvals export, for the developer to build. No AI service, no network, no cost.

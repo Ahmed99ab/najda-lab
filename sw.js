@@ -1,4 +1,4 @@
-const CACHE = "najda-qa-shell-v5";
+const CACHE = "najda-qa-shell-v6";
 const SHELL = ["./", "./index.html", "./replay.js", "./visual-lab.js", "./card-studio.js", "./manifest.webmanifest", "./icons/pwa.svg"];
 const NETWORK_FIRST = new Set(["visual-lab.js", "card-studio.js", "report.json", "index.html", "studio.css", "data.js", "app.js", "studio.js"]);
 self.addEventListener("install", event => {
@@ -12,7 +12,7 @@ self.addEventListener("activate", event => {
 self.addEventListener("fetch", event => {
   if (event.request.method !== "GET") return;
   const name = new URL(event.request.url).pathname.split("/").pop();
-  const network = NETWORK_FIRST.has(name);
+  const network = NETWORK_FIRST.has(name) || name === "" || name === "manifest.webmanifest";
   event.respondWith((network ? fetch(event.request).then(response => {
     if (response.ok) {
       const copy = response.clone();

@@ -1,6 +1,7 @@
 /* Najda App Studio: original Najda styling (mint/gold), RTL, mobile-first */
 *{box-sizing:border-box}
-html,body{margin:0;height:100%}
+html,body{margin:0;height:100%;overscroll-behavior:none}
+html{height:100dvh}body{height:100dvh;touch-action:manipulation}
 body{display:flex;flex-direction:column;font-family:system-ui,-apple-system,"SF Arabic","Segoe UI","Noto Sans Arabic",Tahoma,sans-serif;background:#0b1512;color:#e8f4ed;overflow:hidden;-webkit-tap-highlight-color:transparent}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -110,7 +111,7 @@ body.full .sbars{top:calc(env(safe-area-inset-top,0px) + 8px)}body.full .shead{t
 body.full .tghead{margin-top:env(safe-area-inset-top)}
 body.full .andnav{display:none}
 body.full .mainbtn{bottom:0;inset-inline:0;border-radius:0}
-body.full .exitfull{display:block;position:fixed;bottom:84px;left:12px;z-index:30;width:42px;height:42px;border-radius:50%;border:0;background:#0b1512cc;color:#fff;font-size:20px;box-shadow:0 4px 14px #0006}
+body.full .exitfull{display:block;position:fixed;bottom:calc(66px + env(safe-area-inset-bottom,0px));left:8px;z-index:30;width:34px;height:34px;border-radius:50%;border:0;background:#0b151299;color:#fff;font-size:16px;opacity:.7;box-shadow:0 3px 10px #0005}
 body.full.panel-open .panel{top:0}
 @media (max-width:760px){
   .topbar{padding:6px 8px}
@@ -364,3 +365,53 @@ h3{margin:4px 0 6px;font-size:18px}h4{margin:10px 12px 6px;font-size:14px}
 .msg.me{align-self:flex-start;background:var(--acc);color:#fff}.v-night .msg.me{color:#0b1512}
 .inline-comments .composer{position:static}
 @media (prefers-reduced-motion:reduce){.app *,.app *:before{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+
+/* ---------- real phone / installed app ---------- */
+.app input,.app textarea,.app select{font-size:16px} /* stops iOS zoom-on-focus */
+.app{-webkit-touch-callout:none;touch-action:manipulation}
+.app img{-webkit-user-drag:none}
+body.full .tabs{height:calc(56px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px)}
+body.full .v-palm .tabs{bottom:calc(8px + env(safe-area-inset-bottom,0px));height:60px;padding-bottom:0}
+body.full .rail{bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+body.full .cinfo{bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+body.full .prog{bottom:calc(56px + env(safe-area-inset-bottom,0px))}
+body.full .sticky{bottom:calc(66px + env(safe-area-inset-bottom,0px))}
+body.full .composer.fixed{bottom:calc(56px + env(safe-area-inset-bottom,0px))}
+body.full .toast{bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+body.full .sheet{padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+body.full .sreply{bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+body.full .dev-tg .tghead{margin-top:env(safe-area-inset-top,0px)}
+body.full .dev-tg .bezel{background:var(--tg-bg,#f4f7f6)}
+body.full.standalone .exitfull{opacity:.45}
+.install{position:fixed;inset-inline:10px;bottom:calc(66px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#14231ef2;color:#fff;border-radius:16px;padding:10px 12px;box-shadow:0 8px 24px #0005;font-size:13px;animation:up .3s}
+.install[hidden]{display:none}
+.install b{width:100%}.install span{flex:1;opacity:.9}
+.install button{border:0;border-radius:10px;padding:6px 12px;background:#28765d;color:#fff}
+.install button[data-install=no]{background:none;padding:4px 6px}
+.urlbox{background:#0b1512;border:1px solid #24493e;border-radius:10px;padding:10px;font-size:13px;word-break:break-all;user-select:all;-webkit-user-select:all}
+
+/* ---------- design-assistant overrides ---------- */
+.app .scr{zoom:var(--zoom,1)}
+.app.hide-mail [data-to="inbox"].ic,.app.hide-bell [data-to="notifications"].ic,.app.hide-cart [data-to="cart"].ic,.app.hide-create .tabs .create,.app.hide-captions .cap,.app.hide-cta .cta{display:none!important}
+.app.float-nav .tabs{inset-inline:14px;bottom:14px;height:62px;padding-bottom:0;border-radius:31px;border:0;box-shadow:0 8px 24px #0003}
+/* chat */
+.chat-mode .pbody{display:flex;flex-direction:column;padding:0}
+.chatlog{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.cm{max-width:88%;padding:8px 12px;border-radius:14px;line-height:1.5;font-size:14px;white-space:pre-line}
+.cm.cm-me{align-self:flex-start;background:#28765d;color:#fff;border-end-start-radius:4px}
+.cm.cm-bot{align-self:flex-end;background:#16302a;border-end-end-radius:4px}
+.cm.cm-bot small{display:block;color:#8fb5a6;font-size:11.5px;margin-top:4px}
+.chatsugg{display:flex;gap:6px;overflow-x:auto;padding:6px 10px;scrollbar-width:none;border-top:1px solid #1e3a31}
+.chatsugg::-webkit-scrollbar{display:none}
+.chatsugg button{flex:none;background:#16302a;border:1px solid #24493e;border-radius:999px;padding:6px 11px;font-size:12.5px}
+.chatform{display:flex;gap:6px;padding:8px 10px calc(10px + env(safe-area-inset-bottom,0px))}
+.chatform input{flex:1;min-width:0;background:#0b1512;border:1px solid #24493e;border-radius:20px;padding:10px 14px;font-size:16px;color:#e8f4ed}
+.chatform button{border:0;border-radius:50%;width:42px;height:42px;background:#28765d;color:#fff;font-size:18px}
+.chatside{display:flex;gap:6px;align-items:center;padding:8px 12px 0;font-size:12px;color:#8fb5a6}
+.chatside button{background:#16302a;border:1px solid #24493e;border-radius:8px;padding:3px 10px;font-size:12px}.chatside button.on{background:#d7a83e;color:#1b1406;border-color:#d7a83e}
+.chatfab{display:none}
+body.full .chatfab{display:block;position:fixed;bottom:calc(106px + env(safe-area-inset-bottom,0px));left:8px;z-index:30;width:34px;height:34px;border-radius:50%;border:0;background:#28765dcc;color:#fff;font-size:15px;box-shadow:0 3px 10px #0005}
+@media (max-width:760px){.panel.chat-mode{height:min(58%,520px)}}
+body.full .panel.chat-mode{top:auto}
+@media (min-width:761px){body.full .panel.chat-mode{top:0;height:auto}}
+body.panel-open .chatfab,body.panel-open .exitfull,body.panel-open .install{display:none!important}
