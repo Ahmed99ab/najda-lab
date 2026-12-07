@@ -89,7 +89,22 @@ ul.defects li{padding:12px 14px;border-bottom:1px solid #1c372e}ul.defects li:la
 <div class="note"><b>دليل تسليم Telegram الحي:</b><ul><li>official: delivered command 229, bot reply 230, response confirmed, cleaned up</li><li>partner: delivered command 178, bot reply confirmed, cleaned up</li></ul></div>
 <div class="note"><b>حالة التحقق البشري:</b> انتهت نافذة التحقق واستُعيد إعداد staging · حتى 2026-12-03T09:01:01.340Z<br><small>هذا منفصل عن دليل Bot API: لا تُثبت الحصرية إلا بمشاهدة المرسل والمشرف والعضو العادي للعميل فعليًا.</small></div>
 <p><a href="out/live/live-rescue-control.png">لقطة حيّة مقتصّة لزر الإنقاذ — دون بيانات مستخدمين</a></p>
-<h2>حزم الاختبار</h2><table><thead><tr><th>الحزمة</th><th>الحالة</th><th>اختبارات</th><th>ناجح</th><th>فاشل</th><th>المدة</th><th>التتبع</th></tr></thead><tbody><tr class="pass">
+<h2>🌱 مختبر النمو الذاتي (حي من staging)</h2><section class="note"><p>سبع محركات تشتغل في Cloudflare كل ١٠ دقايق حتى لو الماك مطفي: اكتشاف الطلب، خريطة التوزيع، اختراع التجارب، كتابة المحتوى، التنفيذ بعد موافقتك، القياس الحقيقي، والتعلّم. ما ينشر شي ولا يصرف ولا ينشر للإنتاج بدون ضغطتك.</p></section><div id="gx-live" class="note"><p>⏳ جاري قراءة مختبر النمو الحي من staging…</p></div>
+<script>(async()=>{const box=document.getElementById('gx-live');const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+try{const g=await (await fetch('https://najda-api-staging.najda-cats.workers.dev/growth/summary',{cache:'no-store'})).json();box.textContent='';if(g.off){box.append(el('p',null,'مختبر النمو مطفي في هذه البيئة.'));return}
+const T=g.totals30d,rate=T.acquired?Math.round(100*T.activated/T.acquired)+'٪':'—',E=g.experiments||[],cnt=s=>E.filter(e=>e.status===s).length;
+const k=el('div','grid');for(const[v,l]of[[T.acquired,'دخلوا البوت (٣٠ يوم)'],[T.activated,'فعّلوا فعلاً'],[rate,'نسبة التفعيل'],[cnt('proposed'),'تجارب تنتظر موافقتك'],[cnt('running'),'تجارب شغالة'],[cnt('won')+' / '+cnt('killed'),'نجحت / انقتلت'],[(g.agents7d||[]).reduce((n,a)=>n+a.n,0),'تشغيل وكلاء (٧ أيام)']]){const d=el('div','kpi');d.append(el('b',null,String(v)),el('span',null,l));k.append(d)}box.append(k);
+box.append(el('p','muted','آخر جولة: '+(g.lastTick?new Date(g.lastTick).toLocaleString('ar-SA'):'لم تبدأ بعد')+' · المستخدم = شخص فتح البوت أول مرة من رابط تتبع، والمفعّل = بلّغ أو حفظ تنبيه أو تطوع.'));
+const tbl=(head,rows)=>{const t=el('table'),h=el('tr');head.forEach(x=>h.append(el('th',null,x)));const th=el('thead');th.append(h);const b=el('tbody');rows.forEach(r=>{const tr=el('tr',r.cls);r.cells.forEach(x=>tr.append(el('td',null,String(x))));b.append(tr)});t.append(th,b);return t};
+box.append(el('h3',null,'🧪 التجارب'));const st={proposed:'تنتظر موافقتك',running:'شغالة',won:'نجحت ✅',killed:'انقتلت',rejected:'مرفوضة'};
+box.append(E.length?tbl(['#','التجربة','القناة','الحالة','دخلوا','فعّلوا','النتيجة'],E.map(e=>({cls:e.status==='won'?'pass':e.status==='killed'?'fail':'',cells:[e.id,e.title,e.channel,st[e.status]||e.status,e.acquired,e.activated,e.verdict||'—']}))):el('p','muted','ما فيه تجارب بعد: أول جولة تقترح وترسل لك للموافقة.'));
+box.append(el('h3',null,'📡 مصادر المستخدمين الحقيقية'));box.append(tbl(['المصدر','دخلوا','فعّلوا'],(g.sources||[]).map(s=>({cells:[s.src,s.acquired,s.activated]}))));
+box.append(el('h3',null,'🛰 آليات التوزيع المبنية في نجدة'));box.append(tbl(['الآلية','حلقة الانتشار','دخلوا','فعّلوا'],(g.mechanisms||[]).map(m=>({cells:[m.label,m.loop,m.acquired,m.activated]}))));
+if((g.gaps||[]).length){box.append(el('h3',null,'🔎 فجوات الطلب'));const u=el('ul');g.gaps.forEach(x=>u.append(el('li',null,x)));box.append(u)}
+if((g.beliefs||[]).length){box.append(el('h3',null,'🧠 ما تعلّمه النظام'));box.append(tbl(['القناة','تجارب','دخلوا','فعّلوا','احتمال النجاح'],g.beliefs.map(b=>({cells:[b.channel,b.experiments,b.acquired,b.activated,Math.round(b.mean*100)+'٪']}))))}
+if((g.rejected||[]).length){box.append(el('h3',null,'🛡 أفكار رفضها النظام قبل ما توصلك'));box.append(tbl(['الفكرة','رفضها','السبب'],g.rejected.map(r=>({cells:[r.title,r.by==='policy'?'السياسة':'الناقد',r.why]}))))}
+box.append(el('p','muted','الذاكرة: '+Object.entries(g.memory||{}).map(([a,b])=>a+' '+b).join(' · ')));
+}catch(e){box.textContent='تعذّر الوصول لمختبر النمو الحي: '+e.message}})();</script><h2>حزم الاختبار</h2><table><thead><tr><th>الحزمة</th><th>الحالة</th><th>اختبارات</th><th>ناجح</th><th>فاشل</th><th>المدة</th><th>التتبع</th></tr></thead><tbody><tr class="pass">
     <td>worker</td>
     <td><span class="pill pass">ناجح</span></td>
     <td>32</td><td>32</td><td>0</td>
