@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- Isolation: this page can't talk to any server (no production, no Telegram, no payments). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b1512">
+<title>Najda App Studio · ستوديو تطبيق نجدة</title>
+<link rel="icon" href="../icons/pwa.svg">
+<link rel="stylesheet" href="studio.css?v=1">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html" title="رجوع لمختبر نجدة">🧪 <b>Najda App Studio</b><small>ستوديو تطبيق نجدة · بيانات اصطناعية فقط</small></a>
+  <nav class="devs" aria-label="الجهاز">
+    <button data-dev="iphone">📱 آيفون</button><button data-dev="android">🤖 أندرويد</button><button data-dev="tg">✈️ Mini App</button><button data-dev="ab">🆚 A/B</button>
+    <select id="abdev" aria-label="جهاز المقارنة" hidden><option value="iphone">آيفون</option><option value="android">أندرويد</option><option value="tg">Mini App</option></select>
+  </nav>
+  <nav class="tools" aria-label="الأدوات">
+    <button data-panel="features">⚙️<span>الميزات</span></button><button data-panel="compare">📊<span>مقارنة</span></button><button data-panel="approve">✅<span>اعتماد</span></button><button data-panel="versions">💾<span>نسخ</span></button><button data-panel="sim">🎭<span>محاكاة</span></button><button data-panel="devices">🔌<span>أجهزة</span></button><button id="fullbtn" title="التطبيق بملء الشاشة">⛶<span>ملء الشاشة</span></button>
+  </nav>
+</header>
+<main id="stage" class="stage" aria-live="off"></main>
+<aside id="panel" class="panel" hidden>
+  <div class="phead"><b id="paneltitle"></b><button id="panelclose" aria-label="إغلاق">✕</button></div>
+  <div id="panelbody" class="pbody"></div>
+</aside>
+<button id="exitfull" class="exitfull" title="رجوع للاستوديو">🧪</button>
+<div id="flash" class="flash" role="status"></div>
+<noscript>الاستوديو يحتاج JavaScript.</noscript>
+<script src="data.js?v=1"></script>
+<script src="app.js?v=1"></script>
+<script src="studio.js?v=1"></script>
+</body>
+</html>
