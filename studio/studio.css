@@ -415,3 +415,33 @@ body.full .chatfab{display:block;position:fixed;bottom:calc(106px + env(safe-are
 body.full .panel.chat-mode{top:auto}
 @media (min-width:761px){body.full .panel.chat-mode{top:0;height:auto}}
 body.panel-open .chatfab,body.panel-open .exitfull,body.panel-open .install{display:none!important}
+
+/* ---- Live Social Sandbox ---- */
+.sbbtn{background:#1d4d3f!important}
+.simwarn{background:#3a2c0c;color:#ffd98a;border:1px solid #6b5216;border-radius:10px;padding:8px 10px;font-size:12px;margin:4px 0 8px}
+.simwarn.small{font-size:11px}
+.sbclock{display:flex;justify-content:space-between;align-items:baseline;margin:6px 0;font-size:13px}.sbclock span{color:#8fb5a6;font-size:11px}
+#panelbody .row2{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}#panelbody .row2>*{flex:1;min-width:90px;text-align:center}
+#panelbody .kpis.small{flex-wrap:wrap}#panelbody .kpis.small div{flex:1 1 22%;background:#16302a;color:#8fb5a6;border-radius:8px;padding:6px;text-align:center;font-size:10.5px}#panelbody .kpis.small b{display:block;color:#e8f4ed;font-size:14px}
+#panelbody select{width:100%;background:#16302a;color:#e8f4ed;border:1px solid #24493e;border-radius:8px;padding:6px;margin-bottom:6px}
+#panelbody .range input{flex:1}#panelbody .range{margin:3px 0}
+#panelbody .mini{display:flex;align-items:center;gap:4px;font-size:12px}#panelbody .mini input{width:58px;background:#16302a;color:#e8f4ed;border:1px solid #24493e;border-radius:6px;padding:4px}
+#panelbody .tbl{width:100%;border-collapse:collapse;font-size:11px;margin:6px 0}#panelbody .tbl th,#panelbody .tbl td{border-bottom:1px solid #1e3a31;padding:4px 3px;text-align:center}
+#panelbody code{direction:ltr;unicode-bidi:embed;font-size:11px}
+#panelbody .btn{border:1px solid #24493e;background:#16302a;color:#e8f4ed;border-radius:10px;padding:8px 10px;font:inherit;font-size:13px;cursor:pointer}
+#panelbody .btn.pri{background:#28765d;border-color:#28765d;color:#fff}#panelbody .btn.block{display:block;width:100%;margin:6px 0}
+#panelbody .btn[disabled]{opacity:.5}
+.spark{width:100%;height:46px;color:#7ef0c6;display:block;margin:4px 0}
+.app .spark{color:var(--acc)}
+body.usermode .exitfull,body.usermode .chatfab,body.usermode .install,body.usermode .topbar,body.usermode .panel{display:none!important}
+/* simulated Telegram source attribution (Meet2Vibe-style embed look, clearly marked SIM) */
+.app .tgsrc{display:flex;align-items:center;gap:8px;margin:0 10px 6px;padding:7px 9px;border-radius:12px;background:color-mix(in srgb,#2aabee 12%,var(--card));border:1px solid color-mix(in srgb,#2aabee 35%,transparent)}
+.app .tgsrc .tgi{font-size:16px}.app .tgsrc b{display:block;font-size:12.5px}.app .tgsrc small{font-size:10.5px;color:var(--mut);direction:rtl}
+.app .tgsrc .tgtag{font-size:9px;font-weight:700;letter-spacing:.5px;background:#2aabee;color:#fff;border-radius:6px;padding:2px 5px}
+.app .tgtext{margin:0 10px 6px;padding:12px;border-radius:12px;background:color-mix(in srgb,#2aabee 7%,var(--card));font-size:14px;line-height:1.6}
+.app .tile .ttext{display:flex;align-items:center;justify-content:center;height:100%;padding:6px;font-size:10px;text-align:center;background:color-mix(in srgb,#2aabee 12%,var(--card));color:var(--ink)}
+.app .slideshow{position:absolute;inset:0}.app .slideshow img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:sbfade calc(var(--n) * 2.5s) infinite;animation-delay:calc(var(--k) * 2.5s)}
+@keyframes sbfade{0%{opacity:0;transform:scale(1.04)}6%{opacity:1}25%{opacity:1}31%{opacity:0;transform:scale(1.1)}100%{opacity:0}}
+.app .simtag{display:block;margin:4px 0;color:var(--mut);font-size:11.5px}
+.app .onboard h3{margin:4px 0}.app .onboard fieldset{border:0;padding:0;margin:6px 0;display:flex;flex-wrap:wrap;gap:6px}.app .onboard legend{font-size:13px;margin-bottom:4px}
+.app .onboard .chip input{margin:0 0 0 4px}

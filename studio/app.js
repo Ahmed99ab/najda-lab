@@ -5,14 +5,15 @@
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const num = n => (n >= 1e6 ? (n / 1e6).toFixed(1) + "M" : n >= 1e3 ? (n / 1e3).toFixed(n >= 1e4 ? 0 : 1) + "K" : String(n)).replace(/\.0(?=[KM])/, "");
   const ar = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
-  const ago = t => { const m = Math.max(1, Math.round((Date.now() - t) / 60000)); return m < 60 ? `قبل ${ar(m)} د` : m < 1440 ? `قبل ${ar(Math.round(m / 60))} س` : `قبل ${ar(Math.round(m / 1440))} يوم`; };
+  const NOW = () => (NS.now ? NS.now() : Date.now());
+  const ago = t => { const m = Math.max(1, Math.round((NOW() - t) / 60000)); return m < 60 ? `قبل ${ar(m)} د` : m < 1440 ? `قبل ${ar(Math.round(m / 60))} س` : `قبل ${ar(Math.round(m / 1440))} يوم`; };
   const sar = n => `${ar(n)} ر.س`;
   NS.esc = esc;
 
   const KIND = {
     rescue: { label: "إنقاذ", icon: "🚑", cls: "k-rescue" }, adopt: { label: "تبني", icon: "🏡", cls: "k-adopt" },
     lost: { label: "مفقود", icon: "🔎", cls: "k-lost" }, found: { label: "معثور عليه", icon: "📍", cls: "k-found" },
-    market: { label: "سوق", icon: "🛍", cls: "k-market" }, photo: { label: "", icon: "", cls: "" },
+    market: { label: "سوق", icon: "🛍", cls: "k-market" }, photo: { label: "", icon: "", cls: "" }, tg: { label: "", icon: "📡", cls: "k-tg" },
   };
   const ROLE = { member: "", creator: "✦ صانع محتوى", volunteer: "🦺 متطوع", merchant: "🛍 تاجر" };
   const REACTIONS = ["🧡", "😿", "🙏", "💪", "😂"];
@@ -33,9 +34,10 @@
       this.render();
     }
     get s() { return this.store.state; }
+    get sb() { return this.store.sandbox || null; }
     get cfg() { return this.store.config(this.side); }
     on(f) { return !!this.cfg.toggles[f]; }
-    user(id) { return this.s.users.find(u => u.id === id) || { name: "؟", handle: "", hue: 0, role: "member" }; }
+    user(id) { return (this.sb ? this.sb.user(id) : this.s.users.find(u => u.id === id)) || { name: "؟", handle: "", hue: 0, role: "member" }; }
     track(ev) { this.store.track(this.side, ev); }
     get route() { return this.stack[this.stack.length - 1]; }
     go(name, params = {}) { NS.onGo?.(); this.stack.push({ name, ...params }); this.overlay = null; this.render(); this.scrollTop(); this.store.emitNav(this); }
@@ -58,6 +60,7 @@
       return `<button class="btn ${small ? "sm" : ""} ${f ? "ghost" : "pri"}" data-act="follow" data-id="${id}" data-bind-follow="${id}">${f ? "تتابعه" : "تابع"}</button>`;
     }
     carousel(p) {
+      if (!p.media.length) return "";
       const imgs = p.media.map((m, i) => `<div class="slide"><img alt="صورة اصطناعية ${i + 1}" src="${NS.art(m)}" loading="lazy" draggable="false"></div>`).join("");
       const dots = p.media.length > 1 ? `<div class="dots" data-dots="${p.id}">${p.media.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div><span class="count" data-count="${p.id}">١/${ar(p.media.length)}</span>` : "";
       const k = KIND[p.kind];
@@ -78,7 +81,8 @@
       const nComments = (s.comments[p.id] || []).length;
       return `<article class="post" data-post="${p.id}">
         <header>${this.avatar(u)}<div class="who" data-act="profile" data-id="${u.id}"><b>${esc(u.name)}</b>${ROLE[u.role] ? `<small class="role">${ROLE[u.role]}</small>` : ""}<small>${com ? `في <a data-act="nav" data-to="community" data-id="${com.id}">${esc(com.name)}</a> · ` : ""}${esc(u.city)} · ${ago(p.at)}</small></div>${this.followBtn(u.id, true)}<button class="ic" data-act="more" data-id="${p.id}" aria-label="المزيد">⋯</button></header>
-        ${this.carousel(p)}
+        ${p.src ? `<div class="tgsrc"><span class="tgi">📡</span><div class="grow"><b>${esc(p.src.title)}</b><small>t.me/${esc(p.src.handle)}/${ar(p.src.msg)} · مصدر Telegram <u>محاكى</u></small></div><span class="tgtag">SIM</span></div>` : ""}
+        ${this.carousel(p)}${p.src && !p.media.length ? `<p class="tgtext">${esc(p.text)}</p>` : ""}
         <div class="acts">
           <button class="ic ${liked ? "on" : ""}" data-act="like" data-id="${p.id}" data-bind-like="${p.id}" aria-label="أعجبني">${react || (liked ? "🧡" : "🤍")}</button>
           <button class="ic" data-act="comments" data-id="${p.id}" aria-label="تعليقات">💬</button>
@@ -108,17 +112,24 @@
     // ---------- screens ----------
     sHome() {
       const s = this.s;
-      let posts = [...s.posts];
+      if (this.sb && !this.user("me").created) return NS.sandboxOnboard ? NS.sandboxOnboard(this) : { html: "" };
+      let posts = this.sb ? this.sbFeed() : [...s.posts];
       if (!this.on("marketplace")) posts = posts.filter(p => p.kind !== "market");
       if (this.on("nearbyFirst")) {
         const pr = p => (p.kind === "rescue" ? 0 : p.kind === "lost" ? 1 : 2);
         posts.sort((a, b) => pr(a) - pr(b) || b.at - a.at);
-      } else posts.sort((a, b) => b.at - a.at);
+      } else if (!this.sb) posts.sort((a, b) => b.at - a.at);
       const urgent = s.rescue.filter(r => r.urgent && r.status !== "تم الإنقاذ").sort((a, b) => a.km - b.km)[0];
       const banner = this.on("urgencyBanner") && urgent ? `<div class="urgent" data-act="nav" data-to="case" data-id="${urgent.id}"><span class="pulse"></span><div><b>🚨 إنقاذ عاجل على بعد ${ar(urgent.km)} كم</b><small>${esc(urgent.need)} · ${esc(urgent.area)}، ${esc(urgent.city)}</small></div><span>←</span></div>` : "";
-      const suggest = this.on("suggestions") ? `<section class="suggest"><h4>اقتراحات للمتابعة</h4><div class="hs">${s.users.filter(u => u.id !== s.me && !s.following.includes(u.id)).slice(0, 8).map(u => `<div class="scard">${this.avatar(u, 54)}<b>${esc(u.name)}</b><small>${ROLE[u.role] || esc(u.city)}</small>${this.followBtn(u.id, true)}</div>`).join("")}</div></section>` : "";
+      const suggest = this.on("suggestions") ? `<section class="suggest"><h4>اقتراحات للمتابعة</h4><div class="hs">${(this.sb ? this.sb.suggestFor("me", 8) : s.users.filter(u => u.id !== s.me && !s.following.includes(u.id)).slice(0, 8)).map(u => `<div class="scard">${this.avatar(u, 54)}<b>${esc(u.name)}</b><small>${ROLE[u.role] || esc(u.city)}</small>${this.followBtn(u.id, true)}</div>`).join("")}</div></section>` : "";
       const html = posts.map((p, i) => this.postCard(p) + (i === 2 ? suggest : "")).join("");
-      return { html: this.header() + `<div class="scr">${banner}${this.storiesRow()}${html}<p class="end">وصلت للنهاية 🐾 كل المحتوى هنا اصطناعي</p></div>` };
+      return { html: this.header() + `<div class="scr">${banner}${this.storiesRow()}${html}${this.sb ? `<button class="btn ghost block" data-act="sbmore">↻ حمّل منشورات جديدة</button><p class="end">🧪 مجتمع محاكى: ١٠٠٠ مستخدم افتراضي، كل التفاعل نتيجة نموذج، مو ناس حقيقيين</p>` : `<p class="end">وصلت للنهاية 🐾 كل المحتوى هنا اصطناعي</p>`}</div>` };
+    }
+    sbFeed() {
+      const now = NOW(), mine = this.s.posts.filter(p => p.by === "me" && now - p.at < 6 * 3600000);
+      this.feedCache ||= this.sb.feedFor("me", 40, this.feedSalt || 0);
+      const live = new Set(this.s.posts.map(p => p.id));
+      return [...mine, ...this.feedCache.filter(p => p.by !== "me" && live.has(p.id))];
     }
     sExplore() {
       const s = this.s, q = this.query.trim();
@@ -130,29 +141,29 @@
     exploreResults() {
       const s = this.s, q = this.query.trim(), f = this.filter;
       if (f === "people" || (q && f === "all")) {
-        const ppl = s.users.filter(u => u.id !== s.me && (!q || (u.name + u.handle + u.city).includes(q)));
+        const ppl = s.users.filter(u => u.id !== s.me && (!q || (u.name + u.handle + u.city).includes(q))).slice(0, this.sb ? 40 : 999);
         const comms = this.on("communities") ? s.communities.filter(c => !q || c.name.includes(q)) : [];
         const peopleHtml = `<div class="list">${ppl.map(u => `<div class="row">${this.avatar(u, 42)}<div class="grow" data-act="profile" data-id="${u.id}"><b>${esc(u.name)}</b><small>@${esc(u.handle)} · ${ROLE[u.role] || esc(u.city)}</small></div>${this.followBtn(u.id, true)}</div>`).join("")}</div>`;
         if (f === "people") return peopleHtml;
-        const posts = s.posts.filter(p => p.text.includes(q));
+        const posts = s.posts.filter(p => p.text.includes(q)).slice(0, 90);
         return `${comms.map(c => `<div class="row" data-act="nav" data-to="community" data-id="${c.id}"><span class="cov sm" style="--h:${NS.hash(c.id) % 360}">${c.emoji}</span><div class="grow"><b>${esc(c.name)}</b><small>${ar(num(c.members))} عضو</small></div></div>`).join("")}${peopleHtml}${this.grid(posts)}${!ppl.length && !posts.length && !comms.length ? '<p class="empty">ما لقينا شي، جرّب كلمة ثانية</p>' : ""}`;
       }
       let posts = s.posts.filter(p => f === "all" || p.kind === f || (f === "lost" && p.kind === "found"));
       if (!this.on("marketplace")) posts = posts.filter(p => p.kind !== "market");
-      return this.grid(posts, this.on("clips") && f === "all");
+      return this.grid(this.sb ? posts.slice(0, 90) : posts, this.on("clips") && f === "all");
     }
     grid(posts, withClips) {
-      const tiles = posts.map(p => `<div class="tile" data-act="nav" data-to="post" data-id="${p.id}"><img src="${NS.art(p.media[0])}" alt="" loading="lazy">${p.media.length > 1 ? '<i class="multi">❐</i>' : ""}${KIND[p.kind].icon ? `<i class="kk">${KIND[p.kind].icon}</i>` : ""}</div>`);
-      if (withClips) this.s.clips.forEach((c, i) => tiles.splice(i * 5 + 1, 0, `<div class="tile tall" data-act="clipAt" data-i="${i}"><img src="${NS.art(c.art, { w: 360, h: 640 })}" alt="" loading="lazy"><i class="multi">▶ ${ar(num(c.views))}</i></div>`));
+      const tiles = posts.map(p => `<div class="tile" data-act="nav" data-to="post" data-id="${p.id}">${p.media.length ? `<img src="${NS.art(p.media[0])}" alt="" loading="lazy">` : `<span class="ttext">${esc(p.text.slice(0, 60))}</span>`}${p.media.length > 1 ? '<i class="multi">❐</i>' : ""}${KIND[p.kind].icon ? `<i class="kk">${KIND[p.kind].icon}</i>` : ""}</div>`);
+      if (withClips) this.s.clips.slice(0, 20).forEach((c, i) => tiles.splice(i * 5 + 1, 0, `<div class="tile tall" data-act="clipAt" data-i="${i}"><img src="${NS.art(c.art, { w: 360, h: 640 })}" alt="" loading="lazy"><i class="multi">▶ ${ar(num(c.views))}</i></div>`));
       return `<div class="grid3">${tiles.join("")}</div>`;
     }
     sClips(start = 0) {
       if (!this.on("clips")) return { html: this.header("مقاطع", { back: true }) + `<div class="scr"><p class="empty">ميزة المقاطع مقفلة في هذا الإصدار التجريبي</p></div>` };
       const s = this.s;
-      const items = s.clips.map((c, i) => {
+      const items = s.clips.slice(0, this.sb ? 30 : 999).map((c, i) => {
         const u = this.user(c.by), liked = s.liked[c.id];
         return `<section class="clip" data-clip="${c.id}" data-i="${i}" style="--d:${c.dur}s">
-          <div class="video anim-${c.anim}" data-act="clipTap" data-id="${c.id}" style="--dur:${c.dur}s"><img src="${NS.art(c.art, { w: 360, h: 640 })}" alt="مقطع اصطناعي" draggable="false"><span class="sparkles">✨</span><span class="paused">▶</span><span class="burst" data-burst="${c.id}">🧡</span></div>
+          <div class="video anim-${c.anim}" data-act="clipTap" data-id="${c.id}" style="--dur:${c.dur}s">${c.frames ? `<div class="slideshow" style="--n:${c.frames.length}">${c.frames.map((f, k) => `<img src="${NS.art(f, { w: 360, h: 640 })}" alt="" style="--k:${k}" draggable="false">`).join("")}</div>` : `<img src="${NS.art(c.art, { w: 360, h: 640 })}" alt="مقطع اصطناعي" draggable="false">`}<span class="sparkles">✨</span><span class="paused">▶</span><span class="burst" data-burst="${c.id}">🧡</span></div>
           <div class="rail"><div>${this.avatar(u, 42)}${u.id !== s.me && !s.following.includes(u.id) ? `<button class="plus" data-act="follow" data-id="${u.id}">＋</button>` : ""}</div>
             <button data-act="like" data-id="${c.id}" data-bind-like="${c.id}" class="${liked ? "on" : ""}">${liked ? "🧡" : "🤍"}<small data-bind-likes-n="${c.id}">${ar(num(c.likes + (liked ? 1 : 0)))}</small></button>
             <button data-act="comments" data-id="${c.id}">💬<small>${ar(num(c.comments + (s.comments[c.id] || []).length))}</small></button>
@@ -168,11 +179,11 @@
     sProfile(id) {
       const s = this.s, u = this.user(id || s.me), me = u.id === s.me;
       const posts = s.posts.filter(p => p.by === u.id);
-      const followers = u.followers + (s.following.includes(u.id) ? 1 : 0);
+      const followers = this.sb ? u.followers : u.followers + (s.following.includes(u.id) ? 1 : 0);
       const tab = this.route.ptab || "posts";
       let dash = "";
       if (me) {
-        const persona = this.user(this.store.persona);
+        const persona = this.user(this.sb ? "me" : this.store.persona);
         if (persona.role === "merchant") {
           const mine = s.products.filter(p => p.merchant === persona.id);
           const sales = s.orders.flatMap(o => o.items).filter(i => mine.some(p => p.id === i.id));
@@ -187,9 +198,11 @@
       const grid = tab === "posts" ? this.grid(posts) : tab === "saved" ? this.grid(s.posts.filter(p => s.saved[p.id])) : `<div class="list">${s.orders.length ? s.orders.map(o => `<div class="row"><span class="kk">🧾</span><div class="grow"><b>${esc(o.ref)}</b><small>${ar(o.items.length)} منتج · ${sar(o.total)} · ${esc(o.status)}</small></div></div>`).join("") : '<p class="empty">ما فيه طلبات بعد</p>'}</div>`;
       return {
         html: this.header(me ? "حسابي" : u.name, { back: !me || this.stack.length > 1, icons: me }) + `<div class="scr"><div class="prof">
-          <div class="ptop">${this.avatar(u, 84, s.stories.some(x => x.user === u.id))}<div class="stats"><div><b>${ar(posts.length)}</b>منشور</div><div><b>${ar(num(followers))}</b>متابع</div><div><b>${ar(me ? s.following.length : 100 + (NS.hash(u.id) % 300))}</b>يتابع</div></div></div>
+          <div class="ptop">${this.avatar(u, 84, s.stories.some(x => x.user === u.id))}<div class="stats"><div><b>${ar(posts.length)}</b>منشور</div><div><b>${ar(num(followers))}</b>متابع</div><div><b>${ar(me ? s.following.length : this.sb ? (u.following || []).length : 100 + (NS.hash(u.id) % 300))}</b>يتابع</div></div></div>
           <b class="pname">${esc(u.name)} ${ROLE[u.role] ? `<small class="role">${ROLE[u.role]}</small>` : ""}</b><small class="mut">@${esc(u.handle)} · ${esc(u.area)}، ${esc(u.city)}</small><p>${esc(u.bio)}</p>
-          <div class="pacts">${me ? `<button class="btn ghost" data-act="persona">تبديل الشخصية</button><button class="btn ghost" data-act="nav" data-to="create">＋ نشر</button>` : `${this.followBtn(u.id)}<button class="btn ghost" data-act="dm" data-id="${u.id}">رسالة</button>${this.on("tips") && u.role === "creator" ? `<button class="btn ghost" data-act="tip" data-id="${u.id}">🎁 ادعم</button>` : ""}`}</div>
+          ${this.sb && !me && u.p ? `<small class="simtag">🧪 شخصية محاكاة: ${esc(NS.simLib.PERSONA_AR[u.p])} · اهتمامات: ${esc(NS.simLib.TOPICS.map((t, k) => [t, u.i[k]]).sort((a, b) => b[1] - a[1]).slice(0, 2).map(x => NS.simLib.TOPIC_AR[x[0]]).join("، "))}</small>` : ""}
+          ${this.sb && me ? NS.sandboxMyStats?.(this) || "" : ""}
+          <div class="pacts">${me ? `${this.sb ? "" : `<button class="btn ghost" data-act="persona">تبديل الشخصية</button>`}<button class="btn ghost" data-act="nav" data-to="create">＋ نشر</button>` : `${this.followBtn(u.id)}<button class="btn ghost" data-act="dm" data-id="${u.id}">رسالة</button>${this.on("tips") && u.role === "creator" ? `<button class="btn ghost" data-act="tip" data-id="${u.id}">🎁 ادعم</button>` : ""}`}</div>
           ${dash}</div>
           <div class="ptabs"><button class="${tab === "posts" ? "on" : ""}" data-act="ptab" data-id="posts">▦ المنشورات</button>${me ? `<button class="${tab === "saved" ? "on" : ""}" data-act="ptab" data-id="saved">🔖 المحفوظة</button><button class="${tab === "orders" ? "on" : ""}" data-act="ptab" data-id="orders">🧾 طلباتي</button>` : ""}</div>
           ${grid || '<p class="empty">لا يوجد</p>'}</div>`,
@@ -220,7 +233,7 @@
       return { html: this.header("التنبيهات", { back: true, icons: false }) + `<div class="scr"><div class="list">${html}</div><p class="end">${this.on("liveSim") ? "المحاكاة الحية شغالة: بتوصلك تنبيهات اصطناعية" : "فعّل «المحاكاة الحية» من لوحة الميزات لتنبيهات تلقائية"}</p></div>` };
     }
     sInbox() {
-      const s = this.s, ppl = s.following.map(id => this.user(id));
+      const s = this.s, ppl = [...new Set([...Object.keys(s.dms || {}), ...s.following])].map(id => this.user(id));
       const thread = this.route.id;
       if (thread) {
         const u = this.user(thread); const msgs = (s.dms = s.dms || {})[thread] || [{ me: false, t: "هلا! شكراً على المتابعة 🐾" }];
@@ -421,7 +434,8 @@
       const on = force ?? !s.liked[id];
       if (!!s.liked[id] === on) { if (on) this.burst(id); return; }
       if (on) { s.liked[id] = 1; this.track("like"); this.burst(id); } else { delete s.liked[id]; delete s.reacted[id]; }
-      if (p) p.likes += on ? 1 : -1;
+      if (this.sb) this.sb.act("like", { id, on });
+      else if (p) p.likes += on ? 1 : -1;
       this.haptic();
       this.store.commit({ light: true });
     }
@@ -454,28 +468,29 @@
       if (f === "search") return;
       if (f === "comment") {
         const list = (s.comments[form.dataset.id] ||= []);
-        list.push({ id: "mc" + Date.now(), by: s.me, text: fd.t, at: Date.now(), likes: 0 });
-        this.track("comment"); this.store.commit(); this.toast("تم نشر التعليق", "💬");
-        if (this.on("liveSim")) this.store.later(() => { list.push({ id: "sc" + Date.now(), by: s.users[Math.floor(Math.random() * 10)].id, text: NS.COMMENTS[Math.floor(Math.random() * NS.COMMENTS.length)], at: Date.now(), likes: 0 }); this.store.notify({ icon: "💬", text: "رد أحد على تعليقك" }); this.store.commit(); }, 2500);
+        list.push({ id: "mc" + Date.now(), by: s.me, text: fd.t, at: NOW(), likes: 0 });
+        this.track("comment"); if (this.sb) this.sb.act("comment", { id: form.dataset.id }); this.store.commit(); this.toast("تم نشر التعليق", "💬");
+        if (this.on("liveSim") && !this.sb) this.store.later(() => { list.push({ id: "sc" + Date.now(), by: s.users[Math.floor(Math.random() * 10)].id, text: NS.COMMENTS[Math.floor(Math.random() * NS.COMMENTS.length)], at: NOW(), likes: 0 }); this.store.notify({ icon: "💬", text: "رد أحد على تعليقك" }); this.store.commit(); }, 2500);
         return;
       }
-      if (f === "cpost") { s.posts.unshift({ id: "my" + Date.now(), kind: "photo", by: s.me, at: Date.now(), text: fd.t, media: ["mine" + Date.now()], community: form.dataset.id, likes: 0, shares: 0, saves: 0, views: 0 }); this.track("post"); this.store.commit(); this.toast("نُشر في المجتمع"); return; }
-      if (f === "dm") { (s.dms ||= {})[form.dataset.id] = [...(s.dms[form.dataset.id] || [{ me: false, t: "هلا! شكراً على المتابعة 🐾" }]), { me: true, t: fd.t }]; this.store.commit(); this.store.later(() => { s.dms[form.dataset.id].push({ me: false, t: ["أبشر 🌷", "تمام، نتواصل", "الله يعطيك العافية", "وصلت 👍"][Math.floor(Math.random() * 4)] }); this.store.commit(); }, 1500); return; }
+      if (f === "cpost") { const cp = { id: "my" + Date.now(), kind: "photo", by: s.me, at: NOW(), text: fd.t, media: ["mine" + Date.now()], community: form.dataset.id, likes: 0, shares: 0, saves: 0, views: 0 }; if (this.sb) this.sb.act("post", { post: cp }); else s.posts.unshift(cp); this.track("post"); this.store.commit(); this.toast("نُشر في المجتمع"); return; }
+      if (f === "dm") { (s.dms ||= {})[form.dataset.id] = [...(s.dms[form.dataset.id] || [{ me: false, t: "هلا! شكراً على المتابعة 🐾" }]), { me: true, t: fd.t }]; this.store.commit(); if (this.sb) { this.sb.act("dm", { to: form.dataset.id }); return; } this.store.later(() => { s.dms[form.dataset.id].push({ me: false, t: ["أبشر 🌷", "تمام، نتواصل", "الله يعطيك العافية", "وصلت 👍"][Math.floor(Math.random() * 4)] }); this.store.commit(); }, 1500); return; }
       if (f === "sreply") { if (fd.t) { this.toast("تم إرسال الرد", "✉️"); this.track("storyReply"); } return; }
-      if (f === "apply") { s.applications.push({ ref: form.dataset.id, status: "مستلم", step: 0, at: Date.now(), ...fd }); const a = s.adopt.find(x => x.id === form.dataset.id); a.apps++; this.track("adoptApply"); this.stack.pop(); this.store.commit(); this.toast("وصل طلبك! تقدر تتابع الحالة هنا", "🏡"); this.store.notify({ icon: "🏡", text: `طلب تبني ${a.cat}: مستلم` }); return; }
-      if (f === "sighting") { const l = s.lost.find(x => x.id === form.dataset.id); l.sightings++; s.sightings.push({ ref: l.id, where: fd.where, at: Date.now() }); this.track("sighting"); this.store.commit(); this.toast("وصل بلاغك لصاحب الإعلان", "👀"); return; }
+      if (f === "apply") { s.applications.push({ ref: form.dataset.id, status: "مستلم", step: 0, at: NOW(), ...fd }); const a = s.adopt.find(x => x.id === form.dataset.id); a.apps++; this.track("adoptApply"); this.stack.pop(); this.store.commit(); this.toast("وصل طلبك! تقدر تتابع الحالة هنا", "🏡"); this.store.notify({ icon: "🏡", text: `طلب تبني ${a.cat}: مستلم` }); return; }
+      if (f === "sighting") { const l = s.lost.find(x => x.id === form.dataset.id); l.sightings++; s.sightings.push({ ref: l.id, where: fd.where, at: NOW() }); this.track("sighting"); this.store.commit(); this.toast("وصل بلاغك لصاحب الإعلان", "👀"); return; }
       if (f === "create") {
         const t = form.dataset.type, seed = form.dataset.seed, id = "my" + Date.now(), media = [0, 1, 2].map(i => seed + i);
         const city = NS.CITIES.find(c => c.name === fd.city) || NS.CITIES[0];
-        const post = { id, kind: t === "clip" ? "photo" : t, by: s.me, at: Date.now(), text: fd.text, media, community: fd.community || null, likes: 0, shares: 0, saves: 0, views: 0 };
-        if (t === "rescue") { const r = { id: "rm" + Date.now(), by: s.me, cat: "قطة", city: city.name, area: city.areas[0], km: 0.3, status: "جديد", urgent: !!fd.urgent, need: fd.need, goal: 300, raised: 0, volunteers: [], art: seed }; s.rescue.unshift(r); post.ref = r.id; post.media = [r.id + "a", r.id + "b", r.id + "c"]; }
-        if (t === "adopt") { const a = { id: "am" + Date.now(), by: s.me, cat: fd.cat, age: fd.age, gender: "أنثى", city: city.name, vaccinated: true, neutered: false, temper: "لطيفة", apps: 0 }; s.adopt.unshift(a); post.ref = a.id; post.media = ["a", "b", "c", "d"].map(k => a.id + k); }
-        if (t === "lost") { const l = { id: "lm" + Date.now(), by: s.me, kind: "lost", cat: fd.cat, city: city.name, area: city.areas[0], when: "اليوم", mark: fd.mark, sightings: 0 }; s.lost.unshift(l); post.ref = l.id; post.media = [l.id + "a", l.id + "b"]; }
-        if (t === "market") { const p = { id: "pm" + Date.now(), title: fd.title, price: +fd.price || 1, icon: "🆕", merchant: this.store.persona, stock: 10, sold: 0, rating: "5.0", art: seed }; s.products.unshift(p); post.ref = p.id; post.by = this.store.persona; }
-        if (t === "clip") { s.clips.unshift({ id: "clm" + Date.now(), by: s.me, art: seed + "0", anim: "zoom", text: fd.text, sound: "صوت أصلي · أنت", likes: 0, comments: 0, shares: 0, views: 0, dur: 9 }); this.track("post"); this.store.commit(); this.setTab("clips"); this.toast("نُشر المقطع", "🎬"); return; }
-        s.posts.unshift(post); this.track("post");
+        const post = { id, kind: t === "clip" ? "photo" : t, by: s.me, at: NOW(), text: fd.text, media, community: fd.community || null, likes: 0, shares: 0, saves: 0, views: 0 };
+        let ent = null, entKind = null;
+        if (t === "rescue") { const r = { id: "rm" + Date.now(), by: s.me, cat: "قطة", city: city.name, area: city.areas[0], km: 0.3, status: "جديد", urgent: !!fd.urgent, need: fd.need, goal: 300, raised: 0, volunteers: [], art: seed }; ent = r; entKind = "rescue"; if (!this.sb) s.rescue.unshift(r); post.ref = r.id; post.media = [r.id + "a", r.id + "b", r.id + "c"]; }
+        if (t === "adopt") { const a = { id: "am" + Date.now(), by: s.me, cat: fd.cat, age: fd.age, gender: "أنثى", city: city.name, vaccinated: true, neutered: false, temper: "لطيفة", apps: 0 }; ent = a; entKind = "adopt"; if (!this.sb) s.adopt.unshift(a); post.ref = a.id; post.media = ["a", "b", "c", "d"].map(k => a.id + k); }
+        if (t === "lost") { const l = { id: "lm" + Date.now(), by: s.me, kind: "lost", cat: fd.cat, city: city.name, area: city.areas[0], when: "اليوم", mark: fd.mark, sightings: 0 }; ent = l; entKind = "lost"; if (!this.sb) s.lost.unshift(l); post.ref = l.id; post.media = [l.id + "a", l.id + "b"]; }
+        if (t === "market") { const p = { id: "pm" + Date.now(), title: fd.title, price: +fd.price || 1, icon: "🆕", merchant: this.store.persona, stock: 10, sold: 0, rating: "5.0", art: seed }; if (this.sb) p.merchant = "me"; ent = p; entKind = "products"; if (!this.sb) s.products.unshift(p); post.ref = p.id; post.by = this.sb ? "me" : this.store.persona; }
+        if (t === "clip") { const cl = { id: "clm" + Date.now(), by: s.me, art: seed + "0", anim: "zoom", text: fd.text, sound: "صوت أصلي · أنت", likes: 0, comments: 0, shares: 0, views: 0, dur: 9 }; if (this.sb) this.sb.act("clip", { clip: cl }); else s.clips.unshift(cl); this.track("post"); this.store.commit(); this.setTab("clips"); this.toast("نُشر المقطع", "🎬"); return; }
+        if (this.sb) this.sb.act("post", { post, entity: ent, entKind }); else s.posts.unshift(post); this.track("post");
         this.store.commit(); this.setTab("home"); this.toast("تم النشر داخل الاستوديو", "✅");
-        if (t === "rescue" && this.on("liveSim")) this.store.later(() => { const r = s.rescue[0]; r.volunteers.push("u2"); r.status = "متطوع بالطريق"; this.store.notify({ icon: "🦺", text: "سارة (متطوعة تجريبية) قبلت بلاغك وهي بالطريق" }); this.store.commit(); }, 4000);
+        if (t === "rescue" && this.on("liveSim") && !this.sb) this.store.later(() => { const r = s.rescue[0]; r.volunteers.push("u2"); r.status = "متطوع بالطريق"; this.store.notify({ icon: "🦺", text: "سارة (متطوعة تجريبية) قبلت بلاغك وهي بالطريق" }); this.store.commit(); }, 4000);
       }
     }
     onClick(e) {
@@ -495,19 +510,19 @@
         case "clipTap": { const now = Date.now(), v = t; if (this.on("doubleTapLike") && now - (this.taps[id] || 0) < 320) { this.taps[id] = 0; clearTimeout(this.clipT); this.like(id, true); return; } this.taps[id] = now; clearTimeout(this.clipT); this.clipT = setTimeout(() => { const playing = v.classList.toggle("playing"); v.classList.toggle("user-paused", !playing); }, 260); return; }
         case "clipAt": this.tab = "clips"; this.stack = [{ name: "clips", i: +t.dataset.i }]; this.render(); return;
         case "save": if (s.saved[id]) delete s.saved[id]; else { s.saved[id] = 1; this.toast("انحفظ في «المحفوظة»", "🔖"); this.track("save"); } if (this.overlay) this.overlay = null; this.store.commit({ light: !this.overlay }); if (this.overlay === null) this.render(true); return;
-        case "follow": { const i = s.following.indexOf(id); if (i >= 0) s.following.splice(i, 1); else { s.following.push(id); this.track("follow"); this.toast(`صرت تتابع ${this.user(id).name}`, "👥"); } this.haptic(); this.store.commit(); return; }
+        case "follow": { const i = s.following.indexOf(id); if (this.sb) { this.sb.act("follow", { id, on: i < 0 }); if (i < 0) { this.track("follow"); this.toast(`صرت تتابع ${this.user(id).name}`, "👥"); } } else if (i >= 0) s.following.splice(i, 1); else { s.following.push(id); this.track("follow"); this.toast(`صرت تتابع ${this.user(id).name}`, "👥"); } this.haptic(); this.store.commit(); return; }
         case "comments": this.overlay = { type: "comments", id }; this.render(true); setTimeout(() => this.el.querySelector(".sheet input")?.focus(), 50); return;
         case "share": this.overlay = { type: "share", id }; this.track("shareOpen"); this.render(true); return;
         case "sendto": this.overlay = null; this.track("share"); this.render(true); this.toast(`انرسل لـ ${this.user(id).name}`, "✈️"); return;
         case "shareto": this.overlay = null; this.track("share"); this.render(true); this.toast({ story: "انضاف لقصتك", community: "انشر في مجتمع تجريبي", link: "انسخ رابط وهمي: najda.sim/" + (Math.random() * 1e6 | 0), tg: "انرسل لقروب Telegram تجريبي (محاكاة)" }[id], "↗️"); return;
         case "more": this.overlay = { type: "more", id }; this.render(true); return;
-        case "hidepost": { const p = s.posts.findIndex(x => x.id === id); if (p >= 0) s.posts.splice(p, 1); this.overlay = null; this.store.commit(); this.toast("ما راح تشوف مثله كثير", "🙈"); return; }
+        case "hidepost": { const p = s.posts.findIndex(x => x.id === id); if (this.sb) this.sb.act("hide", { id }); else if (p >= 0) s.posts.splice(p, 1); this.overlay = null; this.store.commit(); this.toast("ما راح تشوف مثله كثير", "🙈"); return; }
         case "report": this.overlay = null; this.render(true); this.toast("وصل البلاغ لفريق الإشراف (محاكاة)", "🚩"); this.track("report"); return;
         case "close": this.overlay = null; this.render(true); return;
         case "story": this.overlay = { type: "story", i: +t.dataset.i, f: 0 }; this.track("storyOpen"); this.render(true); return;
         case "storytap": { if (e.target.closest("form,button")) return; const r = t.getBoundingClientRect(); const x = e.clientX - r.left; this.storyNext(x > r.width / 2 ? -1 : 1); return; } // RTL: left = next
         case "slike": this.toast("وصل إعجابك بالقصة", "🧡"); return;
-        case "join": { this.haptic(); const c = s.communities.find(x => x.id === id); c.joined = !c.joined; if (c.joined) { this.track("join"); this.toast(`انضميت لـ ${c.name}`, "👥"); } this.store.commit(); return; }
+        case "join": { this.haptic(); const c = s.communities.find(x => x.id === id); if (this.sb) this.sb.act("join", { id, on: !c.joined }); else c.joined = !c.joined; if (c.joined) { this.track("join"); this.toast(`انضميت لـ ${c.name}`, "👥"); } this.store.commit(); return; }
         case "filter": this.filter = id; this.render(true); return;
         case "afilter": this.route.af = id; this.render(true); return;
         case "lk": this.route.lk = id; this.render(true); return;
@@ -518,7 +533,7 @@
         case "clike": { const c = (s.comments[t.dataset.pid] || []).find(x => x.id === id); if (c) { c.mine = !c.mine; c.likes += c.mine ? 1 : -1; this.store.commit(); } return; }
         case "dm": return this.go("inbox", { id });
         case "tip": this.overlay = { type: "tip", id }; this.render(true); return;
-        case "dotip": { const v = +t.dataset.v; if (s.wallet < v) { this.toast("الرصيد التجريبي ما يكفي", "⚠️"); return; } s.wallet -= v; s.tips.push({ to: id, v, at: Date.now() }); this.overlay = null; this.track("tip"); this.store.commit(); this.toast(`وصل دعمك ${sar(v)} (وهمي)`, "🎁"); return; }
+        case "dotip": { const v = +t.dataset.v; if (s.wallet < v) { this.toast("الرصيد التجريبي ما يكفي", "⚠️"); return; } s.wallet -= v; s.tips.push({ to: id, v, at: NOW() }); this.overlay = null; this.track("tip"); this.store.commit(); this.toast(`وصل دعمك ${sar(v)} (وهمي)`, "🎁"); return; }
         case "donate": { const v = +t.dataset.v, r = s.rescue.find(x => x.id === id); if (s.wallet < v) { this.toast("الرصيد التجريبي ما يكفي", "⚠️"); return; } s.wallet -= v; r.raised += v; this.track("donate"); this.store.commit(); this.toast(`شكراً! ${sar(v)} للحالة (وهمي)`, "🧡"); return; }
         case "volunteer": {
           const r = s.rescue.find(x => x.id === id); const steps = ["جديد", "متطوع بالطريق", "تم الإنقاذ", "تحت العلاج", "جاهز للتبني"];
@@ -535,8 +550,8 @@
           const total = items.reduce((a, i) => a + i.qty * i.price, 0);
           if (!items.length) return;
           if (s.wallet < total) { this.toast("الرصيد التجريبي ما يكفي، صفّر البيانات من اللوحة", "⚠️"); return; }
-          s.wallet -= total; items.forEach(i => { const p = s.products.find(x => x.id === i.id); p.sold += i.qty; p.stock = Math.max(0, p.stock - i.qty); });
-          const order = { ref: "SIM-" + Math.random().toString(36).slice(2, 8).toUpperCase(), items, total, status: "قيد التجهيز", at: Date.now() };
+          s.wallet -= total; items.forEach(i => { const p = s.products.find(x => x.id === i.id); if (this.sb) this.sb.act("buy", { id: i.id, qty: i.qty }); else p.sold += i.qty; p.stock = Math.max(0, p.stock - i.qty); });
+          const order = { ref: "SIM-" + Math.random().toString(36).slice(2, 8).toUpperCase(), items, total, status: "قيد التجهيز", at: NOW() };
           s.orders.unshift(order); s.cart = []; this.track("checkout");
           this.overlay = { type: "receipt", order }; this.store.commit();
           this.store.later(() => { order.status = "تم الشحن 🚚"; this.store.notify({ icon: "🚚", text: `طلبك ${order.ref} انشحن (وهمي)` }); this.store.commit(); }, 5000);
@@ -544,6 +559,8 @@
         }
         case "persona": this.overlay = { type: "persona" }; this.render(true); return;
         case "setpersona": this.store.setPersona(id); this.overlay = null; this.store.commit(); this.toast(`تجرّب الآن كـ ${id === "me" ? "مستخدم عادي" : ROLE[this.user(id).role]}`, "🎭"); return;
+        case "sbmore": this.feedCache = null; this.feedSalt = (this.feedSalt || 0) + 1; this.render(); this.scrollTop(); return;
+        case "sbaccount": return NS.sandboxCreate?.(this, t.closest("form"));
         case "submitForm": { const fm = this.el.querySelector(`form[data-form="${id}"]`); if (fm?.reportValidity()) this.onSubmit(fm); return; }
       }
     }

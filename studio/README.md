@@ -54,3 +54,28 @@ Isolated page that shows allowlisted public Telegram posts with Telegram's offic
 from a references-only `tg/feed.json` made by `qa-lab/tg-embed/probe.mjs`. Its own CSP allows only `t.me` frames and
 `telegram.org` scripts. 🧪 shows measured results on the device. Research, Meet2Vibe analysis and test evidence:
 `qa-lab/tg-embed/REPORT.md`.
+
+## Live Social Sandbox (`sim.js`, `sim-ui.js`, `sim-run.mjs`)
+
+A lightweight agent-based simulation of a whole community inside the Studio. Open 🌐 in the toolbar, or
+`?sandbox=1` (`&user=1` for user mode: full screen, no lab controls; long-press the «نجدة» logo to get them back).
+
+- **World:** 1,000 virtual users with a persona (lurker, casual, rescuer, adopter, shopper, photo lover, critic),
+  an interest vector, a daily rhythm, propensities to like/comment/share/follow, a budget and a lognormal
+  willingness to pay. 100 of them are creators (some are merchants). 20 simulated Telegram communities post
+  Telegram-style cards with simulated attribution (`t.me/<name>_sim/<n>`, marked SIM). Nothing connects to Telegram.
+- **Agents decide by themselves:** each session ranks candidate posts with the configurable recommender
+  (recency, engagement, interest, social graph, community, locality, exploration, boost for new accounts; presets
+  hybrid/chrono/engagement/interest/fairness), then rolls seeded probabilities to view, like, comment, share,
+  follow, apply for adoption or buy. Nothing is scripted: your account starts at 0 followers, and its growth comes
+  only from these decisions. DMs and comments you send may get replies, depending on the agent.
+- **Time:** real time ×1 to ×3600, pause, fast-forward. Discrete-event scheduler with a circadian activity curve.
+- **Commerce:** each agent sees one fixed price arm (A/B/C multipliers you set) and buys only if its value ≥ price.
+- **Reproducible:** seeded RNG, no `Math.random`/`Date.now` in the engine. An experiment = seed + config + log
+  of your actions. 🔁 rebuilds the world from those and compares the state hash. Export/import as
+  `najda-sandbox-experiment` JSON. The live world is saved in IndexedDB (`najda-sandbox`), never in production.
+- **Growth Lab:** `node qa-lab/studio/sim-run.mjs [days] [seeds]` runs headless experiments (algorithms, content
+  topics, price arms) and writes `sim-report.json`, shown on the lab dashboard under its own «محاكاة» heading,
+  separate from the real-user Growth Lab.
+- **Simulated, not evidence:** every number is the output of a behavioural model with made-up parameters. Use it
+  to compare designs and form hypotheses, then test them with real users.

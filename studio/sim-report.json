@@ -1,0 +1,632 @@
+{
+ "kind": "najda-sim-report",
+ "simulated": true,
+ "note": "نتائج نموذج سلوكي محاكى (١٠٠٠ مستخدم افتراضي). مو بيانات مستخدمين حقيقيين ولا دليل واقعي.",
+ "generatedAt": "2026-12-08T06:11:37.596Z",
+ "engine": "qa-lab/studio/sim.js",
+ "days": 2,
+ "seeds": [
+  11,
+  22,
+  33
+ ],
+ "ms": 187092,
+ "newAccountFollowers": {
+  "byAlgorithm": {
+   "hybrid": 39,
+   "chrono": 19.67,
+   "engagement": 0.67,
+   "fairness": 40
+  },
+  "byTopic": {
+   "rescue": 44.67,
+   "kittens": 39,
+   "shop": 17.33
+  }
+ },
+ "newAccountReach": {
+  "byAlgorithm": {
+   "hybrid": 337,
+   "chrono": 230.33,
+   "engagement": 5,
+   "fairness": 300.33
+  },
+  "byTopic": {
+   "rescue": 343.33,
+   "kittens": 337,
+   "shop": 161
+  }
+ },
+ "priceArms": {
+  "A": 0.24,
+  "B": 0.19,
+  "C": 0.28
+ },
+ "runs": {
+  "algorithms": {
+   "hybrid": [
+    {
+     "seed": 11,
+     "myFollowers": 45,
+     "myReach": 394,
+     "likes": 8227,
+     "purchases": {
+      "A": {
+       "exposed": 1171,
+       "bought": 241,
+       "revenue": 10605,
+       "conv": 0.2058
+      },
+      "B": {
+       "exposed": 1168,
+       "bought": 187,
+       "revenue": 9708,
+       "conv": 0.1601
+      },
+      "C": {
+       "exposed": 1144,
+       "bought": 299,
+       "revenue": 11416,
+       "conv": 0.2614
+      }
+     },
+     "hash": "4mnjwy"
+    },
+    {
+     "seed": 22,
+     "myFollowers": 31,
+     "myReach": 248,
+     "likes": 8201,
+     "purchases": {
+      "A": {
+       "exposed": 1541,
+       "bought": 350,
+       "revenue": 14775,
+       "conv": 0.2271
+      },
+      "B": {
+       "exposed": 1518,
+       "bought": 312,
+       "revenue": 14195,
+       "conv": 0.2055
+      },
+      "C": {
+       "exposed": 1424,
+       "bought": 410,
+       "revenue": 14864,
+       "conv": 0.2879
+      }
+     },
+     "hash": "1j8svlc"
+    },
+    {
+     "seed": 33,
+     "myFollowers": 41,
+     "myReach": 369,
+     "likes": 8397,
+     "purchases": {
+      "A": {
+       "exposed": 1216,
+       "bought": 334,
+       "revenue": 12940,
+       "conv": 0.2747
+      },
+      "B": {
+       "exposed": 1284,
+       "bought": 270,
+       "revenue": 12967,
+       "conv": 0.2103
+      },
+      "C": {
+       "exposed": 1283,
+       "bought": 357,
+       "revenue": 11156,
+       "conv": 0.2783
+      }
+     },
+     "hash": "1foqcew"
+    }
+   ],
+   "chrono": [
+    {
+     "seed": 11,
+     "myFollowers": 20,
+     "myReach": 269,
+     "likes": 6640,
+     "purchases": {
+      "A": {
+       "exposed": 1569,
+       "bought": 231,
+       "revenue": 7475,
+       "conv": 0.1472
+      },
+      "B": {
+       "exposed": 1472,
+       "bought": 134,
+       "revenue": 5745,
+       "conv": 0.091
+      },
+      "C": {
+       "exposed": 1544,
+       "bought": 241,
+       "revenue": 6324,
+       "conv": 0.1561
+      }
+     },
+     "hash": "113iyyo"
+    },
+    {
+     "seed": 22,
+     "myFollowers": 29,
+     "myReach": 242,
+     "likes": 6022,
+     "purchases": {
+      "A": {
+       "exposed": 1216,
+       "bought": 186,
+       "revenue": 6300,
+       "conv": 0.153
+      },
+      "B": {
+       "exposed": 1174,
+       "bought": 133,
+       "revenue": 5293,
+       "conv": 0.1133
+      },
+      "C": {
+       "exposed": 1206,
+       "bought": 213,
+       "revenue": 6428,
+       "conv": 0.1766
+      }
+     },
+     "hash": "1htzlws"
+    },
+    {
+     "seed": 33,
+     "myFollowers": 10,
+     "myReach": 180,
+     "likes": 6746,
+     "purchases": {
+      "A": {
+       "exposed": 1349,
+       "bought": 162,
+       "revenue": 6935,
+       "conv": 0.1201
+      },
+      "B": {
+       "exposed": 1396,
+       "bought": 130,
+       "revenue": 5910,
+       "conv": 0.0931
+      },
+      "C": {
+       "exposed": 1452,
+       "bought": 196,
+       "revenue": 6980,
+       "conv": 0.135
+      }
+     },
+     "hash": "xwtmpb"
+    }
+   ],
+   "engagement": [
+    {
+     "seed": 11,
+     "myFollowers": 0,
+     "myReach": 0,
+     "likes": 8051,
+     "purchases": {
+      "A": {
+       "exposed": 1574,
+       "bought": 141,
+       "revenue": 5445,
+       "conv": 0.0896
+      },
+      "B": {
+       "exposed": 1546,
+       "bought": 79,
+       "revenue": 3805,
+       "conv": 0.0511
+      },
+      "C": {
+       "exposed": 1614,
+       "bought": 215,
+       "revenue": 8260,
+       "conv": 0.1332
+      }
+     },
+     "hash": "k7vozs"
+    },
+    {
+     "seed": 22,
+     "myFollowers": 2,
+     "myReach": 15,
+     "likes": 7532,
+     "purchases": {
+      "A": {
+       "exposed": 513,
+       "bought": 71,
+       "revenue": 2750,
+       "conv": 0.1384
+      },
+      "B": {
+       "exposed": 454,
+       "bought": 49,
+       "revenue": 2317,
+       "conv": 0.1079
+      },
+      "C": {
+       "exposed": 459,
+       "bought": 79,
+       "revenue": 2960,
+       "conv": 0.1721
+      }
+     },
+     "hash": "9ag28u"
+    },
+    {
+     "seed": 33,
+     "myFollowers": 0,
+     "myReach": 0,
+     "likes": 8279,
+     "purchases": {
+      "A": {
+       "exposed": 530,
+       "bought": 90,
+       "revenue": 2835,
+       "conv": 0.1698
+      },
+      "B": {
+       "exposed": 548,
+       "bought": 82,
+       "revenue": 3725,
+       "conv": 0.1496
+      },
+      "C": {
+       "exposed": 558,
+       "bought": 88,
+       "revenue": 2296,
+       "conv": 0.1577
+      }
+     },
+     "hash": "1g583os"
+    }
+   ],
+   "fairness": [
+    {
+     "seed": 11,
+     "myFollowers": 40,
+     "myReach": 286,
+     "likes": 7266,
+     "purchases": {
+      "A": {
+       "exposed": 930,
+       "bought": 182,
+       "revenue": 7025,
+       "conv": 0.1957
+      },
+      "B": {
+       "exposed": 925,
+       "bought": 167,
+       "revenue": 8605,
+       "conv": 0.1805
+      },
+      "C": {
+       "exposed": 917,
+       "bought": 198,
+       "revenue": 6672,
+       "conv": 0.2159
+      }
+     },
+     "hash": "1uim0vy"
+    },
+    {
+     "seed": 22,
+     "myFollowers": 40,
+     "myReach": 296,
+     "likes": 6833,
+     "purchases": {
+      "A": {
+       "exposed": 1000,
+       "bought": 287,
+       "revenue": 11355,
+       "conv": 0.287
+      },
+      "B": {
+       "exposed": 1019,
+       "bought": 228,
+       "revenue": 10610,
+       "conv": 0.2237
+      },
+      "C": {
+       "exposed": 985,
+       "bought": 276,
+       "revenue": 10536,
+       "conv": 0.2802
+      }
+     },
+     "hash": "1txih85"
+    },
+    {
+     "seed": 33,
+     "myFollowers": 40,
+     "myReach": 319,
+     "likes": 6706,
+     "purchases": {
+      "A": {
+       "exposed": 1057,
+       "bought": 236,
+       "revenue": 10490,
+       "conv": 0.2233
+      },
+      "B": {
+       "exposed": 1111,
+       "bought": 186,
+       "revenue": 10313,
+       "conv": 0.1674
+      },
+      "C": {
+       "exposed": 1010,
+       "bought": 256,
+       "revenue": 9692,
+       "conv": 0.2535
+      }
+     },
+     "hash": "k0e3s8"
+    }
+   ]
+  },
+  "topics": {
+   "rescue": [
+    {
+     "seed": 11,
+     "myFollowers": 49,
+     "myReach": 385,
+     "likes": 8454,
+     "purchases": {
+      "A": {
+       "exposed": 1244,
+       "bought": 261,
+       "revenue": 10875,
+       "conv": 0.2098
+      },
+      "B": {
+       "exposed": 1190,
+       "bought": 218,
+       "revenue": 11287,
+       "conv": 0.1832
+      },
+      "C": {
+       "exposed": 1205,
+       "bought": 308,
+       "revenue": 10576,
+       "conv": 0.2556
+      }
+     },
+     "hash": "edh91s"
+    },
+    {
+     "seed": 22,
+     "myFollowers": 42,
+     "myReach": 304,
+     "likes": 8005,
+     "purchases": {
+      "A": {
+       "exposed": 1376,
+       "bought": 352,
+       "revenue": 14785,
+       "conv": 0.2558
+      },
+      "B": {
+       "exposed": 1454,
+       "bought": 316,
+       "revenue": 15526,
+       "conv": 0.2173
+      },
+      "C": {
+       "exposed": 1366,
+       "bought": 377,
+       "revenue": 13964,
+       "conv": 0.276
+      }
+     },
+     "hash": "1w54hit"
+    },
+    {
+     "seed": 33,
+     "myFollowers": 43,
+     "myReach": 341,
+     "likes": 8867,
+     "purchases": {
+      "A": {
+       "exposed": 1423,
+       "bought": 409,
+       "revenue": 15515,
+       "conv": 0.2874
+      },
+      "B": {
+       "exposed": 1391,
+       "bought": 284,
+       "revenue": 13407,
+       "conv": 0.2042
+      },
+      "C": {
+       "exposed": 1345,
+       "bought": 399,
+       "revenue": 12624,
+       "conv": 0.2967
+      }
+     },
+     "hash": "wk8x6"
+    }
+   ],
+   "kittens": [
+    {
+     "seed": 11,
+     "myFollowers": 45,
+     "myReach": 394,
+     "likes": 8227,
+     "purchases": {
+      "A": {
+       "exposed": 1171,
+       "bought": 241,
+       "revenue": 10605,
+       "conv": 0.2058
+      },
+      "B": {
+       "exposed": 1168,
+       "bought": 187,
+       "revenue": 9708,
+       "conv": 0.1601
+      },
+      "C": {
+       "exposed": 1144,
+       "bought": 299,
+       "revenue": 11416,
+       "conv": 0.2614
+      }
+     },
+     "hash": "4mnjwy"
+    },
+    {
+     "seed": 22,
+     "myFollowers": 31,
+     "myReach": 248,
+     "likes": 8201,
+     "purchases": {
+      "A": {
+       "exposed": 1541,
+       "bought": 350,
+       "revenue": 14775,
+       "conv": 0.2271
+      },
+      "B": {
+       "exposed": 1518,
+       "bought": 312,
+       "revenue": 14195,
+       "conv": 0.2055
+      },
+      "C": {
+       "exposed": 1424,
+       "bought": 410,
+       "revenue": 14864,
+       "conv": 0.2879
+      }
+     },
+     "hash": "1j8svlc"
+    },
+    {
+     "seed": 33,
+     "myFollowers": 41,
+     "myReach": 369,
+     "likes": 8397,
+     "purchases": {
+      "A": {
+       "exposed": 1216,
+       "bought": 334,
+       "revenue": 12940,
+       "conv": 0.2747
+      },
+      "B": {
+       "exposed": 1284,
+       "bought": 270,
+       "revenue": 12967,
+       "conv": 0.2103
+      },
+      "C": {
+       "exposed": 1283,
+       "bought": 357,
+       "revenue": 11156,
+       "conv": 0.2783
+      }
+     },
+     "hash": "1foqcew"
+    }
+   ],
+   "shop": [
+    {
+     "seed": 11,
+     "myFollowers": 12,
+     "myReach": 93,
+     "likes": 8111,
+     "purchases": {
+      "A": {
+       "exposed": 1115,
+       "bought": 256,
+       "revenue": 10100,
+       "conv": 0.2296
+      },
+      "B": {
+       "exposed": 1117,
+       "bought": 227,
+       "revenue": 10427,
+       "conv": 0.2032
+      },
+      "C": {
+       "exposed": 1156,
+       "bought": 288,
+       "revenue": 9604,
+       "conv": 0.2491
+      }
+     },
+     "hash": "csx149"
+    },
+    {
+     "seed": 22,
+     "myFollowers": 22,
+     "myReach": 182,
+     "likes": 8054,
+     "purchases": {
+      "A": {
+       "exposed": 1272,
+       "bought": 322,
+       "revenue": 12495,
+       "conv": 0.2531
+      },
+      "B": {
+       "exposed": 1281,
+       "bought": 280,
+       "revenue": 13555,
+       "conv": 0.2186
+      },
+      "C": {
+       "exposed": 1216,
+       "bought": 363,
+       "revenue": 12744,
+       "conv": 0.2985
+      }
+     },
+     "hash": "1u8wkhl"
+    },
+    {
+     "seed": 33,
+     "myFollowers": 18,
+     "myReach": 208,
+     "likes": 8193,
+     "purchases": {
+      "A": {
+       "exposed": 1260,
+       "bought": 340,
+       "revenue": 13630,
+       "conv": 0.2698
+      },
+      "B": {
+       "exposed": 1230,
+       "bought": 248,
+       "revenue": 12317,
+       "conv": 0.2016
+      },
+      "C": {
+       "exposed": 1251,
+       "bought": 355,
+       "revenue": 12024,
+       "conv": 0.2838
+      }
+     },
+     "hash": "1ymoob8"
+    }
+   ]
+  }
+ }
+}

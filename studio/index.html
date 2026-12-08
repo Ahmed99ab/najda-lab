@@ -26,7 +26,7 @@
     <select id="abdev" aria-label="جهاز المقارنة" hidden><option value="iphone">آيفون</option><option value="android">أندرويد</option><option value="tg">Mini App</option></select>
   </nav>
   <nav class="tools" aria-label="الأدوات">
-    <button data-panel="chat">💬<span>المساعد</span></button><button data-panel="features">⚙️<span>الميزات</span></button><button data-panel="compare">📊<span>مقارنة</span></button><button data-panel="approve">✅<span>اعتماد</span></button><button data-panel="versions">💾<span>نسخ</span></button><button data-panel="sim">🎭<span>محاكاة</span></button><button data-panel="devices">🔌<span>أجهزة</span></button><button id="fullbtn" title="التطبيق بملء الشاشة">⛶<span>ملء الشاشة</span></button><button id="phonebtn" title="جرّبه على جوالك">📲<span>على جوالك</span></button>
+    <button data-panel="sandbox" class="sbbtn">🌐<span>مجتمع حي</span></button><button data-panel="chat">💬<span>المساعد</span></button><button data-panel="features">⚙️<span>الميزات</span></button><button data-panel="compare">📊<span>مقارنة</span></button><button data-panel="approve">✅<span>اعتماد</span></button><button data-panel="versions">💾<span>نسخ</span></button><button data-panel="sim">🎭<span>محاكاة</span></button><button data-panel="devices">🔌<span>أجهزة</span></button><button id="fullbtn" title="التطبيق بملء الشاشة">⛶<span>ملء الشاشة</span></button><button id="phonebtn" title="جرّبه على جوالك">📲<span>على جوالك</span></button>
   </nav>
 </header>
 <main id="stage" class="stage" aria-live="off"></main>
@@ -40,8 +40,10 @@
 <div id="flash" class="flash" role="status"></div>
 <noscript>الاستوديو يحتاج JavaScript.</noscript>
 <script src="data.js?v=2"></script>
-<script src="app.js?v=2"></script>
+<script src="sim.js?v=1"></script>
+<script src="app.js?v=3"></script>
 <script src="assistant.js?v=1"></script>
-<script src="studio.js?v=2"></script>
+<script src="sim-ui.js?v=1"></script>
+<script src="studio.js?v=3"></script>
 </body>
 </html>

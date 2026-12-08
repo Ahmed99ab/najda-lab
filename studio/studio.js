@@ -54,7 +54,7 @@
     ui: { device: "iphone", compare: false, full: false, panel: null, simSpeed: 9, ...(saved?.ui || {}) },
     apps: [], timers: [],
     config(side) { return this.configs[side] || this.configs.A; },
-    save() { try { localStorage.setItem(KEY, JSON.stringify({ state: this.state, configs: this.configs, persona: this.persona, ui: { ...this.ui, panel: null } })); } catch (e) { console.warn("studio save", e); } },
+    save() { try { localStorage.setItem(KEY, JSON.stringify({ state: this.labState || this.state, configs: this.configs, persona: this.persona, ui: { ...this.ui, panel: null } })); } catch (e) { console.warn("studio save", e); } },
     commit({ light = false } = {}) { this.save(); this.apps.forEach(a => (light ? a.syncLight() : a.render(true))); refreshPanel(true); },
     track(side, ev) { const m = (this.state.metrics[side] ||= {}); m[ev] = (m[ev] || 0) + 1; this.save(); if (this.ui.panel === "compare") refreshPanel(true); },
     notify(n, sim = false) { const full = { id: "n" + Date.now() + Math.random(), at: Date.now(), read: false, ...n }; this.state.notifications.push(full); if (this.state.notifications.length > 60) this.state.notifications.shift(); this.apps.forEach(a => a.push({ ...full, force: !sim })); },
@@ -162,7 +162,7 @@
     const body = $("#panelbody"), top = body.scrollTop;
     body.innerHTML = PANELS[kind]();
     body.scrollTop = top;
-    $("#paneltitle").textContent = { features: "⚙️ الميزات والتصاميم", compare: "🆚 مقارنة A/B", approve: "✅ الاعتماد", chat: "💬 مساعد التصميم", phone: "📲 جرّبه على جوالك", versions: "💾 النسخ التجريبية", sim: "🎭 المحاكاة", devices: "🔌 الأجهزة" }[kind];
+    $("#paneltitle").textContent = { features: "⚙️ الميزات والتصاميم", compare: "🆚 مقارنة A/B", approve: "✅ الاعتماد", chat: "💬 مساعد التصميم", phone: "📲 جرّبه على جوالك", versions: "💾 النسخ التجريبية", sim: "🎭 المحاكاة", devices: "🔌 الأجهزة" }[kind] || PANELS[kind].title || "";
   }
   const sideSeg = () => `<div class="seg big"><button class="${editSide === "A" ? "on" : ""}" data-pact="side" data-v="A">إعدادات A</button><button class="${editSide === "B" ? "on" : ""}" data-pact="side" data-v="B">إعدادات B</button></div>${store.ui.compare ? "" : `<p class="hint">الجهاز الواحد يعرض A. شغّل «مقارنة A/B» تشوف الاثنين جنب بعض.</p>`}`;
   const PANELS = {
@@ -243,7 +243,7 @@
       case "delSnap": { if (!confirm("تحذف النسخة من هذا الجهاز؟")) return; saveSnaps(loadSnaps().filter(x => x.id !== t.dataset.id)); break; }
       case "exportNow": return download(`najda-studio-${stamp()}.json`, snapshot("تصدير " + stamp()));
       case "import": { const f = t.files?.[0]; if (!f) return; f.text().then(txt => { try { const s = JSON.parse(txt); validate(s); s.id = "s" + Date.now(); s.name = (s.name || "مستوردة") + " (مستوردة)"; saveSnaps([s, ...loadSnaps()]); apply(s); } catch (err) { alert("الملف مو نسخة استوديو صالحة: " + err.message); } }); return; }
-      case "reset": if (!confirm("تصفير كامل للبيانات والإعدادات؟ (النسخ المحفوظة تبقى)")) return; store.timers.forEach(clearTimeout); store.state = NS.buildSeed(); store.configs = defaultConfigs(); store.persona = "me"; store.save(); mount(); break;
+      case "reset": if (!confirm("تصفير كامل للبيانات والإعدادات؟ (النسخ المحفوظة تبقى)")) return; NS.sandbox?.stop(true); store.timers.forEach(clearTimeout); store.state = NS.buildSeed(); store.configs = defaultConfigs(); store.persona = "me"; store.save(); mount(); break;
       case "persona": store.persona = v; break;
       case "event": simEvent(v, true); break;
       case "speed": store.ui.simSpeed = +t.value; store.save(); t.nextElementSibling.textContent = `حدث كل ${t.value} ثانية`; restartSim(); return;
@@ -264,19 +264,20 @@
   const slug = s => String(s).replace(/[^\w؀-ۿ-]+/g, "-").slice(0, 40) || "version";
   function loadSnaps() { try { return JSON.parse(localStorage.getItem(SNAPS)) || []; } catch { return []; } }
   function saveSnaps(list) { try { localStorage.setItem(SNAPS, JSON.stringify(list)); } catch { alert("مساحة التخزين امتلت. احذف نسخ قديمة أو صدّرها."); } }
-  function snapshot(name) { return { kind: "najda-studio-version", schema: 1, id: "s" + Date.now(), name, at: Date.now(), configs: JSON.parse(JSON.stringify(store.configs)), persona: store.persona, state: JSON.parse(JSON.stringify(store.state)) }; }
+  function snapshot(name) { return { kind: "najda-studio-version", schema: 1, id: "s" + Date.now(), name, at: Date.now(), configs: JSON.parse(JSON.stringify(store.configs)), persona: store.persona, state: JSON.parse(JSON.stringify(store.labState || store.state)) }; }
   function validate(s) {
     if (s?.kind !== "najda-studio-version" || s.schema !== 1) throw new Error("نوع الملف غير معروف");
     if (!s.state || !Array.isArray(s.state.users) || !Array.isArray(s.state.posts) || !s.configs?.A || !s.configs?.B) throw new Error("البيانات ناقصة");
     if (!VARIANTS[s.configs.A.variant] || !VARIANTS[s.configs.B.variant]) throw new Error("تصميم غير معروف");
   }
-  function apply(s) { store.timers.forEach(clearTimeout); store.state = JSON.parse(JSON.stringify(s.state)); store.configs = JSON.parse(JSON.stringify(s.configs)); store.persona = s.persona || "me"; store.save(); mount(); refreshPanel(); flash(`رجعت لنسخة «${s.name}» ↩️`); }
+  function apply(s) { NS.sandbox?.stop(true); store.timers.forEach(clearTimeout); store.state = JSON.parse(JSON.stringify(s.state)); store.configs = JSON.parse(JSON.stringify(s.configs)); store.persona = s.persona || "me"; store.save(); mount(); refreshPanel(); flash(`رجعت لنسخة «${s.name}» ↩️`); }
   function download(name, obj) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(obj, null, 2)], { type: "application/json" })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
   function flash(t) { const f = $("#flash"); f.textContent = t; f.classList.add("on"); clearTimeout(flash.t); flash.t = setTimeout(() => f.classList.remove("on"), 2200); }
 
   // ---- Live simulation (synthetic only) ----
   const pick = a => a[Math.floor(Math.random() * a.length)];
   function simEvent(kind, manual = false) {
+    if (store.sandbox) return; // the Live Social Sandbox runs its own agents
     const s = store.state, others = s.users.filter(u => u.id !== "me"), u = pick(others);
     const mine = s.posts.filter(p => p.by === "me");
     switch (kind) {
@@ -356,4 +357,5 @@
   restartSim();
   NS.debug = NS.studio = { store, simEvent, mount, snapshot, validate, FEATURES, VARIANTS, PANELS, refreshPanel, syncBar, loadSnaps, saveSnaps, flash, defaultConfigs };
   NS.onStudioReady?.();
+  (NS.readyHooks || []).forEach(f => f());
 })();
