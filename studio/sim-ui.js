@@ -101,16 +101,21 @@
     return { html: `<div class="hdr"><b class="logo">نجدة<small>🐾</small></b></div><div class="scr"><form class="form onboard">
       <h3>أنشئ حسابك 🐾</h3><p class="mut">تبدأ من <b>صفر متابع</b>. اللي يتابعك أو يتفاعل معك هم مستخدمين افتراضيين يقررون بنفسهم حسب اهتماماتهم ونموذج سلوكهم.</p>
       <label>الاسم<input name="name" required maxlength="30" placeholder="مثلاً: أبو فهد"></label>
-      <label>اسم المستخدم<input name="handle" required maxlength="24" pattern="[A-Za-z0-9_.]+" placeholder="abu_fahad" dir="ltr"></label>
+      <label>اسم المستخدم<input name="handle" maxlength="24" placeholder="abu_fahad (اختياري، أي حروف)" dir="auto" autocomplete="off" autocapitalize="off"></label>
       <label>المدينة<select name="city">${cities}</select></label>
       <fieldset class="chips"><legend>وش يهمك؟</legend>${L2.TOPICS.map((t, k) => `<label class="chip"><input type="checkbox" name="i" value="${t}" ${k < 2 ? "checked" : ""}> ${esc(L2.TOPIC_AR[t])}</label>`).join("")}</fieldset>
       <button type="button" class="btn pri block" data-act="sbaccount">ابدأ</button>
       <small class="mut">🧪 مجتمع محاكى بالكامل: لا حسابات حقيقية ولا Telegram حقيقي ولا إنترنت.</small></form></div>` };
   };
+  // accept anything the owner types (Arabic, spaces, @…) and turn it into a handle instead of rejecting it
+  const cleanHandle = (h, name) => {
+    const x = String(h || "").trim().replace(/^@+/, "").replace(/\s+/g, "_").replace(/[^\p{L}\p{N}_.]/gu, "").toLowerCase().slice(0, 24);
+    return x || String(name || "").trim().replace(/\s+/g, "_").replace(/[^\p{L}\p{N}_.]/gu, "").slice(0, 24) || "you";
+  };
   NS.sandboxCreate = (app, form) => {
     if (!form.reportValidity()) return;
     const fd = new FormData(form);
-    SB.sim.act("account", { name: String(fd.get("name")).trim(), handle: String(fd.get("handle")).trim().toLowerCase(), city: fd.get("city"), interests: fd.getAll("i") });
+    SB.sim.act("account", { name: String(fd.get("name")).trim(), handle: cleanHandle(fd.get("handle"), fd.get("name")), city: fd.get("city"), interests: fd.getAll("i") });
     SB.save(true); app.feedCache = null; app.render(); app.toast("انشأ حسابك. عندك ٠ متابع، خلنا نشوف 👀", "🐾");
   };
   NS.sandboxMyStats = app => {
