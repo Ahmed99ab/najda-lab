@@ -47,3 +47,10 @@ A free, offline, rule-based assistant for short Gulf-Arabic commands ("احذف 
 (`acc`, `acc2`, `font`, `radius`, `gap`, `appName`, `floatNav`, `hide`). Those are saved in versions like
 everything else. Requests it can't apply go to `state.requests`, are listed in ✅ approvals and are included in the
 approvals export, for the developer to build. No AI service, no network, no cost.
+
+## Telegram post embeds PoC (`tg/`)
+
+Isolated page that shows allowlisted public Telegram posts with Telegram's official embed (`t.me/<ch>/<id>?embed=1`),
+from a references-only `tg/feed.json` made by `qa-lab/tg-embed/probe.mjs`. Its own CSP allows only `t.me` frames and
+`telegram.org` scripts. 🧪 shows measured results on the device. Research, Meet2Vibe analysis and test evidence:
+`qa-lab/tg-embed/REPORT.md`.

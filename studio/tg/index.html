@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- Isolated PoC: only same-origin data (feed.json) + Telegram's official embed (t.me) and scripts (telegram.org). No Najda backend. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://telegram.org; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-src https://t.me; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>تجربة منشورات Telegram المضمّنة · Najda App Studio</title>
+<link rel="icon" href="../icon.svg">
+<link rel="stylesheet" href="tg.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a href="../index.html" class="back">← الاستوديو</a>
+  <div><b>📡 منشورات Telegram المضمّنة</b><small>تجربة معزولة: مراجع فقط، والمحتوى يجي من Telegram نفسه</small></div>
+</header>
+<section class="bar">
+  <div class="chips" id="sources"></div>
+  <div class="row">
+    <label>طريقة العرض
+      <select id="mode"><option value="iframe">إطار مباشر t.me ?embed=1 (أسلوب Meet2Vibe)</option><option value="widget">سكربت Telegram الرسمي telegram-widget.js</option></select>
+    </label>
+    <label><input type="checkbox" id="dark"> داكن</label>
+    <label><input type="checkbox" id="missing" checked> أضف منشور محذوف للاختبار</label>
+    <button id="refresh">🔄 تحديث</button>
+    <button id="report">🧪 نتائج الاختبار</button>
+  </div>
+  <p class="meta" id="meta"></p>
+</section>
+<main id="feed" class="feed"></main>
+<div id="sentinel" class="sentinel">…</div>
+<aside id="panel" class="panel" hidden><div class="ph"><b>🧪 نتائج هذا الجهاز</b><button id="close">✕</button></div><pre id="out"></pre><div class="row"><button id="copy">📋 انسخ النتائج</button></div></aside>
+<script src="https://telegram.org/js/telegram-web-app.js?57"></script>
+<script src="tg.js?v=1"></script>
+</body>
+</html>

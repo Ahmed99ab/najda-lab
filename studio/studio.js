@@ -220,7 +220,7 @@
     },
     devices() {
       return `<p class="hint">الإطارات الحالية تشغّل نفس كود الاستوديو داخل المتصفح. المحاكيات الحقيقية تنضاف لاحقاً بنفس الواجهة (شوف studio/README.md).</p>${DEVICES.map(d => `<div class="snap ${d.enabled === false ? "off" : ""}"><div><b>${esc(d.label)}</b><small>${d.kind === "web-frame" ? `إطار ويب · ${d.w}×${d.h}` : esc(d.note)}</small></div>${d.enabled === false ? '<em>لاحقاً</em>' : `<button class="btn sm ${store.ui.device === d.id && !store.ui.compare ? "pri" : "ghost"}" data-dev="${d.id}">افتح</button>`}</div>`).join("")}
-        <h5>روابط سريعة للجوال</h5><ul class="diff"><li><a href="?device=iphone&full=1">التطبيق بملء الشاشة</a></li><li><a href="?device=tg">Telegram Mini App</a></li><li><a href="?device=android&ab=1">مقارنة A/B على أندرويد</a></li></ul>`;
+        <h5>روابط سريعة للجوال</h5><ul class="diff"><li><a href="?device=iphone&full=1">التطبيق بملء الشاشة</a></li><li><a href="?device=tg">Telegram Mini App</a></li><li><a href="?device=android&ab=1">مقارنة A/B على أندرويد</a></li><li><a href="tg/index.html">📡 تجربة منشورات Telegram المضمّنة</a></li></ul>`;
     },
   };
   function onPanel(e) {

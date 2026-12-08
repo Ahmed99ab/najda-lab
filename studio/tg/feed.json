@@ -1,0 +1,407 @@
+{
+ "generatedAt": "2026-12-08T04:41:49.185Z",
+ "kind": "najda-tg-embed-feed",
+ "note": "References only. Content and media load from t.me inside Telegram's official embed.",
+ "items": [
+  {
+   "post": "telegram/460",
+   "at": "2026-08-26T19:12:34+00:00",
+   "media": "text"
+  },
+  {
+   "post": "telegram/459",
+   "at": "2026-08-26T19:12:24+00:00",
+   "media": "video"
+  },
+  {
+   "post": "telegram/458",
+   "at": "2026-08-26T19:12:04+00:00",
+   "media": "photo"
+  },
+  {
+   "post": "telegram/457",
+   "at": "2026-08-26T19:11:54+00:00",
+   "media": "photo"
+  },
+  {
+   "post": "telegram/456",
+   "at": "2026-08-26T19:11:39+00:00",
+   "media": "video"
+  },
+  {
+   "post": "telegram/455",
+   "at": "2026-08-26T19:11:05+00:00",
+   "media": "video"
+  },
+  {
+   "post": "telegram/454",
+   "at": "2026-07-19T17:58:20+00:00",
+   "media": "text"
+  },
+  {
+   "post": "telegram/453",
+   "at": "2026-07-19T17:58:17+00:00",
+   "media": "video"
+  },
+  {
+   "post": "telegram/452",
+   "at": "2026-07-19T17:57:31+00:00",
+   "media": "photo"
+  },
+  {
+   "post": "telegram/451",
+   "at": "2026-07-19T17:57:29+00:00",
+   "media": "video"
+  },
+  {
+   "post": "telegram/450",
+   "at": "2026-07-19T17:57:15+00:00",
+   "media": "video"
+  },
+  {
+   "post": "telegram/449",
+   "at": "2026-06-18T14:36:06+00:00",
+   "media": "text"
+  },
+  {
+   "post": "telegram/448",
+   "at": "2026-06-18T14:35:57+00:00",
+   "media": "video"
+  },
+  {
+   "post": "telegram/447",
+   "at": "2026-06-18T14:35:36+00:00",
+   "media": "video"
+  },
+  {
+   "post": "telegram/446",
+   "at": "2026-06-18T14:34:18+00:00",
+   "media": "video"
+  },
+  {
+   "post": "telegram/445",
+   "at": "2026-05-14T16:09:50+00:00",
+   "media": "text"
+  },
+  {
+   "post": "telegram/444",
+   "at": "2026-05-14T16:09:39+00:00",
+   "media": "video"
+  },
+  {
+   "post": "telegram/443",
+   "at": "2026-05-14T16:09:19+00:00",
+   "media": "video"
+  },
+  {
+   "post": "telegram/442",
+   "at": "2026-05-14T16:08:52+00:00",
+   "media": "video"
+  },
+  {
+   "post": "telegram/441",
+   "at": "2026-05-14T16:08:31+00:00",
+   "media": "video"
+  },
+  {
+   "post": "telegram/440",
+   "at": "2026-05-14T16:08:06+00:00",
+   "media": "video"
+  },
+  {
+   "post": "telegram/439",
+   "at": "2026-04-09T07:02:48+00:00",
+   "media": "text"
+  },
+  {
+   "post": "telegram/438",
+   "at": "2026-04-09T07:02:39+00:00",
+   "media": "video"
+  },
+  {
+   "post": "telegram/437",
+   "at": "2026-04-09T07:02:22+00:00",
+   "media": "video"
+  },
+  {
+   "post": "telegram/436",
+   "at": "2026-04-09T07:02:04+00:00",
+   "media": "video"
+  },
+  {
+   "post": "telegram/435",
+   "at": "2026-04-09T07:01:44+00:00",
+   "media": "video"
+  },
+  {
+   "post": "telegram/433",
+   "at": "2026-03-02T17:34:24+00:00",
+   "media": "text"
+  },
+  {
+   "post": "telegram/432",
+   "at": "2026-03-02T17:34:22+00:00",
+   "media": "video"
+  },
+  {
+   "post": "telegram/431",
+   "at": "2026-03-02T17:34:08+00:00",
+   "media": "video"
+  },
+  {
+   "post": "telegram/430",
+   "at": "2026-03-02T17:33:52+00:00",
+   "media": "video"
+  },
+  {
+   "post": "telegram/429",
+   "at": "2026-03-02T17:33:34+00:00",
+   "media": "video"
+  },
+  {
+   "post": "telegram/428",
+   "at": "2026-02-10T17:44:32+00:00",
+   "media": "text"
+  },
+  {
+   "post": "telegram/427",
+   "at": "2026-02-10T17:44:22+00:00",
+   "media": "video"
+  },
+  {
+   "post": "telegram/426",
+   "at": "2026-02-10T17:44:05+00:00",
+   "media": "video"
+  },
+  {
+   "post": "telegram/425",
+   "at": "2026-02-10T17:43:45+00:00",
+   "media": "video"
+  },
+  {
+   "post": "telegram/424",
+   "at": "2026-01-07T18:18:01+00:00",
+   "media": "text"
+  },
+  {
+   "post": "telegram/423",
+   "at": "2026-01-07T18:17:53+00:00",
+   "media": "video"
+  },
+  {
+   "post": "telegram/422",
+   "at": "2026-01-07T18:17:34+00:00",
+   "media": "video"
+  },
+  {
+   "post": "telegram/421",
+   "at": "2026-01-07T18:17:14+00:00",
+   "media": "video"
+  },
+  {
+   "post": "telegram/420",
+   "at": "2025-12-15T08:22:11+00:00",
+   "media": "text"
+  },
+  {
+   "post": "telegram/419",
+   "at": "2025-12-15T08:21:52+00:00",
+   "media": "photo"
+  },
+  {
+   "post": "telegram/418",
+   "at": "2025-12-15T08:21:40+00:00",
+   "media": "video"
+  },
+  {
+   "post": "telegram/417",
+   "at": "2025-12-15T08:21:17+00:00",
+   "media": "video"
+  },
+  {
+   "post": "telegram/416",
+   "at": "2025-11-21T15:59:42+00:00",
+   "media": "text"
+  },
+  {
+   "post": "telegram/415",
+   "at": "2025-11-21T15:59:25+00:00",
+   "media": "video"
+  },
+  {
+   "post": "telegram/414",
+   "at": "2025-11-21T15:59:06+00:00",
+   "media": "video"
+  },
+  {
+   "post": "telegram/413",
+   "at": "2025-11-21T15:58:56+00:00",
+   "media": "video"
+  },
+  {
+   "post": "telegram/412",
+   "at": "2025-11-21T15:58:36+00:00",
+   "media": "video"
+  },
+  {
+   "post": "telegram/411",
+   "at": "2025-10-14T16:09:25+00:00",
+   "media": "text"
+  },
+  {
+   "post": "telegram/410",
+   "at": "2025-10-14T16:09:11+00:00",
+   "media": "video"
+  },
+  {
+   "post": "telegram/409",
+   "at": "2025-10-14T16:09:00+00:00",
+   "media": "video"
+  },
+  {
+   "post": "telegram/408",
+   "at": "2025-10-14T16:08:50+00:00",
+   "media": "video"
+  },
+  {
+   "post": "telegram/407",
+   "at": "2025-10-14T16:08:37+00:00",
+   "media": "video"
+  },
+  {
+   "post": "telegram/406",
+   "at": "2025-09-02T16:33:08+00:00",
+   "media": "text"
+  },
+  {
+   "post": "telegram/405",
+   "at": "2025-09-02T16:32:27+00:00",
+   "media": "video"
+  },
+  {
+   "post": "telegram/404",
+   "at": "2025-09-02T16:32:12+00:00",
+   "media": "video"
+  },
+  {
+   "post": "telegram/403",
+   "at": "2025-09-02T16:31:52+00:00",
+   "media": "video"
+  },
+  {
+   "post": "telegram/402",
+   "at": "2025-09-02T16:31:08+00:00",
+   "media": "video"
+  },
+  {
+   "post": "telegram/401",
+   "at": "2025-08-18T13:34:15+00:00",
+   "media": "text"
+  },
+  {
+   "post": "telegram/400",
+   "at": "2025-08-18T13:34:04+00:00",
+   "media": "video"
+  },
+  {
+   "post": "telegram/399",
+   "at": "2025-08-18T13:33:41+00:00",
+   "media": "video"
+  },
+  {
+   "post": "telegram/398",
+   "at": "2025-08-18T13:33:24+00:00",
+   "media": "video"
+  },
+  {
+   "post": "telegram/397",
+   "at": "2025-08-18T13:33:06+00:00",
+   "media": "video"
+  },
+  {
+   "post": "telegram/396",
+   "at": "2025-07-03T12:52:23+00:00",
+   "media": "text"
+  },
+  {
+   "post": "telegram/395",
+   "at": "2025-07-03T12:52:08+00:00",
+   "media": "photo"
+  },
+  {
+   "post": "telegram/394",
+   "at": "2025-07-03T12:51:54+00:00",
+   "media": "video"
+  },
+  {
+   "post": "telegram/393",
+   "at": "2025-07-03T12:51:39+00:00",
+   "media": "video"
+  },
+  {
+   "post": "telegram/392",
+   "at": "2025-07-03T12:51:24+00:00",
+   "media": "video"
+  },
+  {
+   "post": "telegram/391",
+   "at": "2025-06-04T10:34:15+00:00",
+   "media": "text"
+  },
+  {
+   "post": "telegram/390",
+   "at": "2025-06-04T10:33:53+00:00",
+   "media": "photo"
+  },
+  {
+   "post": "telegram/389",
+   "at": "2025-06-04T10:33:36+00:00",
+   "media": "video"
+  },
+  {
+   "post": "telegram/388",
+   "at": "2025-06-04T10:33:06+00:00",
+   "media": "video"
+  },
+  {
+   "post": "telegram/387",
+   "at": "2025-06-04T10:32:35+00:00",
+   "media": "video"
+  },
+  {
+   "post": "telegram/386",
+   "at": "2025-05-13T13:36:07+00:00",
+   "media": "text"
+  },
+  {
+   "post": "telegram/385",
+   "at": "2025-05-13T13:35:54+00:00",
+   "media": "video"
+  },
+  {
+   "post": "telegram/384",
+   "at": "2025-05-13T13:35:31+00:00",
+   "media": "video"
+  },
+  {
+   "post": "telegram/383",
+   "at": "2025-05-13T13:35:13+00:00",
+   "media": "video"
+  },
+  {
+   "post": "telegram/382",
+   "at": "2025-05-13T13:34:54+00:00",
+   "media": "video"
+  },
+  {
+   "post": "telegram/381",
+   "at": "2025-05-01T14:44:28+00:00",
+   "media": "text"
+  },
+  {
+   "post": "telegram/380",
+   "at": "2025-05-01T14:43:55+00:00",
+   "media": "video"
+  }
+ ]
+}

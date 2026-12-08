@@ -1,0 +1,435 @@
+{
+ "at": "2026-12-08T04:41:49.185Z",
+ "node": "v24.15.0",
+ "sources": [
+  {
+   "username": "telegram",
+   "mode": "discover",
+   "discovered": 80
+  },
+  {
+   "username": "durov",
+   "mode": "discover",
+   "discovered": 79
+  },
+  {
+   "username": "najdacats_sa",
+   "mode": "embedOnly"
+  }
+ ],
+ "tests": {
+  "telegram: discovery": {
+   "ok": true,
+   "status": 200,
+   "ms": 1518,
+   "kb": 125,
+   "posts": 20,
+   "newest": 460,
+   "oldest": 441,
+   "cors": "none",
+   "xfo": "SAMEORIGIN"
+  },
+  "telegram: pagination": {
+   "ok": true,
+   "pages": 4,
+   "posts": 80,
+   "uniqueKeys": 80,
+   "overlapAcrossPages": 0,
+   "strictlyOlder": true,
+   "msPerPage": [
+    1518,
+    457,
+    370,
+    377
+   ]
+  },
+  "telegram: dedup": {
+   "ok": true,
+   "fetchedAgainOverlap": 20,
+   "afterMergeByKey": 80,
+   "beforeMerge": 80,
+   "sameTextDifferentIds": 0,
+   "forwardedPosts": 0
+  },
+  "telegram: incremental refresh": {
+   "ok": true,
+   "status": 200,
+   "ms": 188,
+   "newerThan": 456,
+   "got": [
+    457,
+    458,
+    459,
+    460
+   ]
+  },
+  "telegram: deleted/missing detection": {
+   "ok": true,
+   "idGapsInRange": 1,
+   "checkedGaps": [
+    {
+     "id": 434,
+     "status": 200,
+     "state": "Post not found"
+    }
+   ],
+   "farFutureId": {
+    "status": 200,
+    "state": "Post not found"
+   },
+   "note": "HTTP is 200 even when missing: detect by the error marker / iframe content, not status"
+  },
+  "telegram: embed framable + media stays on Telegram": {
+   "ok": true,
+   "ms": 350,
+   "kb": 16,
+   "xfo": null,
+   "cspFrameAncestors": false,
+   "mediaHosts": [
+    "t.me",
+    "cdn1.telesco.pe",
+    "telegram.org",
+    "cdn4.telesco.pe"
+   ]
+  },
+  "durov: discovery": {
+   "ok": true,
+   "status": 200,
+   "ms": 386,
+   "kb": 117,
+   "posts": 20,
+   "newest": 582,
+   "oldest": 561,
+   "cors": "none",
+   "xfo": "SAMEORIGIN"
+  },
+  "durov: pagination": {
+   "ok": true,
+   "pages": 4,
+   "posts": 79,
+   "uniqueKeys": 79,
+   "overlapAcrossPages": 0,
+   "strictlyOlder": true,
+   "msPerPage": [
+    386,
+    615,
+    438,
+    862
+   ]
+  },
+  "durov: dedup": {
+   "ok": true,
+   "fetchedAgainOverlap": 20,
+   "afterMergeByKey": 79,
+   "beforeMerge": 79,
+   "sameTextDifferentIds": 0,
+   "forwardedPosts": 1
+  },
+  "durov: incremental refresh": {
+   "ok": true,
+   "status": 200,
+   "ms": 253,
+   "newerThan": 578,
+   "got": [
+    579,
+    580,
+    581,
+    582
+   ]
+  },
+  "durov: deleted/missing detection": {
+   "ok": true,
+   "idGapsInRange": 6,
+   "checkedGaps": [
+    {
+     "id": 511,
+     "status": 200,
+     "state": "ok"
+    },
+    {
+     "id": 530,
+     "status": 200,
+     "state": "Post not found"
+    },
+    {
+     "id": 549,
+     "status": 200,
+     "state": "Post not found"
+    },
+    {
+     "id": 550,
+     "status": 200,
+     "state": "Post not found"
+    },
+    {
+     "id": 571,
+     "status": 200,
+     "state": "Post not found"
+    },
+    {
+     "id": 576,
+     "status": 200,
+     "state": "Post not found"
+    }
+   ],
+   "farFutureId": {
+    "status": 200,
+    "state": "Post not found"
+   },
+   "note": "HTTP is 200 even when missing: detect by the error marker / iframe content, not status"
+  },
+  "durov: embed framable + media stays on Telegram": {
+   "ok": true,
+   "ms": 170,
+   "kb": 17,
+   "xfo": null,
+   "cspFrameAncestors": false,
+   "mediaHosts": [
+    "t.me",
+    "cdn4.telesco.pe"
+   ]
+  },
+  "najdacats_sa: no anonymous discovery": {
+   "ok": true,
+   "status": 302,
+   "location": "https://t.me/najdacats_sa",
+   "why": "public groups have no t.me/s preview: discovering their posts needs membership (userbot) or a bot in the group"
+  },
+  "najdacats_sa: embed by known id works": {
+   "ok": true,
+   "status": 200,
+   "state": "ok",
+   "xfo": null,
+   "ms": 214,
+   "note": "content not stored; only status checked"
+  }
+ },
+ "requests": 25,
+ "http": [
+  {
+   "url": "https://t.me/s/telegram",
+   "status": 200,
+   "ms": 1518,
+   "bytes": 127497,
+   "xfo": "SAMEORIGIN",
+   "acao": null,
+   "location": null
+  },
+  {
+   "url": "https://t.me/s/telegram?before=441",
+   "status": 200,
+   "ms": 457,
+   "bytes": 139502,
+   "xfo": "SAMEORIGIN",
+   "acao": null,
+   "location": null
+  },
+  {
+   "url": "https://t.me/s/telegram?before=420",
+   "status": 200,
+   "ms": 370,
+   "bytes": 129561,
+   "xfo": "SAMEORIGIN",
+   "acao": null,
+   "location": null
+  },
+  {
+   "url": "https://t.me/s/telegram?before=400",
+   "status": 200,
+   "ms": 377,
+   "bytes": 133745,
+   "xfo": "SAMEORIGIN",
+   "acao": null,
+   "location": null
+  },
+  {
+   "url": "https://t.me/s/telegram?before=458",
+   "status": 200,
+   "ms": 376,
+   "bytes": 130031,
+   "xfo": "SAMEORIGIN",
+   "acao": null,
+   "location": null
+  },
+  {
+   "url": "https://t.me/s/telegram?after=456",
+   "status": 200,
+   "ms": 188,
+   "bytes": 39483,
+   "xfo": "SAMEORIGIN",
+   "acao": null,
+   "location": null
+  },
+  {
+   "url": "https://t.me/telegram/434?embed=1",
+   "status": 200,
+   "ms": 197,
+   "bytes": 12817,
+   "xfo": null,
+   "acao": null,
+   "location": null
+  },
+  {
+   "url": "https://t.me/telegram/100460?embed=1",
+   "status": 200,
+   "ms": 156,
+   "bytes": 12818,
+   "xfo": null,
+   "acao": null,
+   "location": null
+  },
+  {
+   "url": "https://t.me/telegram/460?embed=1",
+   "status": 200,
+   "ms": 350,
+   "bytes": 16358,
+   "xfo": null,
+   "acao": null,
+   "location": null
+  },
+  {
+   "url": "https://t.me/s/durov",
+   "status": 200,
+   "ms": 386,
+   "bytes": 119689,
+   "xfo": "SAMEORIGIN",
+   "acao": null,
+   "location": null
+  },
+  {
+   "url": "https://t.me/s/durov?before=561",
+   "status": 200,
+   "ms": 615,
+   "bytes": 145160,
+   "xfo": "SAMEORIGIN",
+   "acao": null,
+   "location": null
+  },
+  {
+   "url": "https://t.me/s/durov?before=539",
+   "status": 200,
+   "ms": 438,
+   "bytes": 136122,
+   "xfo": "SAMEORIGIN",
+   "acao": null,
+   "location": null
+  },
+  {
+   "url": "https://t.me/s/durov?before=518",
+   "status": 200,
+   "ms": 862,
+   "bytes": 127444,
+   "xfo": "SAMEORIGIN",
+   "acao": null,
+   "location": null
+  },
+  {
+   "url": "https://t.me/s/durov?before=580",
+   "status": 200,
+   "ms": 415,
+   "bytes": 120258,
+   "xfo": "SAMEORIGIN",
+   "acao": null,
+   "location": null
+  },
+  {
+   "url": "https://t.me/s/durov?after=578",
+   "status": 200,
+   "ms": 253,
+   "bytes": 40684,
+   "xfo": "SAMEORIGIN",
+   "acao": null,
+   "location": null
+  },
+  {
+   "url": "https://t.me/durov/511?embed=1",
+   "status": 200,
+   "ms": 281,
+   "bytes": 18067,
+   "xfo": null,
+   "acao": null,
+   "location": null
+  },
+  {
+   "url": "https://t.me/durov/530?embed=1",
+   "status": 200,
+   "ms": 196,
+   "bytes": 12817,
+   "xfo": null,
+   "acao": null,
+   "location": null
+  },
+  {
+   "url": "https://t.me/durov/549?embed=1",
+   "status": 200,
+   "ms": 198,
+   "bytes": 12817,
+   "xfo": null,
+   "acao": null,
+   "location": null
+  },
+  {
+   "url": "https://t.me/durov/550?embed=1",
+   "status": 200,
+   "ms": 155,
+   "bytes": 12817,
+   "xfo": null,
+   "acao": null,
+   "location": null
+  },
+  {
+   "url": "https://t.me/durov/571?embed=1",
+   "status": 200,
+   "ms": 205,
+   "bytes": 12817,
+   "xfo": null,
+   "acao": null,
+   "location": null
+  },
+  {
+   "url": "https://t.me/durov/576?embed=1",
+   "status": 200,
+   "ms": 206,
+   "bytes": 12817,
+   "xfo": null,
+   "acao": null,
+   "location": null
+  },
+  {
+   "url": "https://t.me/durov/100582?embed=1",
+   "status": 200,
+   "ms": 206,
+   "bytes": 12817,
+   "xfo": null,
+   "acao": null,
+   "location": null
+  },
+  {
+   "url": "https://t.me/durov/582?embed=1",
+   "status": 200,
+   "ms": 170,
+   "bytes": 16919,
+   "xfo": null,
+   "acao": null,
+   "location": null
+  },
+  {
+   "url": "https://t.me/s/najdacats_sa",
+   "status": 302,
+   "ms": 211,
+   "bytes": 0,
+   "xfo": null,
+   "acao": null,
+   "location": "https://t.me/najdacats_sa"
+  },
+  {
+   "url": "https://t.me/najdacats_sa/1?embed=1",
+   "status": 200,
+   "ms": 214,
+   "bytes": 14412,
+   "xfo": null,
+   "acao": null,
+   "location": null
+  }
+ ]
+}
