@@ -134,7 +134,7 @@
     sExplore() {
       const s = this.s, q = this.query.trim();
       const chips = [["all", "الكل"], ["rescue", "🚑 إنقاذ"], ["adopt", "🏡 تبني"], ["lost", "🔎 مفقود"], ["market", "🛍 سوق"], ["people", "👥 أشخاص"]].filter(c => c[0] !== "market" || this.on("marketplace"));
-      const hubs = `<div class="hubs"><button data-act="nav" data-to="rescueHub"><b>🚑</b>الإنقاذ<small>${ar(s.rescue.filter(r => r.status !== "تم الإنقاذ").length)} حالة</small></button><button data-act="nav" data-to="adoptHub"><b>🏡</b>التبني<small>${ar(s.adopt.length)} قطة</small></button><button data-act="nav" data-to="lostHub"><b>🔎</b>المفقودات<small>${ar(s.lost.length)} بلاغ</small></button>${this.on("marketplace") ? `<button data-act="nav" data-to="market"><b>🛍</b>السوق<small>${ar(s.products.length)} منتج</small></button>` : ""}</div>`;
+      const hubs = `<div class="hubs"><button data-act="nav" data-to="rescueHub"><b>🚑</b>الإنقاذ<small>${ar(s.rescue.filter(r => r.status !== "تم الإنقاذ").length)} حالة</small></button><button data-act="nav" data-to="adoptHub"><b>🏡</b>التبني<small>${ar(s.adopt.length)} قطة</small></button><button data-act="nav" data-to="lostHub"><b>🔎</b>المفقودات<small>${ar(s.lost.length)} بلاغ</small></button>${this.on("hub") ? `<button data-act="nav" data-to="hub"><b>✨</b>اكتشف<small>نجدة هب</small></button>` : ""}${this.on("marketplace") ? `<button data-act="nav" data-to="market"><b>🛍</b>السوق<small>${ar(s.products.length)} منتج</small></button>` : ""}</div>`;
       const comms = this.on("communities") ? `<h4 class="sec">مجتمعات</h4><div class="hs comms">${s.communities.map(c => `<div class="comm" data-act="nav" data-to="community" data-id="${c.id}"><span class="cov" style="--h:${(NS.hash(c.id) % 360)}">${c.emoji}</span><b>${esc(c.name)}</b><small>${ar(num(c.members))} عضو</small><button class="btn sm ${c.joined ? "ghost" : "pri"}" data-act="join" data-id="${c.id}">${c.joined ? "عضو ✓" : "انضم"}</button></div>`).join("")}</div>` : "";
       return { html: `<div class="hdr"><form class="search" data-form="search"><input name="q" placeholder="دوّر قطة، حي، مجتمع، شخص…" value="${esc(this.query)}" autocomplete="off"></form></div><div class="scr"><div class="chips">${chips.map(([k, l]) => `<button class="chip ${this.filter === k ? "on" : ""}" data-act="filter" data-id="${k}">${l}</button>`).join("")}</div>${q || this.filter !== "all" ? "" : hubs + comms}<div data-results>${this.exploreResults()}</div></div>` };
     }
@@ -360,6 +360,7 @@
         case "cart": return this.sCart();
         case "rescueHub": return this.sRescueHub();
         case "case": return this.sCase(r.id);
+        case "hub": return { html: this.header("اكتشف", { back: true }) + `<div class="scr"><div class="hubhost" id="hubhost"></div></div>` };
         case "adoptHub": return this.sAdoptHub();
         case "adopt": return this.sAdopt(r.id);
         case "apply": return this.sApply(r.id);
@@ -392,6 +393,7 @@
     captureScroll() { const o = {}; this.el.querySelectorAll(".scr,.car,.hs,.clist").forEach((n, i) => (o[i] = [n.scrollTop, n.scrollLeft])); return o; }
     restoreScroll(o) { this.el.querySelectorAll(".scr,.car,.hs,.clist").forEach((n, i) => { if (o[i]) { n.scrollTop = o[i][0]; n.scrollLeft = o[i][1]; } }); }
     afterRender() {
+      { const hh = this.el.querySelector("#hubhost"); if (hh && NS.StudioHub) NS.StudioHub.mount(hh, this); }
       const clips = this.el.querySelector(".clips");
       if (clips) {
         const start = +clips.dataset.start || 0;

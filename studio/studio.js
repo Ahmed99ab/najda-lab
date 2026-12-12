@@ -8,6 +8,7 @@
 
   // ---- Experimental features (toggle per side A/B) ----
   const FEATURES = [
+    ["hub", "نجدة هب", "شاشة اكتشف: تبني ومفقودات ومجتمعات وبحث وعرض سريع (نفس كود الموقع)"],
     ["stories", "القصص", "دوائر القصص أعلى الرئيسية مع عارض بملء الشاشة"],
     ["clips", "المقاطع", "مقاطع عمودية بملء الشاشة مع تمرير عمودي"],
     ["autoplay", "تشغيل تلقائي للمقاطع", "المقطع يشتغل أول ما يظهر"],
@@ -28,7 +29,7 @@
     ["liveSim", "المحاكاة الحية", "تنبيهات ونشاط اصطناعي تلقائي"],
   ];
   const VARIANTS = { sand: "رمل (فاتح دافئ)", night: "ليل الواحة (داكن)", palm: "نخلة (بطاقات عريضة)" };
-  const base = { stories: 1, clips: 1, autoplay: 1, communities: 1, marketplace: 1, doubleTapLike: 1, reactions: 0, urgencyBanner: 0, nearbyFirst: 0, suggestions: 1, fundraise: 0, tips: 0, charityCut: 0, smartMatch: 0, quickReplies: 0, viewCounts: 0, compactCards: 0, liveSim: 1 };
+  const base = { hub: 1, stories: 1, clips: 1, autoplay: 1, communities: 1, marketplace: 1, doubleTapLike: 1, reactions: 0, urgencyBanner: 0, nearbyFirst: 0, suggestions: 1, fundraise: 0, tips: 0, charityCut: 0, smartMatch: 0, quickReplies: 0, viewCounts: 0, compactCards: 0, liveSim: 1 };
   const defaultConfigs = () => ({
     A: { variant: "sand", toggles: { ...base } },
     B: { variant: "palm", toggles: { ...base, reactions: 1, urgencyBanner: 1, nearbyFirst: 1, fundraise: 1, tips: 1, smartMatch: 1, quickReplies: 1, charityCut: 1 } },
@@ -219,7 +220,7 @@
         <p class="hint">كل شي يبقى بجوالك بس، وبيانات اصطناعية. النسخ اللي تحفظها في الماك ما تنتقل للجوال إلا بالتصدير والاستيراد (💾).</p>`;
     },
     devices() {
-      return `<p class="hint">الإطارات الحالية تشغّل نفس كود الاستوديو داخل المتصفح. المحاكيات الحقيقية تنضاف لاحقاً بنفس الواجهة (شوف studio/README.md).</p>${DEVICES.map(d => `<div class="snap ${d.enabled === false ? "off" : ""}"><div><b>${esc(d.label)}</b><small>${d.kind === "web-frame" ? `إطار ويب · ${d.w}×${d.h}` : esc(d.note)}</small></div>${d.enabled === false ? '<em>لاحقاً</em>' : `<button class="btn sm ${store.ui.device === d.id && !store.ui.compare ? "pri" : "ghost"}" data-dev="${d.id}">افتح</button>`}</div>`).join("")}
+      return `${NS.deviceLab ? `<section class="dl">${NS.deviceLab.html()}</section><hr class="dl-hr">` : ""}<p class="hint">الإطارات الحالية تشغّل نفس كود الاستوديو داخل المتصفح. المحاكيات الحقيقية تنضاف لاحقاً بنفس الواجهة (شوف studio/README.md).</p>${DEVICES.map(d => `<div class="snap ${d.enabled === false ? "off" : ""}"><div><b>${esc(d.label)}</b><small>${d.kind === "web-frame" ? `إطار ويب · ${d.w}×${d.h}` : esc(d.note)}</small></div>${d.enabled === false ? '<em>لاحقاً</em>' : `<button class="btn sm ${store.ui.device === d.id && !store.ui.compare ? "pri" : "ghost"}" data-dev="${d.id}">افتح</button>`}</div>`).join("")}
         <h5>روابط سريعة للجوال</h5><ul class="diff"><li><a href="?device=iphone&full=1">التطبيق بملء الشاشة</a></li><li><a href="?device=tg">Telegram Mini App</a></li><li><a href="?device=android&ab=1">مقارنة A/B على أندرويد</a></li><li><a href="tg/index.html">📡 تجربة منشورات Telegram المضمّنة</a></li></ul>`;
     },
   };
@@ -227,6 +228,11 @@
     const t = e.target.closest("[data-pact]"); if (!t) return;
     const a = t.dataset.pact, v = t.dataset.v;
     if (e.type === "click" && /toggle|import|speed|apnote/.test(a)) return;
+    if (a.startsWith("dl")) { // Device Lab (devicelab.js): offline import of real-device runs
+      if (e.type === "change" && a === "dlswap") return;
+      if (e.type === "click" && a === "dlside") return;
+      const r = NS.deviceLab?.act(a, t); if (r) Promise.resolve(r).then(() => refreshPanel()); return;
+    }
     const c = store.configs[editSide];
     switch (a) {
       case "side": editSide = v; break;

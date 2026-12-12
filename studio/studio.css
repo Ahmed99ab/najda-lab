@@ -445,3 +445,23 @@ body.usermode .exitfull,body.usermode .chatfab,body.usermode .install,body.userm
 .app .simtag{display:block;margin:4px 0;color:var(--mut);font-size:11.5px}
 .app .onboard h3{margin:4px 0}.app .onboard fieldset{border:0;padding:0;margin:6px 0;display:flex;flex-wrap:wrap;gap:6px}.app .onboard legend{font-size:13px;margin-bottom:4px}
 .app .onboard .chip input{margin:0 0 0 4px}
+
+/* ---------- Device Lab: real Android vs iPhone runs (devicelab.js) ---------- */
+.dl h5{margin:14px 0 6px}
+.dl-hr{border:0;border-top:1px solid #24423a;margin:14px 0}
+.dl-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dl-pick label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:#8fb5a6}
+.dl-pick select{width:100%;max-width:100%}
+.dl-card{background:#10201b;border:1px solid #24423a;border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.dl-card small{color:#8fb5a6;font-size:11.5px}
+.dl-note{color:#e6c07b!important}
+.dl-badge{font-size:12.5px;font-weight:700}
+.dl-badge.pass{color:#5fd39a}.dl-badge.fail{color:#f0a35e}.dl-badge.blocked{color:#ef6f6f}
+.dl-t{width:100%;border-collapse:collapse;font-size:12.5px;margin:4px 0}
+.dl-t th,.dl-t td{border-bottom:1px solid #24423a;padding:5px 4px;text-align:start;vertical-align:top}
+.dl-t td.win{color:#5fd39a;font-weight:700}
+.dl-shot{margin:8px 0}.dl-shot img{width:100%;border-radius:10px;border:1px solid #24423a;display:block;margin-bottom:4px}
+.sev-high{color:#ef6f6f}.sev-medium{color:#f0a35e}.sev-low{color:#8fb5a6}
+
+/* Hub inside the Studio frames: map the app tokens onto the frame theme so the same hub.css follows sand/night/palm */
+.hubhost{--n-bg:var(--bg);--n-surface:var(--card);--n-ink:var(--ink);--n-ink2:var(--mut);--n-line:var(--line);--n-brand:var(--acc);--n-brand-soft:var(--chip);--n-surface2:var(--chip);min-height:100%;background:var(--bg)}.hubhost .hb{padding-bottom:90px}.hubhost .hb-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hubhost .hb-ss{position:absolute}
