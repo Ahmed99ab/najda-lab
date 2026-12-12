@@ -2,7 +2,7 @@
 // The same screen renders in the iPhone, Android and Mini App frames; the adapter is the only platform-specific part (this is the contract a native shell implements).
 (function () {
   const NS = window.NajdaStudio; let mods = null;
-  const load = () => mods || (mods = Promise.all([import("./hub/hub-ui.js?v=2"), import("./hub/hub-core.js")]));
+  const load = () => mods || (mods = Promise.all([import("./hub/hub-ui.js?v=3"), import("./hub/hub-core.js")]));
   const NOW = () => (NS.now ? NS.now() : Date.now());
   const DESC = { "إنقاذ": "فريق متطوعين ينقذون القطط المصابة ويوصلونها للعيادات. (وصف تجريبي)", "تبني": "قطط تدوّر بيت دافي، وقصص تبني ناجحة من الأعضاء. (وصف تجريبي)", "مفقود": "نساعد بعض نلاقي القطط الضايعة بسرعة. (وصف تجريبي)", "صور": "أحلى لقطات القطط من عدسات الأعضاء. (وصف تجريبي)", "عناية": "نصائح عناية وتغذية وصحة من أصحاب الخبرة. (وصف تجريبي)", "سوق": "سوق خيري لمستلزمات القطط، ريعه للإنقاذ. (وصف تجريبي)" };
   const POSTS = ["صور جديدة من اللقاء الأسبوعي، شكراً لكل من حضر", "نحتاج متطوع للنقل صباح الجمعة", "نتيجة الفحص طلعت سليمة والحمد لله", "نصيحة اليوم: ماء نظيف وطعام بعيد عن الرمل", "قصة نجاح: قطة الشارع صارت ملكة البيت"];
@@ -17,8 +17,8 @@
   NS.StudioHub = {
     async mount(host, app) {
       const [UI, core] = await load(); if (!host.isConnected) return;
-      const all = items(app.s), flags = core.hubFlags({ all: true }), mem = {}, comms = app.s.communities.slice(0, 6).map((c, i) => ({ id: c.id, name: c.name + " (تجربة)", url: "#", desc: DESC[c.topic] || "مجتمع تجريبي للقطط. (وصف تجريبي)", members: c.members, cover: NS.art("cover" + c.id), posts: 3, week: 3 + i, last: NOW() }));
-      const deps = { api: "", layer: () => host.closest(".app") || host, flags, start: null, city: () => "الرياض", store: { get: k => mem[k] || null, set: (k, v) => { mem[k] = v; } }, prefs: null, token: async () => "studio",
+      const all = items(app.s), flags = core.hubFlags({ all: true }), mem = NS.__hubMem || (NS.__hubMem = {}), comms = app.s.communities.slice(0, 6).map((c, i) => ({ id: c.id, name: c.name + " (تجربة)", url: "#", desc: DESC[c.topic] || "مجتمع تجريبي للقطط. (وصف تجريبي)", members: c.members, cover: NS.art("cover" + c.id), posts: 3, week: 3 + i, last: NOW() }));
+      const deps = { resume: NS.__hubNav || null, onNav: n => { NS.__hubNav = n; }, api: "", layer: () => host.closest(".app") || host, flags, start: null, city: () => "الرياض", store: { get: k => mem[k] || null, set: (k, v) => { mem[k] = v; } }, prefs: null, token: async () => "studio",
         fetchJson: async (u, o) => { if (/\/hub\/search/.test(u)) { const q = JSON.parse(o.body).q, r = core.hubSearch(q, all, { city: "الرياض", max: 30 }); return { ok: true, want: r.want, kinds: r.kinds, total: r.total, results: r.results }; }
           return { items: all, pulse: core.hubPulse(all, { supply: comms.length }, NOW()), communities: comms }; },
         openItem: it => app.toast(it.type === "adopt" ? "في الموقع الحقيقي يفتح تفاصيل القط وطلب التبني" : "في الموقع الحقيقي يفتح المنشور الأصلي على تلقرام", "🔗"), share: d => app.toast("مشاركة: " + d.title, "📤"), track: ev => app.track && app.track("hub_" + ev),

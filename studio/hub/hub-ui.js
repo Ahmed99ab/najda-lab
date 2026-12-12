@@ -43,7 +43,7 @@ const miniHtml = (it, o = {}) => `<article class="hb-mini" data-id="${esc(it.id)
 const PULSE = [["adoptNew", "🏠", "تبني جديد اليوم"], ["adoptOpen", "🐈", "قطط تدوّر بيت"], ["lostOpen", "😿", "مفقودات مفتوحة"], ["reunited", "🎉", "رجعت لأهلها"], ["communities", "💬", "مجتمعات"], ["communityWeek", "📝", "منشور بالأسبوع"]];
 // Pulse: real counters + the real latest items; nothing invented, honest empty state
 export function pulseHtml(p, latest = [], now = Date.now()) {
-  const cells = PULSE.filter(([k]) => p && p[k] > 0), last = (latest || []).slice(0, 4);
+  const cells = PULSE.filter(([k]) => p && p[k] > 0), last = (latest || []).slice(0, 3);
   if (!cells.length && !last.length) return `<section class="hb-pulse hb-pulse-empty" aria-label="نبض نجدة"><div class="hb-pulse-h"><b><i class="hb-live off"></i> نبض نجدة</b></div><p>لسا ما فيه نشاط نعرضه. أول ما ينزل تبني أو بلاغ يظهر هنا مباشرة.</p></section>`;
   return `<section class="hb-pulse" aria-label="نبض نجدة"><div class="hb-pulse-h"><b><i class="hb-live"></i> نبض نجدة</b><span>أرقام حقيقية من نجدة الآن</span></div>
     <div class="hb-pulse-n">${cells.map(([k, i, l]) => `<div><b>${i} ${AR(p[k])}</b><span>${l}</span></div>`).join("")}</div>
@@ -99,7 +99,7 @@ export function shellHtml(F, st) {
 const radarHtml = (st, F) => F.radar ? `<section class="hb-radar"><div class="hb-radar-i" aria-hidden="true">📡</div><div class="hb-radar-t"><b>الرادار: نجدة تدوّر لك</b><p>${st.want ? "احفظ هذا الطلب ونبلغك أول ما تنزل قطة تناسبه." : "اكتب طلبك فوق (مثال: قطة بيضاء صغيرة في الرياض) ثم فعّل الرادار، ونبلغك لما تنزل قطة تناسبه."}</p></div><button class="hb-btn go" id="hbAlert">🔔 فعّل الرادار</button></section>` : "";
 
 export function mountHub(root, deps) {
-  const F = deps.flags, st = { items: [], comms: [], comm: null, t: "you", af: "all", q: "", results: null, want: null, kinds: [], pulse: null, n: 12, saved: new Set(JSON.parse(deps.store.get("hub:saved") || "[]")), follows: new Set(JSON.parse(deps.store.get("hub:follows") || "[]")), seen: JSON.parse(deps.store.get("hub:seen") || "{}") };
+  const F = deps.flags, st = { items: [], comms: [], comm: (deps.resume && deps.resume.comm) || null, t: (deps.resume && deps.resume.t) || "you", af: "all", q: "", results: null, want: null, kinds: [], pulse: null, n: 12, saved: new Set(JSON.parse(deps.store.get("hub:saved") || "[]")), follows: new Set(JSON.parse(deps.store.get("hub:follows") || "[]")), seen: JSON.parse(deps.store.get("hub:seen") || "{}") };
   const persist = async () => { deps.store.set("hub:saved", JSON.stringify([...st.saved])); deps.store.set("hub:follows", JSON.stringify([...st.follows])); deps.store.set("hub:seen", JSON.stringify(st.seen)); if (deps.prefs) { try { const p = await deps.prefs.load(); await deps.prefs.save({ ...p, hub: { saved: [...st.saved].slice(-200), follows: [...st.follows], searches: (p.hub && p.hub.searches) || [] } }); } catch (e) {} } };
   const city = () => deps.city() || "", byType = t => st.items.filter(i => i.type === t), withImg = a => a.filter(i => i.media && i.media.thumb);
   const byId = id => st.items.find(i => i.id === id) || (st.results || []).find(i => i.id === id);
@@ -164,9 +164,10 @@ export function mountHub(root, deps) {
       const it = items.find(x => x.id === (t.dataset.open || t.dataset.share)); if (!it) return; if (t.dataset.open) { close(); open(it); } else shareItem(it); });
     deps.track("hub_slideshow", { n: items.length });
   }
-  const openComm = id => { st.comm = id; st.t = "comm"; st.results = null; st.n = 12; deps.track("hub_community", { comm: id }); draw(); root.scrollIntoView && root.scrollIntoView({ block: "start" }); };
+  const openComm = id => { st.comm = id; st.t = "comm"; st.results = null; st.n = 12; deps.track("hub_community", { comm: id }); nav(); draw(); root.scrollIntoView && root.scrollIntoView({ block: "start" }); };
   const shareItem = it => { deps.track("hub_share", { type: it.type }); return deps.share({ title: it.title, text: `${it.title}${it.city ? " · " + it.city : ""} — نجدة`, url: deps.link(hubPath.item(it.id)) }); };
-  const setTab = t => { st.t = t; st.comm = null; st.results = null; st.n = 12; if (t !== "adopt") st.af = "all"; const qi = root.querySelector("#hbQ"); if (qi && st.q) { qi.value = ""; st.q = ""; note(""); } draw(); };
+  const nav = () => deps.onNav && deps.onNav({ t: st.t, comm: st.comm });
+  const setTab = t => { st.t = t; st.comm = null; st.results = null; st.n = 12; if (t !== "adopt") st.af = "all"; const qi = root.querySelector("#hbQ"); if (qi && st.q) { qi.value = ""; st.q = ""; note(""); } nav(); draw(); };
   root.innerHTML = shellHtml(F, st); draw();
   root.addEventListener("click", e => {
     const t = e.target; const sv = t.closest("[data-save]"); if (sv) { e.stopPropagation(); const id = sv.dataset.save; st.saved.has(id) ? st.saved.delete(id) : st.saved.add(id); persist(); deps.track("hub_save", { on: st.saved.has(id) }); draw(); return; }
@@ -174,7 +175,7 @@ export function mountHub(root, deps) {
     const qk = t.closest("[data-q]"); if (qk) { search(qk.dataset.q); return; }
     const ac = t.closest("[data-act]"); if (ac) { const it = byId(ac.dataset.act); if (it) open(it); return; }
     const cf = t.closest("[data-comm-follow]"); if (cf) { e.stopPropagation(); const id = cf.dataset.commFollow; st.follows.has(id) ? st.follows.delete(id) : st.follows.add(id); persist(); deps.track("hub_follow", { comm: id, on: st.follows.has(id) }); st.items = hubRank(st.items, { city: deps.city(), follows: [...st.follows], seen: st.seen }); draw(); return; }
-    const cb = t.closest("[data-comm]"); if (cb) { openComm(cb.dataset.comm); return; } if (t.closest("[data-comm-back]")) { st.comm = null; draw(); return; }
+    const cb = t.closest("[data-comm]"); if (cb) { openComm(cb.dataset.comm); return; } if (t.closest("[data-comm-back]")) { st.comm = null; nav(); draw(); return; }
     const cs = t.closest("[data-comm-share]"); if (cs) { const c = st.comms.find(x => x.id === cs.dataset.commShare); deps.track("hub_share", { type: "community" }); deps.share({ title: c ? c.name : "مجتمع", text: `${c ? c.name : "مجتمع"} على نجدة`, url: deps.link(hubPath.community(cs.dataset.commShare)) }); return; }
     if (t.closest("#hbMoreB")) { st.n += 12; draw(); return; } if (t.closest("#hbRetry")) { load(); return; } if (t.closest("#hbShow")) { slideshow(); return; }
     const vi = t.closest("[data-vis]"); if (vi) { const l = withImg(st.items).slice(0, 40); slideshow(l, Math.max(0, l.findIndex(x => x.id === vi.dataset.vis))); return; }
