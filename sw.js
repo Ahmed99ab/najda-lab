@@ -1,4 +1,4 @@
-const CACHE = "najda-qa-shell-v10";
+const CACHE = "najda-qa-shell-v11";
 const SHELL = ["./", "./index.html", "./replay.js", "./visual-lab.js", "./card-studio.js", "./manifest.webmanifest", "./icons/pwa.svg"];
 const NETWORK_FIRST = new Set(["visual-lab.js", "card-studio.js", "report.json", "index.html", "studio.css", "data.js", "app.js", "studio.js", "devicelab.js", "growth.js", "growth-ui.js", "pilot-data.js", "growth.css", "assistant.js", "sim.js", "sim-ui.js", "sim-report.json", "tg.js", "tg.css", "feed.json", "evidence.json", "hub-demo.js", "hub-core.js", "hub-ui.js", "hub.css", "adopt-match.js", "catattrs.js"]);
 self.addEventListener("install", event => {
