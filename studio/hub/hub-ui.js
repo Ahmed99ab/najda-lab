@@ -130,7 +130,7 @@ export function mountHub(root, deps) {
     const m = root.querySelector("#hbMain"); if (!m) return; m.innerHTML = main();
     root.querySelector("#hbMore").innerHTML = total() > st.n ? `<button class="hb-btn" id="hbMoreB">أرني أكثر</button>` : "";
     root.querySelectorAll(".hb-tabs [data-t]").forEach(b => { const on = b.dataset.t === st.t && !st.results; b.classList.toggle("on", on); b.setAttribute("aria-selected", on ? "true" : "false"); });
-    const pu = root.querySelector("#hbPulse"); if (pu) pu.innerHTML = pulseHtml(st.pulse, [...st.items].sort((a, b) => b.at - a.at).filter(i => i.at), Date.now());
+    const pu = root.querySelector("#hbPulse"); if (pu) pu.innerHTML = !st.loaded ? "" : pulseHtml(st.pulse, [...st.items].sort((a, b) => b.at - a.at).filter(i => i.at), Date.now());
     const rd = root.querySelector("#hbRadar"); if (rd) rd.innerHTML = radarHtml(st, F);
   };
   const open = it => { st.seen[it.id] = 1; deps.track("hub_open", { type: it.type, src: it.source.kind }); persist(); deps.openItem(it); };
@@ -139,7 +139,7 @@ export function mountHub(root, deps) {
     const key = "hub:feed", c = JSON.parse(deps.store.get(key) || "null"); let data = c && Date.now() - c.at < 45000 ? c.data : null;
     if (!data) { try { data = await deps.fetchJson(`${deps.api}/hub/feed${deps.city() ? "?city=" + encodeURIComponent(deps.city()) : ""}`); deps.store.set(key, JSON.stringify({ at: Date.now(), data })); } catch (e) { if (c) data = c.data; } }
     if (!data) { root.querySelector("#hbMain").innerHTML = empty("📡", "ما قدرنا نحمّل المحتوى الحين.", `<button class="hb-btn" id="hbRetry">جرّب مرة ثانية</button>`); return; }
-    st.items = hubRank(data.items || [], { city: deps.city(), follows: [...st.follows], seen: st.seen }); st.pulse = data.pulse || null; st.comms = data.communities || []; draw();
+    st.items = hubRank(data.items || [], { city: deps.city(), follows: [...st.follows], seen: st.seen }); st.pulse = data.pulse || null; st.comms = data.communities || []; st.loaded = true; draw();
   }
   async function search(q) {
     q = String(q || "").trim(); if (q.length < 3) { note("اكتب طلبك بجملة قصيرة"); return; }

@@ -2,7 +2,7 @@
 // The same screen renders in the iPhone, Android and Mini App frames; the adapter is the only platform-specific part (this is the contract a native shell implements).
 (function () {
   const NS = window.NajdaStudio; let mods = null;
-  const load = () => mods || (mods = Promise.all([import("./hub/hub-ui.js?v=3"), import("./hub/hub-core.js")]));
+  const load = () => mods || (mods = Promise.all([import("./hub/hub-ui.js?v=6"), import("./hub/hub-core.js")]));
   const NOW = () => (NS.now ? NS.now() : Date.now());
   const DESC = { "إنقاذ": "فريق متطوعين ينقذون القطط المصابة ويوصلونها للعيادات. (وصف تجريبي)", "تبني": "قطط تدوّر بيت دافي، وقصص تبني ناجحة من الأعضاء. (وصف تجريبي)", "مفقود": "نساعد بعض نلاقي القطط الضايعة بسرعة. (وصف تجريبي)", "صور": "أحلى لقطات القطط من عدسات الأعضاء. (وصف تجريبي)", "عناية": "نصائح عناية وتغذية وصحة من أصحاب الخبرة. (وصف تجريبي)", "سوق": "سوق خيري لمستلزمات القطط، ريعه للإنقاذ. (وصف تجريبي)" };
   const POSTS = ["صور جديدة من اللقاء الأسبوعي، شكراً لكل من حضر", "نحتاج متطوع للنقل صباح الجمعة", "نتيجة الفحص طلعت سليمة والحمد لله", "نصيحة اليوم: ماء نظيف وطعام بعيد عن الرمل", "قصة نجاح: قطة الشارع صارت ملكة البيت"];
