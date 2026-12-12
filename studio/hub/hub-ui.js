@@ -53,7 +53,7 @@ export function pulseHtml(p, latest = [], now = Date.now()) {
 // immersive viewer: story-style progress segments, full-bleed image, tap zones + native scroll-snap swipe, RTL aware
 export function slidesHtml(items, o = {}) {
   const seg = Math.min(items.length, 12);
-  return `<div class="hb-ss" role="dialog" aria-modal="true" aria-label="عرض القطط"><div class="hb-segs" aria-hidden="true">${Array.from({ length: seg }, (_, i) => `<i data-d="${i}"></i>`).join("")}</div>
+  return `<div class="hb-ss" dir="rtl" role="dialog" aria-modal="true" aria-label="عرض القطط"><div class="hb-segs" aria-hidden="true">${Array.from({ length: seg }, (_, i) => `<i data-d="${i}"></i>`).join("")}</div>
     <button class="hb-ss-x" data-ss="close" aria-label="إغلاق">✕</button><span class="hb-ss-n" aria-hidden="true"></span>
     <div class="hb-ss-track" tabindex="0">${items.map((it, i) => `<section class="hb-slide" data-i="${i}" data-id="${esc(it.id)}" aria-label="${AR(i + 1)} من ${AR(items.length)}">
       <div class="hb-slide-img">${imgOf(it).replace(' loading="lazy"', i < 3 ? "" : ' loading="lazy"')}</div>
