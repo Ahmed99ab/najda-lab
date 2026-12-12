@@ -98,3 +98,4 @@
 .hb-zone{position:absolute;top:80px;bottom:190px;width:28%;z-index:5;background:transparent;border:0;cursor:pointer}.hb-zone.z-next{left:0}.hb-zone.z-prev{right:0}
 @media(prefers-reduced-motion:reduce){.hb-btn,.hb-pet,.hb-radar-i,.hb-live{transition:none;animation:none}}
 @media(prefers-color-scheme:dark){.hb-badge,.hb-save{background:rgba(24,33,30,.8);color:#E8ECEA}.hb-search{background:#1b2420}.hb-search input{color:#E8ECEA}.hb-tabs{background:var(--n-bg,#111715)}}
+@media(min-width:700px){.hb-cover{aspect-ratio:16/8;max-height:none}.hb-cover-c h2{font-size:32px}.hb-mini{width:190px}}
