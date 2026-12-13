@@ -9,8 +9,8 @@ import { AD_CITIES, adParse, adScore } from "./adopt-match.js";
 import { catAttrs } from "./catattrs.js";
 
 // ---------- feature flags (independent; frozen ones are forced off no matter what is configured) ----------
-export const HUB_FLAGS = ["hub", "feed", "search", "radar", "pulse", "adopt", "slideshow", "community"];
-export const HUB_FROZEN = ["clips", "stories", "discussions", "deals", "live", "match"];
+export const HUB_FLAGS = ["hub", "feed", "search", "radar", "pulse", "adopt", "slideshow", "community", "clips", "stories", "discussions", "mycat", "foryou", "visual"];   // clips/stories/discussions were unfrozen by the owner (Najda Social approval); each is still an independent flag, off unless enabled
+export const HUB_FROZEN = ["deals", "live", "match"];
 export function hubFlags(raw) {
   let r = raw; if (typeof r === "string") { try { r = JSON.parse(r); } catch (e) { r = {}; } }
   r = r && typeof r === "object" ? r : {};
@@ -70,7 +70,7 @@ export function hubDedup(items) {
 }
 
 // ---------- ranking (personalised, explainable, diverse) ----------
-const DAY = 86400000, HALF = { adopt: 10 * DAY, lost: 3 * DAY, community: 2 * DAY };
+const DAY = 86400000, HALF = { adopt: 10 * DAY, lost: 3 * DAY, community: 2 * DAY, story: DAY, clip: 4 * DAY, disc: 5 * DAY, cat: 7 * DAY, photo: 4 * DAY, news: 2 * DAY };
 // prefs: { city, follows: [type|commId], seen: {id: true}, saved: [...] }   (all stored per account, so web/iOS/Android share them)
 export function hubRank(items, prefs = {}, now = Date.now()) {
   const seen = prefs.seen || {}, fol = new Set(prefs.follows || []), rows = items.map(it => {
@@ -78,7 +78,7 @@ export function hubRank(items, prefs = {}, now = Date.now()) {
     let s = 1.2 * rec; if (age < DAY) why.push("جديد اليوم");
     if (prefs.city && it.city === prefs.city) { s += 0.9; why.push("في مدينتك"); }
     if (fol.has(it.type) || (it.source.comm && fol.has(it.source.comm))) { s += 0.6; why.push("تتابعه"); }
-    if (it.media) s += 0.25; if (it.also && it.also.length) { s += 0.15; why.push(`نُشر في ${it.also.length + 1} مجتمعات`); }
+    if (it.boost) s += it.boost; if (it.media) s += 0.25; if (it.also && it.also.length) { s += 0.15; why.push(`نُشر في ${it.also.length + 1} مجتمعات`); }
     if (it.type === "lost" && it.status === "found") { s -= 0.5; why.push("رجعت لأهلها"); } if (seen[it.id]) s -= 0.8;
     return { it, s, why };
   }).sort((a, b) => b.s - a.s);
@@ -154,3 +154,6 @@ export function hubVisible(items, policy = {}) {
   const off = new Set(policy.optedOut || []), hid = new Set(policy.hidden || []);
   return items.filter(i => !hid.has(i.id) && !(i.source.comm && off.has(i.source.comm)));
 }
+
+// shared text normalisation (same one the dedup/search engines use), exported so the live-feed fingerprint stays consistent with them
+export const hubNorm = norm, hubToks = toks;
