@@ -229,3 +229,13 @@ html.hs-lock,html.hs-lock body{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.hs-sv-in,.hs-sv-m img,.hs-cbig,.hs-cap{animation:none}}
 
 .hs-dots{position:absolute;top:calc(env(safe-area-inset-top) + 66px);inset-inline:0;display:flex;justify-content:center;gap:5px;z-index:4;pointer-events:none}.hs-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.45)}.hs-dots i.on{background:#fff}
+
+/* comments + share sheets, new/unseen badges, readable captions, visible progress bars */
+.hs-sv-in{--kb:0px}.hs-cmb,.hs-shb{position:absolute;inset:0;z-index:18;background:rgba(0,0,0,.45)}
+.hs-cms,.hs-shs{position:absolute;inset-inline:0;bottom:var(--kb,0px);z-index:20;max-height:70%;overflow:auto;background:#fff;color:#222;border-radius:18px 18px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;pointer-events:auto;touch-action:pan-y}
+.hs-cms input,.hs-shs input{font-size:16px;border:1px solid #ccd;border-radius:10px;padding:9px 10px;width:100%;box-sizing:border-box;direction:ltr}.hs-cms input{direction:rtl}
+.hs-cmm,.hs-shm{min-height:20px;margin:0;font-size:13.5px;font-weight:700}.hs-cmm.ok,.hs-shm.ok{color:#0B7A5C}.hs-cmm.err,.hs-shm.err{color:#B02A37}
+.hs-shg{display:flex;flex-wrap:wrap;gap:8px}.hs-shg button,.hs-shg a{flex:1 1 40%;text-align:center;text-decoration:none;color:#fff;background:#0B7A5C;border:0;border-radius:12px;padding:11px 8px;font:700 14px system-ui;cursor:pointer}.hs-shg a[data-sh=tg]{background:#229ED9}.hs-shg a[data-sh=wa]{background:#25A244}.hs-shg button[data-sh=copy]{background:#444}
+.hs-new{background:#E4572E}.hs-unseen{position:absolute;top:10px;inset-inline-start:10px;z-index:3;background:rgba(255,255,255,.88);color:#222;font:700 11.5px system-ui;border-radius:999px;padding:3px 10px}
+.hs-cap{background:linear-gradient(transparent,rgba(0,0,0,.6) 28%,rgba(0,0,0,.9))}.hs-cap h3{font-size:20px;line-height:1.35;text-shadow:0 1px 6px #000}.hs-cap p,.hs-cap small{text-shadow:0 1px 4px #000;opacity:1}.hs-cap small{display:block;margin-top:4px;font-weight:700}
+.hs-prog{padding-top:12px}.hs-prog i{height:4px;background:rgba(255,255,255,.38);box-shadow:0 0 0 .5px rgba(0,0,0,.4)}.hs-prog i b{background:#fff;box-shadow:0 0 4px rgba(0,0,0,.55)}
