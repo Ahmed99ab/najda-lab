@@ -39,7 +39,8 @@ function tgnDemo(TG, u, o, app) {
   const sub = u.split("?")[0].replace(/^.*\/hub\/tgnews\/?/, ""), q = new URLSearchParams(u.split("?")[1] || ""), body = o && o.body ? JSON.parse(o.body) : {}, now = Date.now();
   const cnt = p => ({ ...p, likes: [...S.likes].filter(x => x.startsWith(p.c + "/" + p.m)).length + (p.m % 3), cm: S.cm.filter(c => c.post === p.c + "/" + p.m && !c.hidden).length, liked: S.likes.has(p.c + "/" + p.m + "|me") });
   const caseOf = p => { const c = S.cs[p.c + "/" + p.m]; return c && c.st !== "claimed" ? { case: { st: c.st, n: c.n, out: c.out } } : {}; };
-  if (sub === "" && !o) { const smart = q.get("sort") !== "new" && !q.get("after") && !q.get("before"); let l = [...S.posts].sort((a, b) => b.t - a.t || (a.c + a.m < b.c + b.m ? 1 : -1));
+  if (sub === "" && !(o && o.body)) {   // a GET may carry auth headers (o.headers) — only a body makes it a write
+    const smart = q.get("sort") !== "new" && !q.get("after") && !q.get("before"); let l = [...S.posts].sort((a, b) => b.t - a.t || (a.c + a.m < b.c + b.m ? 1 : -1));
     const cat = q.get("cat"); if (cat === "resolved") l = l.filter(p => (S.cs[p.c + "/" + p.m] || {}).st === "resolved"); else if (cat) l = l.filter(p => p.k === cat); if (q.get("c")) l = l.filter(p => p.c === q.get("c") || p.also.some(x => x.c === q.get("c")));
     const b = (q.get("before") || "").split("|"), a = (q.get("after") || "").split("|"); if (b[0]) l = l.filter(p => p.t < +b[0] || (p.t === +b[0] && p.c + "/" + p.m < b[1])); if (a[0]) l = l.filter(p => p.t > +a[0]);
     if (smart) { const city = q.get("city") || "", sc = p => (p.urg ? 100 : 0) + (city && p.city === city ? 20 : 0) - (Date.now() / 1000 - p.t) / 3600; l.sort((x, y) => sc(y) - sc(x)); const off = +q.get("off") || 0; l = l.slice(off); }
