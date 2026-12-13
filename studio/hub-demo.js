@@ -2,7 +2,7 @@
 // The same screen renders in the iPhone, Android and Mini App frames; the adapter is the only platform-specific part (this is the contract a native shell implements).
 (function () {
   const NS = window.NajdaStudio; let mods = null;
-  const load = () => mods || (mods = Promise.all([import("./hub/hub-ui.js?v=27"), import("./hub/hub-core.js")]));
+  const load = () => mods || (mods = Promise.all([import("./hub/hub-ui.js?v=28"), import("./hub/hub-core.js")]));
   const NOW = () => (NS.now ? NS.now() : Date.now());
   const DESC = { "إنقاذ": "فريق متطوعين ينقذون القطط المصابة ويوصلونها للعيادات. (وصف تجريبي)", "تبني": "قطط تدوّر بيت دافي، وقصص تبني ناجحة من الأعضاء. (وصف تجريبي)", "مفقود": "نساعد بعض نلاقي القطط الضايعة بسرعة. (وصف تجريبي)", "صور": "أحلى لقطات القطط من عدسات الأعضاء. (وصف تجريبي)", "عناية": "نصائح عناية وتغذية وصحة من أصحاب الخبرة. (وصف تجريبي)", "سوق": "سوق خيري لمستلزمات القطط، ريعه للإنقاذ. (وصف تجريبي)" };
   const POSTS = ["صور جديدة من اللقاء الأسبوعي، شكراً لكل من حضر", "نحتاج متطوع للنقل صباح الجمعة", "نتيجة الفحص طلعت سليمة والحمد لله", "نصيحة اليوم: ماء نظيف وطعام بعيد عن الرمل", "قصة نجاح: قطة الشارع صارت ملكة البيت"];
@@ -117,6 +117,7 @@ function socDemo(TG, u, o, app) {
   if (sub === "vote") { const v = S.votes[body.cid] || (S.votes[body.cid] = new Set()); body.on === false ? v.delete("me") : v.add("me"); return { ok: true, n: v.size }; }
   if (sub === "report") return { ok: true };
   if (sub === "block" || sub === "unblock" || sub === "account/delete") return { ok: true };
+  if (sub === "mine/hidden") return { ok: true, items: [] };
   if (sub === "story/view") { const v = S.views[body.m] || (S.views[body.m] = []); if (!v.some(x => x.me)) v.push({ me: 1, name: "أنت (تجربة)", e: "", at: Date.now() }); return { ok: true }; }
   if (sub === "story/poll") { const P = S.polls || (S.polls = {}), p = P[body.m] || (P[body.m] = { a: 0, b: 0, mine: 0 }); if (body.o === 1 || body.o === 2) { if (p.mine === 1) p.a--; if (p.mine === 2) p.b--; p.mine = body.o; body.o === 1 ? p.a++ : p.b++; } return { ok: true, a: p.a, b: p.b, mine: p.mine }; }
   if (sub === "story/react") { const v = S.views[body.m] || (S.views[body.m] = []); let r = v.find(x => x.me); if (!r) v.push(r = { me: 1, name: "أنت (تجربة)", at: Date.now() }); r.e = body.e; return { ok: true, e: body.e }; }
