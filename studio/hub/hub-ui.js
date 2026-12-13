@@ -5,9 +5,9 @@
 //   deps = { api, fetchJson(url, opt), token(): Promise<string|null>, city(): string, store: { get(k), set(k, v) },
 //            prefs: { load(): Promise<obj>, save(obj): Promise<void> } | null, openItem(item), share({title,text,url}),
 //            track(name, props), alert(want): Promise<{ok,need}>, link(path), flags }
-import { createSocial, SOC_TABS } from "./hub-social-ui.js?v=3";
-import { ico, shellHtml2, pageOf, pathOfTab, tabOfPath, servicesHtml, subBack, profileHtml, interestOf } from "./hub-ux2.js?v=3";
-import { hubSearch, hubParse, hubPath, hubRank, TYPE_AR } from "./hub-core.js?v=3";
+import { createSocial, SOC_TABS } from "./hub-social-ui.js?v=4";
+import { ico, shellHtml2, pageOf, pathOfTab, tabOfPath, servicesHtml, subBack, profileHtml, interestOf } from "./hub-ux2.js?v=4";
+import { hubSearch, hubParse, hubPath, hubRank, TYPE_AR } from "./hub-core.js?v=6";
 
 export const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const AR = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);

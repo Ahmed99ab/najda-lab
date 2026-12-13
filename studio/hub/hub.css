@@ -302,3 +302,16 @@ html:has(.hb2) #tabbar{display:none}#ov:has(.hb2) .ohead{display:none}#ov:has(.h
 .hs-shwrap .hs-shg{display:flex;flex-wrap:wrap;gap:8px}.hs-shwrap .hs-shg>*{flex:1 1 40%;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;text-align:center;text-decoration:none;color:inherit;font:inherit}
 .hs-shwrap input{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font-size:13px}.hs-shm{min-height:1.2em;color:#0B7A5C;margin:0}
 .hs-shwrap .hs-shc{padding:12px;border:0;border-radius:12px;background:#eef1f3;font:inherit}
+.hs-cmp-menu button span{display:grid;place-items:center;font-size:26px;color:#0B7A5C}.hs-cmh{margin:4px 0 8px;font-size:13px;color:#5b6770}
+/* safe areas, touch targets, keyboard */
+.hb2-nav{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 4px)}
+.hb2 button,.hb2 a,.hs-shwrap button{min-height:44px}.hb2-nav button{min-width:44px}
+.hs-shwrap .hs-shs{padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+.hs-sv-f,.hs-cms{padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+.hb2 input,.hb2 textarea,.hs-cms input,.hs-cmp input,.hs-cmp textarea{font-size:16px}
+/* unified shell host (index.html only): the nav is pinned to the viewport bottom; content scrolls in #ux2 */
+html.ux2on #ux2 .obody{overflow:visible;height:auto;padding:0}
+html.ux2on #ux2 .hb2-nav{position:fixed;bottom:0;inset-inline:0;margin-inline:auto;width:100%;max-width:640px}
+html.ux2on #ux2 .hb2{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+html.ux2on #ux2 .hs-shwrap,html.ux2on #ux2 .hs-cmp{position:fixed}
+html.ux2on #ux2 .hb2-top{padding-left:62px}

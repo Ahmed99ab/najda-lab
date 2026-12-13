@@ -93,7 +93,7 @@ export function hubSearch(q, items, ctx = {}) {
   const text = String(q || "").slice(0, 200), req = adParse(text), n = norm(text), kinds = new Set();
   if (LOST_W.test(text)) kinds.add("lost"); if (ADOPT_W.test(text)) kinds.add("adopt"); if (COMM_W.test(text)) kinds.add("community");
   if (!req.want.city && ctx.city) { req.want.city = ctx.city; req.strict.push("city"); }
-  const qt = [...toks(text)].filter(w => !["قطه", "قطة", "قط", "ابي", "ابغى", "في", "من", "على", "عن"].includes(w));
+  const cityT = req.want.city ? toks(req.want.city) : new Set(), qt = [...toks(text)].filter(w => !["قطه", "قطة", "قط", "ابي", "ابغى", "في", "من", "على", "عن"].includes(w) && !cityT.has(w));   // the city is a filter, never a reason to match
   const results = [];
   for (const it of items) {
     if (kinds.size && !kinds.has(it.type)) continue;
@@ -103,7 +103,7 @@ export function hubSearch(q, items, ctx = {}) {
       if (!why.length && !kinds.size) { const hay0 = toks(it.title + " " + it.text + " " + (it.tags || []).join(" ")); if (!qt.some(w => hay0.has(w))) continue; }   // honest zero results: a query that matches nothing real is not padded with random listings
     } else {
       if (req.want.city) { if (it.city && it.city !== req.want.city) { if (req.strict.includes("city")) continue; s -= 1; } else if (it.city) { s += 2; why.push(it.city); } }
-      const hay = toks(it.title + " " + it.text + " " + it.tags.join(" ")); let m = 0; for (const w of qt) if (hay.has(w)) m++; if (qt.length && !m && !kinds.size && !req.want.city) continue;
+      const hay = toks(it.title + " " + it.text + " " + it.tags.join(" ")); let m = 0; for (const w of qt) if (hay.has(w) || hay.has("ال" + w) || (w.startsWith("ال") && hay.has(w.slice(2)))) m++; const colorHit = !!(req.want.colors && it.facts.colors && req.want.colors.some(c => it.facts.colors.includes(c))); if (qt.length && !m && !colorHit && !kinds.size) continue;   // honest zero results: some word of the query must really match
       s += m; if (m) why.push("يطابق كلامك");
       if (req.want.colors && it.facts.colors && req.want.colors.some(c => it.facts.colors.includes(c))) { s += 1; why.push("اللون مثل طلبك"); }
       if (s <= 0 && !(kinds.size && kinds.has(it.type))) continue;
