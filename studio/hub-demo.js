@@ -2,7 +2,7 @@
 // The same screen renders in the iPhone, Android and Mini App frames; the adapter is the only platform-specific part (this is the contract a native shell implements).
 (function () {
   const NS = window.NajdaStudio; let mods = null;
-  const load = () => mods || (mods = Promise.all([import("./hub/hub-ui.js?v=23"), import("./hub/hub-core.js")]));
+  const load = () => mods || (mods = Promise.all([import("./hub/hub-ui.js?v=24"), import("./hub/hub-core.js")]));
   const NOW = () => (NS.now ? NS.now() : Date.now());
   const DESC = { "إنقاذ": "فريق متطوعين ينقذون القطط المصابة ويوصلونها للعيادات. (وصف تجريبي)", "تبني": "قطط تدوّر بيت دافي، وقصص تبني ناجحة من الأعضاء. (وصف تجريبي)", "مفقود": "نساعد بعض نلاقي القطط الضايعة بسرعة. (وصف تجريبي)", "صور": "أحلى لقطات القطط من عدسات الأعضاء. (وصف تجريبي)", "عناية": "نصائح عناية وتغذية وصحة من أصحاب الخبرة. (وصف تجريبي)", "سوق": "سوق خيري لمستلزمات القطط، ريعه للإنقاذ. (وصف تجريبي)" };
   const POSTS = ["صور جديدة من اللقاء الأسبوعي، شكراً لكل من حضر", "نحتاج متطوع للنقل صباح الجمعة", "نتيجة الفحص طلعت سليمة والحمد لله", "نصيحة اليوم: ماء نظيف وطعام بعيد عن الرمل", "قصة نجاح: قطة الشارع صارت ملكة البيت"];
@@ -104,11 +104,11 @@ function socDemo(TG, u, o, app) {
   }
   if (sub === "ev") return { ok: true };
   if (sub === "post") { const a = TG.tgnClean; const kind = body.kind, ok = t => (t == null || t === "" || a(t).ok); if (!ok(body.title) || !ok(body.body) || !ok(body.ov)) return { ok: false, why: "links" }; if (kind === "disc" && (!body.topic || String(body.title || "").length < 8)) return { ok: false, why: !body.topic ? "topic" : "short" };
-    if (kind === "clip") { const m = /^https:\/\/(www\.)?(youtube\.com|youtu\.be|tiktok\.com|instagram\.com)\//.exec(String(body.url || "")); if (!m) return { ok: false, why: "clip_url" }; }
+    if (kind === "clip" && !body.video) { const m = /^https:\/\/(www\.)?(youtube\.com|youtu\.be|tiktok\.com|instagram\.com)\//.exec(String(body.url || "")); if (!m) return { ok: false, why: "clip_url" }; }
     if ((kind === "story" || kind === "photo") && !(body.photos || []).length && !body.video) return { ok: false, why: "photo" };
     const it = { prods: (body.prods || []).length ? [{ id: 1, name: "رمل مكتّل (منتج تجريبي)", cat: "litter", aff: true, rec: !!body.rec, go: "#" }] : undefined, m: ++S.seq, kind, by: S.me, name: "أنت (تجربة)", at: Date.now(), aud: body.aud || (kind === "cat" ? "me" : "pub"), topic: body.topic || "", city: body.city || "", title: body.title || body.name || "", body: body.body || body.personality || "", imgs: (body.photos || []).map(d => "data:image/jpeg;base64," + d),
-      ...(kind === "story" ? { story: { ov: body.ov || "", st: body.st || "", ...(body.studio ? { studio: body.studio } : {}), ...(body.cat ? { cat: +body.cat, catName: "قطتي" } : {}) } } : {}), ...(kind === "clip" ? { title: "مقطع (تجربة)", clip: { p: "yt", id: "x" + S.seq, url: body.url, embed: "about:blank", author: "تجربة", own: !!body.own } } : {}), ...(kind === "cat" ? { cat: { breed: body.breed || "", personality: body.personality || "", born: body.born || "", sex: body.sex || "" } } : {}) };
-    S.items.unshift(it); return { ok: true, item: out(it) }; }
+      ...(kind === "story" ? { story: { ov: body.ov || "", st: body.st || "", ...(body.studio ? { studio: body.studio } : {}), ...(body.cat ? { cat: +body.cat, catName: "قطتي" } : {}) } } : {}), ...(kind === "clip" ? (body.video ? { title: body.title || "كليب (تجربة)", clip: { p: "nv", own: true, author: "أنت (تجربة)", url: "", embed: "", src: "data:" + body.video.mime + ";base64," + body.video.chunks.join("") } } : { title: "مقطع (تجربة)", clip: { p: "yt", id: "x" + S.seq, url: body.url, embed: "about:blank", author: "تجربة", own: !!body.own } }) : {}), ...(kind === "cat" ? { cat: { breed: body.breed || "", personality: body.personality || "", born: body.born || "", sex: body.sex || "" } } : {}) };
+    S.items.unshift(it); if (kind === "clip" && body.also === "story" && body.video) { const st = { ...it, m: ++S.seq, kind: "story", title: "", clip: undefined, story: { ov: body.ov || "", vid: body.video.mime, video: it.clip.src, vm: it.m, ...(body.studio ? { studio: body.studio } : {}) } }; S.items.unshift(st); } return { ok: true, item: out(it) }; }
   if (sub === "delete") { S.items = S.items.filter(i => !(i.m === body.m && mine(i))); return { ok: true }; }
   if (sub === "follow") { body.on === false ? S.fol.delete(body.uid) : S.fol.add(body.uid); return { ok: true, on: body.on !== false }; }
   if (sub === "vote") { const v = S.votes[body.cid] || (S.votes[body.cid] = new Set()); body.on === false ? v.delete("me") : v.add("me"); return { ok: true, n: v.size }; }
