@@ -36,5 +36,22 @@ export const socAgo = (at, now = Date.now()) => { const m = Math.max(1, Math.rou
 // ---- commerce + video rules (pure) ----
 export const SOC_PROD_CATS = [["food", "أكل"], ["litter", "رمل وتنظيف"], ["toys", "ألعاب"], ["health", "عناية"], ["gear", "مستلزمات"], ["carrier", "نقل وسفر"]];
 export const SOC_VID = { maxMs: 8000, maxB64: 2600000, perUser: 3, perDay: 200 };   // ≈1.9 MB, 8 s, 3 per person per day, 200 per day overall
+// Story Studio metadata (creative layer). Only whitelisted, clean values are stored; precise locations and addresses are never accepted.
+export const STUDIO_FX = ["", "warm", "cool", "mono", "fade", "vivid", "soft"];   // mild looks only: no hue rotation, so fur colour is never turned into another colour
+export const STUDIO_TPL = ["", "adopt", "rescue", "lost", "found"];
+export const studioClean = (s, cities, clean) => {
+  const o = s && typeof s === "object" ? s : {}, out = {};
+  if (STUDIO_FX.includes(o.fx) && o.fx) out.fx = o.fx;
+  if (STUDIO_TPL.includes(o.tpl) && o.tpl) out.tpl = o.tpl;
+  if (o.geo && typeof o.geo === "object") { const city = cities.includes(o.geo.city) ? o.geo.city : "", a = String(o.geo.area || "").trim().slice(0, 30); const ar = a ? clean(a) : ""; if (city && (!a || (ar && !/[0-9٠-٩]|شارع|عمارة|فيلا|بناية|رقم|st\.|street/i.test(a)))) out.geo = { city, ...(ar ? { area: ar } : {}), x: num01(o.geo.x), y: num01(o.geo.y) }; }
+  if (o.poll && typeof o.poll === "object") { const q = clean(String(o.poll.q || "").slice(0, 60)), a = clean(String(o.poll.a || "").slice(0, 24)), b = clean(String(o.poll.b || "").slice(0, 24)); if (q && a && b) out.poll = { q, a, b, x: num01(o.poll.x), y: num01(o.poll.y) }; }
+  if (o.qa && typeof o.qa === "object") { const q = clean(String(o.qa.q || "").slice(0, 60)); if (q) out.qa = { q, x: num01(o.qa.x), y: num01(o.qa.y) }; }
+  if (typeof o.caseRef === "string" && /^(adopt|rescue|lost|found):[\w.\-]{1,60}$/.test(o.caseRef)) out.caseRef = o.caseRef;
+  if (out.caseRef) { out.cx = num01(o.cx); out.cy = num01(o.cy); }
+  if (o.sound === true) out.sound = true;
+  if (o.edited === true) out.edited = true;   // viewers see «معدّلة بفلتر/تصميم» whenever creative edits were burned into the media
+  return Object.keys(out).length ? out : null;
+};
+const num01 = v => { const n = +v; return Number.isFinite(n) ? Math.round(Math.min(1, Math.max(0, n)) * 1000) / 1000 : 0.5; };
 export const vidKind = m => (m === "video/webm" || m === "video/mp4" ? m : "");
 export const vidMagic = (bin, k) => k === "video/webm" ? bin.charCodeAt(0) === 0x1a && bin.charCodeAt(1) === 0x45 && bin.charCodeAt(2) === 0xdf && bin.charCodeAt(3) === 0xa3 : bin.slice(4, 8) === "ftyp";

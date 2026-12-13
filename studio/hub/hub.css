@@ -315,3 +315,34 @@ html.ux2on #ux2 .hb2-nav{position:fixed;bottom:0;inset-inline:0;margin-inline:au
 html.ux2on #ux2 .hb2{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 html.ux2on #ux2 .hs-shwrap,html.ux2on #ux2 .hs-cmp{position:fixed}
 html.ux2on #ux2 .hb2-top{padding-left:62px}
+
+/* ---- Story Studio ---- */
+.hst{position:fixed;inset:0;z-index:980;background:#0c0c0c;color:#fff;font-family:inherit}
+.hst-in{max-width:520px;margin:0 auto;height:100%;display:flex;flex-direction:column}
+.hst-top{display:flex;align-items:center;gap:6px;padding:calc(8px + env(safe-area-inset-top,0px)) 10px 8px}
+.hst-top span{flex:1}.hst-top button,.hst-tabs button{background:transparent;border:0;color:#fff;min-width:44px;min-height:44px;display:grid;place-items:center;cursor:pointer;border-radius:12px}
+.hst-top button small{font-size:10px;display:block}.hst-top .go,.hst .go{background:#0B7A5C;color:#fff;border-radius:999px;padding:0 18px;font-weight:700}
+.hst-i{width:22px;height:22px}
+.hst-stage{flex:1;min-height:0;display:grid;place-items:center;padding:4px 10px}
+.hst-cv{max-width:100%;max-height:100%;aspect-ratio:9/16;height:100%;width:auto;border-radius:14px;touch-action:none;background:#111}
+.hst-msg{min-height:1.3em;margin:2px 12px;font-size:13px;color:#fcd34d;text-align:center}
+.hst-panel{background:#1a1a1a;border-radius:16px 16px 0 0;padding:10px 12px;max-height:34vh;overflow:auto}
+.hst-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}.hst-col{display:grid;gap:8px}
+.hst-panel button:not(.hst-sw){background:#2a2a2a;color:#fff;border:1.5px solid #3a3a3a;border-radius:12px;min-height:40px;padding:0 12px;font:inherit;cursor:pointer}
+.hst-panel button.on{border-color:#0B7A5C;background:#0B7A5C33}.hst-panel .go{background:#0B7A5C;border-color:#0B7A5C}
+.hst-sw{width:34px;height:34px;border-radius:50%;border:2px solid #555;cursor:pointer}.hst-sw.on{border-color:#fff;box-shadow:0 0 0 2px #0B7A5C}
+.hst-panel input,.hst-panel textarea,.hst-panel select{width:100%;background:#262626;color:#fff;border:1.5px solid #3a3a3a;border-radius:10px;padding:10px;font:inherit;font-size:16px}
+.hst-panel input[type=range]{padding:0}.hst-panel input[type=checkbox]{width:auto}
+.hst-n{font-size:12px;color:#aaa;margin:2px 0}.hst-stk button{padding:2px!important;min-width:52px}
+.hst-cases{display:grid;gap:6px;max-height:120px;overflow:auto}.hst-f{background:#2a2a2a;border:1.5px solid #3a3a3a;border-radius:12px;min-height:40px;padding:0 12px;display:inline-grid;place-items:center;cursor:pointer}
+.hst-tabs{display:flex;justify-content:space-around;background:#111;padding:4px 4px calc(6px + env(safe-area-inset-bottom,0px))}.hst-tabs button{flex-direction:column;font-size:10px;gap:2px;color:#bbb}.hst-tabs button.on{color:#34d399}
+.hs-poll{position:absolute;transform:translate(-50%,-50%);width:78%;background:rgba(255,255,255,.95);color:#111;border-radius:16px;padding:10px;display:grid;gap:6px;z-index:5;text-align:center}
+.hs-poll button{position:relative;overflow:hidden;border:1.5px solid #d6d6d6;background:#fff;border-radius:10px;min-height:40px;display:flex;justify-content:space-between;align-items:center;padding:0 12px;font:inherit;color:#111;cursor:pointer}
+.hs-poll button.on{border-color:#6D4AFF}.hs-poll button u{position:absolute;inset-block:0;inset-inline-start:0;background:#6D4AFF22;z-index:0}.hs-poll button span,.hs-poll button i{position:relative;z-index:1;font-style:normal}
+.hs-qa,.hs-geo,.hs-caseb{position:absolute;transform:translate(-50%,-50%);z-index:5;border:0;border-radius:999px;padding:9px 14px;font:700 14px inherit;cursor:pointer;max-width:88%}
+.hs-qa{background:#fff;color:#111}.hs-qa small{display:block;font-weight:400;font-size:11px;color:#666}.hs-geo{background:#fff;color:#C0392B}.hs-caseb{background:#0B7A5C;color:#fff}
+.hs-snd{position:absolute;bottom:12px;inset-inline-start:12px;z-index:6;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:20px;cursor:pointer}
+.hs-edt{font-style:normal;font-size:11px;background:#ffffff26;border-radius:999px;padding:2px 8px;margin-inline-start:6px}
+html.hs-lock #najda-language{display:none!important}
+html.staging .hst-top{padding-top:calc(38px + env(safe-area-inset-top,0px))}
+.hs-ov.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.hs-geo,.hs-qa,.hs-caseb{white-space:nowrap}

@@ -5,7 +5,7 @@
 //   deps = { api, fetchJson(url, opt), token(): Promise<string|null>, city(): string, store: { get(k), set(k, v) },
 //            prefs: { load(): Promise<obj>, save(obj): Promise<void> } | null, openItem(item), share({title,text,url}),
 //            track(name, props), alert(want): Promise<{ok,need}>, link(path), flags }
-import { createSocial, SOC_TABS } from "./hub-social-ui.js?v=4";
+import { createSocial, SOC_TABS } from "./hub-social-ui.js?v=6";
 import { ico, shellHtml2, pageOf, pathOfTab, tabOfPath, servicesHtml, subBack, profileHtml, interestOf } from "./hub-ux2.js?v=4";
 import { hubSearch, hubParse, hubPath, hubRank, TYPE_AR } from "./hub-core.js?v=6";
 
@@ -343,6 +343,7 @@ export function mountHub(root, deps) {
     if (S && S.route === "search") { root.querySelector("#hbQ").value = deps.start.q; search(deps.start.q); } });
   if (deps.prefs) deps.prefs.load().then(p => { const h = p && p.hub; if (h) { (h.saved || []).forEach(x => st.saved.add(x)); (h.follows || []).forEach(x => st.follows.add(x)); draw(); } }).catch(() => {});
   if (F.ux2 && deps.route && !/^\/hub\/(i|c)\//.test(location.pathname)) deps.route(pathOfTab(st.t), true);
+  root.addEventListener("hub-search", e => { const q = String((e.detail || "")).trim(); if (q.length >= 3) { const qi = root.querySelector("#hbQ"); const bar = root.querySelector("#hb2Sbar"); if (bar) bar.hidden = false; if (qi) qi.value = q; search(q); } });
   if (typeof window !== "undefined" && F.ux2) window.__hubGo = p => { const t = tabOfPath(p); if (t) { st.comm = null; st.results = null; setTab(t, true); } };
   return { search, reload: load, state: st, destroy() { root.innerHTML = ""; } };
 }
