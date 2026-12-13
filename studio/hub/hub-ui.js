@@ -5,9 +5,9 @@
 //   deps = { api, fetchJson(url, opt), token(): Promise<string|null>, city(): string, store: { get(k), set(k, v) },
 //            prefs: { load(): Promise<obj>, save(obj): Promise<void> } | null, openItem(item), share({title,text,url}),
 //            track(name, props), alert(want): Promise<{ok,need}>, link(path), flags }
-import { createSocial, SOC_TABS } from "./hub-social-ui.js";
-import { shellHtml2, pageOf, servicesHtml, subBack, profileHtml, interestOf } from "./hub-ux2.js";
-import { hubSearch, hubParse, hubPath, hubRank, TYPE_AR } from "./hub-core.js";
+import { createSocial, SOC_TABS } from "./hub-social-ui.js?v=3";
+import { ico, shellHtml2, pageOf, pathOfTab, tabOfPath, servicesHtml, subBack, profileHtml, interestOf } from "./hub-ux2.js?v=3";
+import { hubSearch, hubParse, hubPath, hubRank, TYPE_AR } from "./hub-core.js?v=3";
 
 export const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const AR = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
@@ -99,10 +99,10 @@ export function shellHtml(F, st) {
     <nav class="hb-tabs" aria-label="أقسام" role="tablist">${tabs.map(([k, i, l]) => `<button role="tab" data-t="${k}" class="${st.t === k ? "on" : ""}"><i aria-hidden="true">${i}</i><span>${l}</span></button>`).join("")}</nav>
     <div id="hbMain" aria-live="polite"></div><div id="hbMore" class="hb-more"></div></div>`;
 }
-const radarHtml = (st, F) => F.radar ? `<section class="hb-radar"><div class="hb-radar-i" aria-hidden="true">📡</div><div class="hb-radar-t"><b>الرادار: نجدة تدوّر لك</b><p>${st.want ? "احفظ هذا الطلب ونبلغك أول ما تنزل قطة تناسبه." : "اكتب طلبك فوق (مثال: قطة بيضاء صغيرة في الرياض) ثم فعّل الرادار، ونبلغك لما تنزل قطة تناسبه."}</p></div><button class="hb-btn go" id="hbAlert">🔔 فعّل الرادار</button></section>` : "";
+const radarHtml = (st, F) => F.radar ? `<section class="hb-radar"><div class="hb-radar-i" aria-hidden="true">${ico("radar")}</div><div class="hb-radar-t"><b>الرادار: نجدة تدوّر لك</b><p>${st.want ? "احفظ هذا الطلب ونبلغك أول ما تنزل قطة تناسبه." : "اكتب طلبك فوق (مثال: قطة بيضاء صغيرة في الرياض) ثم فعّل الرادار، ونبلغك لما تنزل قطة تناسبه."}</p></div>${F.ux2 ? `<input id="hbRq" class="hb2-rq" dir="auto" maxlength="120" placeholder="مثال: قطة بيضاء صغيرة في الرياض" value="${esc(st.want ? "" : "")}" aria-label="طلبك">` : ""}<button class="hb-btn go" id="hbAlert">${ico("bell")} فعّل الرادار</button><p class="hb2-rs" id="hbRs" role="status"></p></section>` : "";
 
 export function mountHub(root, deps) {
-  const F = deps.flags, st = { items: [], comms: [], comm: (deps.resume && deps.resume.comm) || null, t: (deps.resume && deps.resume.t) || (F.foryou ? "fy" : "you"), af: "all", nc: "all", nm: "all", ns: deps.store.get("hub:nsort") === "new" ? "new" : "smart", news: null, q: "", results: null, want: null, kinds: [], pulse: null, n: 12, saved: new Set(JSON.parse(deps.store.get("hub:saved") || "[]")), follows: new Set(JSON.parse(deps.store.get("hub:follows") || "[]")), seen: JSON.parse(deps.store.get("hub:seen") || "{}") };
+  const F = deps.flags, st = { items: [], comms: [], comm: (deps.resume && deps.resume.comm) || null, t: (deps.resume && deps.resume.t) || (F.ux2 && tabOfPath(typeof location !== "undefined" ? location.pathname : "")) || (F.foryou ? "fy" : "you"), af: "all", nc: "all", nm: "all", ns: deps.store.get("hub:nsort") === "new" ? "new" : "smart", news: null, q: "", results: null, want: null, kinds: [], pulse: null, n: 12, saved: new Set(JSON.parse(deps.store.get("hub:saved") || "[]")), follows: new Set(JSON.parse(deps.store.get("hub:follows") || "[]")), seen: JSON.parse(deps.store.get("hub:seen") || "{}") };
   const persist = async () => { deps.store.set("hub:saved", JSON.stringify([...st.saved])); deps.store.set("hub:follows", JSON.stringify([...st.follows])); deps.store.set("hub:seen", JSON.stringify(st.seen)); if (deps.prefs) { try { const p = await deps.prefs.load(); await deps.prefs.save({ ...p, hub: { saved: [...st.saved].slice(-200), follows: [...st.follows], searches: (p.hub && p.hub.searches) || [] } }); } catch (e) {} } };
   const city = () => deps.city() || "", byType = t => st.items.filter(i => i.type === t), withImg = a => a.filter(i => i.media && i.media.thumb);
   const byId = id => st.items.find(i => i.id === id) || (st.results || []).find(i => i.id === id);
@@ -121,7 +121,7 @@ export function mountHub(root, deps) {
   deps.bump = deps.bump || bump;
   const interest = () => { let b = {}; try { b = JSON.parse(deps.store.get("hub:bhv") || "{}"); } catch (e) {} return interestOf(deps.store.get("hub:interest") || "", b); };
   const main = () => { if (!F.ux2) return main0(); const t = st.t;
-    if (!st.results) { if (t === "svc") return servicesHtml(F); if (t === "me2") return profileHtml({ name: deps.name ? deps.name() : "", avatar: deps.store.get("avatar") || "", ini: ((deps.name && deps.name()) || "").trim()[0], stories: SO.state.stories.filter(s => s.mine).reduce((a, s) => a + (s.n || 1), 0), follows: st.follows.size, saved: st.saved.size, hasCat: !!(SO.state.myCats && SO.state.myCats.length), interest: interest() });
+    if (!st.results) { if (t === "svc") return servicesHtml(F); if (t === "me2") return profileHtml({ name: deps.name ? deps.name() : "", avatar: deps.store.get("avatar") || "", ini: ((deps.name && deps.name()) || "").trim()[0], stories: SO.state.stories.filter(s => s.mine).reduce((a, s) => a + (s.n || 1), 0), follows: st.follows.size, saved: st.saved.size, hasCat: !!(SO.state.myCats && SO.state.myCats.length), interest: interest(), linked: !!(deps.linked && deps.linked()) });
       if (t === "radar") return subBack(t) + (F.radar ? radarHtml(st, F) : empty("📡", "الرادار غير متاح الحين.")); }
     return (st.results ? "" : subBack(t)) + main0(); };
   const main0 = () => {
@@ -249,7 +249,7 @@ export function mountHub(root, deps) {
     if ((x = q("[data-nsave]"))) { const id = x.dataset.nsave, sv = saveSet(), on = !sv.has(id); on ? sv.add(id) : sv.delete(id); deps.store.set("hub:nsaved", JSON.stringify([...sv])); x.classList.toggle("on", on); x.textContent = on ? "🔖 محفوظ" : "🔖 احفظ"; deps.track("hub_save", { on, type: "tgnews" }); return true; }
     if ((x = q("[data-nfollow]"))) { const id = x.dataset.nfollow; st.follows.has(id) ? st.follows.delete(id) : st.follows.add(id); persist(); deps.track("hub_follow", { comm: id, on: st.follows.has(id) });
       root.querySelectorAll(`[data-nfollow="${CSS.escape(id)}"]`).forEach(b => { const f = st.follows.has(id); b.textContent = f ? "✓ تتابعه" : "＋ تابع"; b.classList.toggle("go", !f); }); return true; }
-    if ((x = q("[data-nshare]"))) { deps.track("hub_share", { type: "tgnews" }); deps.share({ title: "منشور من مجتمع تلقرام", text: "منشور من مجتمعات القطط على نجدة", url: "https://t.me/" + x.dataset.nshare }); return true; }
+    if ((x = q("[data-nshare]"))) { deps.track("hub_share", { type: "tgnews" }); shr({ title: "منشور من مجتمع تلقرام", text: "منشور من مجتمعات القطط على نجدة", url: "https://t.me/" + x.dataset.nshare }); return true; }
     if ((x = q("[data-creply]"))) { const id = x.dataset.post, slot = x.closest(".hb-clist > .hb-cm").querySelector(":scope > .hb-cm-f");
       if (slot) { slot.innerHTML = `<form class="hb-cform" data-rform="${esc(id)}" data-parent="${x.dataset.creply}"><textarea maxlength="600" rows="2" placeholder="اكتب ردك…" aria-label="رد"></textarea><button class="hb-btn go">رد</button></form>`; slot.querySelector("textarea").focus(); } return true; }
     if ((x = q("[data-cdel]"))) { (async () => { const tok = await needTok(x); if (!tok) return; const art = x.closest("article"), id = art.dataset.nid, r = await npost("delete", { idToken: tok, id: +x.dataset.cdel }).catch(() => null); if (r && r.ok) { await loadCm(id); const p = N().posts.find(v => nid(v) === id), c = N().cm[id] || []; if (p) { p.cm = c.reduce((a, k) => a + 1 + (k.replies || []).length, 0); const b = art.querySelector("[data-ncm] i"); if (b) b.textContent = AR(p.cm); } } })(); return true; }
@@ -268,7 +268,7 @@ export function mountHub(root, deps) {
     if (st.t === "news") mountEmbeds();
     SO.after(st.t);
   };
-  const open = it => { st.seen[it.id] = 1; bump(it.type); deps.track("hub_open", { type: it.type, src: it.source.kind }); persist(); deps.openItem(it); };
+  const open = it => { if (F.ux2 && SO.openRef && /^(lost|adopt|rescue):/.test(it.id)) { SO.openRef(it.type === "lost" ? "lost" : it.id.split(":")[0], it.id).then(ok => { if (!ok) deps.openItem(it); }); st.seen[it.id] = 1; bump(it.type); return; } st.seen[it.id] = 1; bump(it.type); deps.track("hub_open", { type: it.type, src: it.source.kind }); persist(); deps.openItem(it); };
   const note = t => { const n = root.querySelector("#hbNote"); if (n) n.textContent = t || ""; };
   async function load() {
     const key = "hub:feed", c = JSON.parse(deps.store.get(key) || "null"); let data = c && Date.now() - c.at < 45000 ? c.data : null;
@@ -300,9 +300,10 @@ export function mountHub(root, deps) {
     deps.track("hub_slideshow", { n: items.length });
   }
   const openComm = id => { st.comm = id; st.t = "comm"; st.results = null; st.n = 12; deps.track("hub_community", { comm: id }); nav(); draw(); root.scrollIntoView && root.scrollIntoView({ block: "start" }); };
-  const shareItem = it => { deps.track("hub_share", { type: it.type }); return deps.share({ title: it.title, text: `${it.title}${it.city ? " · " + it.city : ""} — نجدة`, url: deps.link(hubPath.item(it.id)) }); };
+  const shareItem = it => { deps.track("hub_share", { type: it.type }); return shr({ title: it.title, text: `${it.title}${it.city ? " · " + it.city : ""} — نجدة`, url: deps.link(hubPath.item(it.id)) }); };
   const nav = () => deps.onNav && deps.onNav({ t: st.t, comm: st.comm });
-  const setTab = t => { st.t = t; SO.enter(t); st.comm = null; st.results = null; st.n = 12; if (t !== "adopt") st.af = "all"; clearInterval(nTimer); if (t === "news") startNews(); const qi = root.querySelector("#hbQ"); if (qi && st.q) { qi.value = ""; st.q = ""; note(""); } nav(); draw(); };
+  const shr = d => (F.ux2 && SO.shareSheet) ? SO.shareSheet(d) : deps.share(d);
+  const setTab = (t, quiet) => { st.t = t; if (F.ux2 && deps.route) deps.route(pathOfTab(t), !!quiet); SO.enter(t); st.comm = null; st.results = null; st.n = 12; if (t !== "adopt") st.af = "all"; clearInterval(nTimer); if (t === "news") startNews(); const qi = root.querySelector("#hbQ"); if (qi && st.q) { qi.value = ""; st.q = ""; note(""); } nav(); draw(); };
   const SO = createSocial({ deps, root, F, st, city, esc, AR, note, draw: () => draw(), cardHtml: i => cardHtml(i, ctx()), byId, open, panel: (id, cm) => panelHtml(id, cm), loadCm: id => loadCm(id), cmOf: id => N().cm[id] });
   root.innerHTML = shellHtml(F, st); draw(); if (SO.tabs().some(x => x[0] === st.t)) SO.enter(st.t);
   root.addEventListener("submit", e => { const f = e.target.closest("[data-cform],[data-rform]"); if (f) { e.preventDefault(); sendCm(f, f.dataset.rform ? +f.dataset.parent : 0); } });
@@ -314,7 +315,7 @@ export function mountHub(root, deps) {
       if (g) { if (g.dataset.pg) setTab(g.dataset.pg); else if (g.dataset.svc) svcGo(g.dataset.a); else if (g.hasAttribute("data-sos")) deps.act("rescue");
         else if (g.dataset.ux === "search") { const b = root.querySelector("#hb2Sbar"); if (b) { b.hidden = !b.hidden; if (!b.hidden) { const q = root.querySelector("#hbQ"); q && q.focus(); } } } else if (g.dataset.ux === "bell") deps.act("activity");
         else if (g.dataset.intr) { deps.store.set("hub:interest", g.dataset.intr); deps.store.set("hub:int-seen", "1"); deps.track("hub_interest", { k: g.dataset.intr }); draw(); } else if (g.hasAttribute("data-intr-skip")) { deps.store.set("hub:int-seen", "1"); draw(); }
-        else if (g.dataset.pact === "invite") { deps.track("hub_share", { type: "invite" }); deps.share({ title: "نجدة", text: "انضم لنجدة: تبنّي وإنقاذ ومجتمع قطط", url: deps.link("/hub") }); } else if (g.dataset.pact) deps.act(g.dataset.pact); else if (g.hasAttribute("data-pstory")) { const mine = SO.state.stories.find(s => s.mine); if (mine) SO.click({ target: proxy("story", mine.by), preventDefault() {} }); else note("ما عندك قصص نشطة، اضغط ＋ وانشر أول قصة."); }
+        else if (g.dataset.pact === "invite") { deps.track("hub_share", { type: "invite" }); shr({ title: "نجدة", text: "انضم لنجدة: تبنّي وإنقاذ ومجتمع قطط", url: deps.link("/hub") }); } else if (g.dataset.pact) deps.act(g.dataset.pact); else if (g.hasAttribute("data-pstory")) { const mine = SO.state.stories.find(s => s.mine); if (mine) SO.click({ target: proxy("story", mine.by), preventDefault() {} }); else note("ما عندك قصص نشطة، اضغط ＋ وانشر أول قصة."); }
         return; } }
     if (SO.click(e)) return;
     if (newsClick(e)) return;
@@ -324,10 +325,10 @@ export function mountHub(root, deps) {
     const ac = t.closest("[data-act]"); if (ac) { const it = byId(ac.dataset.act); if (it) open(it); return; }
     const cf = t.closest("[data-comm-follow]"); if (cf) { e.stopPropagation(); const id = cf.dataset.commFollow; st.follows.has(id) ? st.follows.delete(id) : st.follows.add(id); persist(); deps.track("hub_follow", { comm: id, on: st.follows.has(id) }); st.items = hubRank(st.items, { city: deps.city(), follows: [...st.follows], seen: st.seen }); draw(); return; }
     const cb = t.closest("[data-comm]"); if (cb) { openComm(cb.dataset.comm); return; } if (t.closest("[data-comm-back]")) { st.comm = null; nav(); draw(); return; }
-    const cs = t.closest("[data-comm-share]"); if (cs) { const c = st.comms.find(x => x.id === cs.dataset.commShare); deps.track("hub_share", { type: "community" }); deps.share({ title: c ? c.name : "مجتمع", text: `${c ? c.name : "مجتمع"} على نجدة`, url: deps.link(hubPath.community(cs.dataset.commShare)) }); return; }
+    const cs = t.closest("[data-comm-share]"); if (cs) { const c = st.comms.find(x => x.id === cs.dataset.commShare); deps.track("hub_share", { type: "community" }); shr({ title: c ? c.name : "مجتمع", text: `${c ? c.name : "مجتمع"} على نجدة`, url: deps.link(hubPath.community(cs.dataset.commShare)) }); return; }
     if (t.closest("#hbMoreB")) { st.n += 12; draw(); return; } if (t.closest("#hbRetry")) { load(); return; } if (t.closest("#hbShow")) { slideshow(); return; }
     const vi = t.closest("[data-vis]"); if (vi) { const l = withImg(st.items).slice(0, 40); slideshow(l, Math.max(0, l.findIndex(x => x.id === vi.dataset.vis))); return; }
-    if (t.closest("#hbAlert")) { let w = st.want; if (!w) { const q = (root.querySelector("#hbQ") || {}).value; if (!q || q.trim().length < 3) { note("اكتب طلبك أول (مثال: قطة بيضاء صغيرة في الرياض) ثم فعّل الرادار"); const qi = root.querySelector("#hbQ"); qi && qi.focus(); return; } w = hubSearch(q, [], { city: city() }).want; if (!w.city && city()) w = { ...w, city: city() }; }
+    if (t.closest("#hbAlert")) { let w = st.want; if (!w) { const q = (root.querySelector("#hbRq") || root.querySelector("#hbQ") || {}).value; if (!q || q.trim().length < 3) { note("اكتب طلبك أول (مثال: قطة بيضاء صغيرة في الرياض) ثم فعّل الرادار"); const qi = root.querySelector("#hbRq") || root.querySelector("#hbQ"); qi && qi.focus(); return; } w = hubSearch(q, [], { city: city() }).want; if (!w.city && city()) w = { ...w, city: city() }; }
       deps.alert(w).then(r => note(r && r.ok ? "🔔 تمام، ننبهك أول ما تنزل قطة تناسبك" : r && r.need === "push" ? "فعّل الإشعارات أول عشان ننبهك" : "ما قدرنا نفعّل الرادار الحين")); return; }
     const c = t.closest(".hb-card,.hb-pet,.hb-mini,.hb-cover"); if (c) { const it = byId(c.dataset.id); if (it) open(it); }
   });
@@ -341,6 +342,8 @@ export function mountHub(root, deps) {
     else if (S && S.route === "item") { const it = byId(S.id); if (it && it.type !== "adopt") { st.results = [it]; st.want = null; note("عنصر شاركه معك أحد. "); draw(); } }
     if (S && S.route === "search") { root.querySelector("#hbQ").value = deps.start.q; search(deps.start.q); } });
   if (deps.prefs) deps.prefs.load().then(p => { const h = p && p.hub; if (h) { (h.saved || []).forEach(x => st.saved.add(x)); (h.follows || []).forEach(x => st.follows.add(x)); draw(); } }).catch(() => {});
+  if (F.ux2 && deps.route && !/^\/hub\/(i|c)\//.test(location.pathname)) deps.route(pathOfTab(st.t), true);
+  if (typeof window !== "undefined" && F.ux2) window.__hubGo = p => { const t = tabOfPath(p); if (t) { st.comm = null; st.results = null; setTab(t, true); } };
   return { search, reload: load, state: st, destroy() { root.innerHTML = ""; } };
 }
 export { hubSearch, hubParse };

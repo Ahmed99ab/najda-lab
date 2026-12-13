@@ -283,3 +283,22 @@ html:has(.hb2) #tabbar{display:none}#ov:has(.hb2) .ohead{display:none}#ov:has(.h
 .hb2-why{margin:0 2px 6px;font-size:12.5px;opacity:.75}
 /* Studio simulators: with D+ the hub is the whole app (its five destinations replace the Studio chrome) */
 .app:has(.hb2)>nav.tabs,.app:has(.hb2) .hdr{display:none}.app:has(.hb2) .scr{height:100%;padding-bottom:0}
+
+/* ---- D+ correction: desktop width, icons, bidi, posters, share sheet ---- */
+.hb2{max-width:560px;margin-inline:auto}
+@media(min-width:900px){.hb2{max-width:640px}.hb2-nav{max-width:640px;margin-inline:auto}}
+.hb2-ico{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.25em}
+.hb2-grid button span,.hb2-svc button span{display:grid;place-items:center;font-size:22px;color:#0B7A5C}
+.hb2 [dir=auto],.hb2 b,.hb2 small{unicode-bidi:plaintext}
+.hb2-tile{overflow:hidden;position:relative}.hb2-tile img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}
+.hb2-tile b,.hb2-tile small{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:start}
+.hb2-pl{position:absolute;top:8px;inset-inline-start:8px;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center;font-size:13px}
+.hs-frame{position:relative;background:#111;display:grid;place-items:center;overflow:hidden}.hs-frame .hs-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hs-frame .hs-pl{position:relative;width:58px;height:58px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;display:grid;place-items:center;font-size:24px}
+.hb2-rq{width:100%;margin:8px 0;padding:12px;border:1.5px solid var(--line);border-radius:12px;font:inherit}.hb2-rs{min-height:1.2em;color:#0B7A5C}
+.hb2-lg{color:var(--mute,#5b6770);font-size:14px;margin:6px 0}
+.hs-shwrap{position:fixed;inset:0;z-index:960}.hs-shwrap .hs-shb{position:absolute;inset:0;background:rgba(0,0,0,.5)}
+.hs-shwrap .hs-shs{position:absolute;inset-inline:0;bottom:0;max-width:560px;margin:auto;background:#fff;color:#1F2933;border-radius:20px 20px 0 0;padding:16px;display:grid;gap:10px}
+.hs-shwrap .hs-shg{display:flex;flex-wrap:wrap;gap:8px}.hs-shwrap .hs-shg>*{flex:1 1 40%;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;text-align:center;text-decoration:none;color:inherit;font:inherit}
+.hs-shwrap input{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font-size:13px}.hs-shm{min-height:1.2em;color:#0B7A5C;margin:0}
+.hs-shwrap .hs-shc{padding:12px;border:0;border-radius:12px;background:#eef1f3;font:inherit}

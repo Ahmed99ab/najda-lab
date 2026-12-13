@@ -100,6 +100,7 @@ export function hubSearch(q, items, ctx = {}) {
     const why = [], miss = []; let s = 0;
     if (it.type === "adopt" && ctx.ads && ctx.ads[it.id]) {                      // adoption keeps the exact ranker the Telegram card uses
       const r = adScore(req, ctx.ads[it.id]); if (!r.ok || r.score <= 0) continue; s = r.score; why.push(...r.why); miss.push(...r.miss);
+      if (!why.length && !kinds.size) { const hay0 = toks(it.title + " " + it.text + " " + (it.tags || []).join(" ")); if (!qt.some(w => hay0.has(w))) continue; }   // honest zero results: a query that matches nothing real is not padded with random listings
     } else {
       if (req.want.city) { if (it.city && it.city !== req.want.city) { if (req.strict.includes("city")) continue; s -= 1; } else if (it.city) { s += 2; why.push(it.city); } }
       const hay = toks(it.title + " " + it.text + " " + it.tags.join(" ")); let m = 0; for (const w of qt) if (hay.has(w)) m++; if (qt.length && !m && !kinds.size && !req.want.city) continue;
@@ -157,3 +158,10 @@ export function hubVisible(items, policy = {}) {
 
 // shared text normalisation (same one the dedup/search engines use), exported so the live-feed fingerprint stays consistent with them
 export const hubNorm = norm, hubToks = toks;
+
+// Test fixtures stay in the data (never deleted) but are isolated from every user-facing surface: feed, search, case counts and stories.
+// Rule (documented in docs/content-integrity.md): a title/text marked (تجربة) / 🧪 / تجريبي, or an id that is a known synthetic (sim*, syn*, demo*, numeric lost id >= 900000).
+export function isFixture(x) {
+  const o = x || {}, t = `${o.title || ""} ${o.text || ""} ${o.sub || ""}`, id = String(o.id || o.ref || "").replace(/^[a-z]+:/i, "");
+  return /\(تجربة\)|🧪|تجريبي|\(حالة تجريبية\)/.test(t) || /^(sim|syn|demo)/i.test(id) || (/^\d{6,}$/.test(id) && +id >= 900000 && +id < 1000000);
+}
