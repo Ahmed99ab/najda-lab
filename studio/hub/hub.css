@@ -346,3 +346,27 @@ html.ux2on #ux2 .hb2-top{padding-left:62px}
 html.hs-lock #najda-language{display:none!important}
 html.staging .hst-top{padding-top:calc(38px + env(safe-area-inset-top,0px))}
 .hs-ov.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.hs-geo,.hs-qa,.hs-caseb{white-space:nowrap}
+
+/* ---- Clips player (TikTok-class vertical snap) ---- */
+.hc{position:relative;height:calc(100dvh - 150px);min-height:420px;background:#000;border-radius:0;overflow:hidden;color:#fff}
+html.ux2on .hc{position:fixed;inset:0 0 calc(64px + env(safe-area-inset-bottom,0px)) 0;height:auto;z-index:710;border-radius:0}
+.hc-sc{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;outline:none}.hc-sc::-webkit-scrollbar{display:none}
+.hc-s{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;background:#000;overflow:hidden}
+.hc-f{position:absolute;inset:0;display:grid;place-items:center;background:#111}.hc-ps{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.8)}
+.hc-if,.hc-v{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;object-fit:contain}
+.hc-st{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .15s}.hc-s[data-state=load] .hc-st,.hc-s[data-state=buf] .hc-st{opacity:1}
+.hc-sp{width:42px;height:42px;border:4px solid #ffffff55;border-top-color:#fff;border-radius:50%;animation:hcsp .8s linear infinite}@keyframes hcsp{to{transform:rotate(360deg)}}
+.hc-tap{position:absolute;inset:0;z-index:3;display:grid;place-content:center;justify-items:center;gap:8px;background:rgba(0,0,0,.25)}.hc-tap[hidden]{display:none}
+.hc-tap button{width:76px;height:76px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:34px;cursor:pointer}.hc-tap small{background:rgba(0,0,0,.6);padding:4px 10px;border-radius:999px}
+.hc-s[data-state=tap] .hc-if{pointer-events:none}.hc-s[data-state=fail] .hc-tap button{display:none}
+.hc-top{position:absolute;top:0;inset-inline:0;z-index:6;display:flex;align-items:center;gap:6px;padding:calc(8px + env(safe-area-inset-top,0px)) 10px 14px 62px;background:linear-gradient(#000a,transparent);pointer-events:none}
+.hc-top>*{pointer-events:auto}.hc-tabs{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}.hc-tabs::-webkit-scrollbar{display:none}
+.hc-tabs button,.hc-top button{background:transparent;border:0;color:#ffffffb0;font:700 14px inherit;min-height:44px;padding:0 10px;white-space:nowrap;cursor:pointer}.hc-tabs button.on{color:#fff;box-shadow:inset 0 -3px #fff}
+.hc-snd,.hc-mk{width:44px;border-radius:50%!important;background:#0006!important;font-size:18px!important;padding:0!important}.hc-fol2.on{color:#34d399}
+.hc-i{position:absolute;z-index:4;inset-inline:12px 78px;bottom:14px;display:grid;gap:4px;text-shadow:0 1px 4px #000;pointer-events:none}.hc-i>*{pointer-events:auto}.hc-i b{font-size:15px}.hc-i small{opacity:.9}.hc-i a{color:#fff}
+.hc-by{background:none;border:0;color:#fff;font:700 13px inherit;text-align:start;padding:0;min-height:32px;cursor:pointer}
+.hc-a{display:flex;flex-wrap:wrap;gap:6px}.hc-case,.hc-prod{background:#0B7A5C;color:#fff;border:0;border-radius:999px;padding:8px 12px;font:700 13px inherit;text-decoration:none;min-height:36px}.hc-prod{background:#fff;color:#111}
+.hc-r{position:absolute;z-index:5;inset-inline-end:6px;bottom:18px;display:grid;gap:10px;justify-items:center}.hc-r button{width:52px;min-height:48px;border:0;background:rgba(0,0,0,.45);color:#fff;border-radius:26px;font-size:18px;cursor:pointer;display:grid;place-items:center;padding:6px 0;line-height:1.1}.hc-r button.on{color:#f87171}.hc-r i{font-style:normal;font-size:11px}.hc-r small{font-size:9px}.hc-r .hc-fol.on{color:#34d399}
+.hc-s .hb-cpanel{position:absolute;z-index:8;inset-inline:0;bottom:0;max-height:62%;overflow:auto;background:#fff;color:#111;border-radius:16px 16px 0 0;padding:12px}
+.hc-empty{height:100%;display:grid;place-items:center;text-align:center;padding:24px;color:#ddd}
+html.hs-lock .hc{z-index:1}
