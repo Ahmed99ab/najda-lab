@@ -5,7 +5,7 @@
 //   deps = { api, fetchJson(url, opt), token(): Promise<string|null>, city(): string, store: { get(k), set(k, v) },
 //            prefs: { load(): Promise<obj>, save(obj): Promise<void> } | null, openItem(item), share({title,text,url}),
 //            track(name, props), alert(want): Promise<{ok,need}>, link(path), flags }
-import { createSocial, SOC_TABS } from "./hub-social-ui.js?v=13";
+import { createSocial, SOC_TABS } from "./hub-social-ui.js?v=15";
 import { ico, shellHtml2, pageOf, pathOfTab, tabOfPath, servicesHtml, subBack, profileHtml, interestOf } from "./hub-ux2.js?v=4";
 import { hubSearch, hubParse, hubPath, hubRank, TYPE_AR } from "./hub-core.js?v=6";
 
@@ -304,7 +304,7 @@ export function mountHub(root, deps) {
   const nav = () => deps.onNav && deps.onNav({ t: st.t, comm: st.comm });
   const shr = d => (F.ux2 && SO.shareSheet) ? SO.shareSheet(d) : deps.share(d);
   const setTab = (t, quiet) => { st.t = t; if (F.ux2 && deps.route) deps.route(pathOfTab(t), !!quiet); SO.enter(t); st.comm = null; st.results = null; st.n = 12; if (t !== "adopt") st.af = "all"; clearInterval(nTimer); if (t === "news") startNews(); const qi = root.querySelector("#hbQ"); if (qi && st.q) { qi.value = ""; st.q = ""; note(""); } nav(); draw(); };
-  const SO = createSocial({ deps, root, F, st, city, esc, AR, note, draw: () => draw(), cardHtml: i => cardHtml(i, ctx()), byId, open, panel: (id, cm) => panelHtml(id, cm), loadCm: id => loadCm(id), cmOf: id => N().cm[id] });
+  const SO = createSocial({ deps, root, F, st, city, esc, AR, note, draw: () => draw(), openNews: (comm, id, cm) => { const n = N(); st.nm = comm || "all"; st.nc = "all"; n.posts = []; n.pend = []; n.more = true; n.loaded = false; if (id) n.open.add(id); setTab("news"); if (id && cm) loadCm(id); }, cardHtml: i => cardHtml(i, ctx()), byId, open, panel: (id, cm) => panelHtml(id, cm), loadCm: id => loadCm(id), cmOf: id => N().cm[id] });
   root.innerHTML = shellHtml(F, st); draw(); if (SO.tabs().some(x => x[0] === st.t)) SO.enter(st.t);
   root.addEventListener("submit", e => { const f = e.target.closest("[data-cform],[data-rform]"); if (f) { e.preventDefault(); sendCm(f, f.dataset.rform ? +f.dataset.parent : 0); } });
   const proxy = (k, v) => { const b = root.ownerDocument.createElement("button"); b.dataset[k] = v; return b; };
