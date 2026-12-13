@@ -9,13 +9,13 @@ import { AD_CITIES, adParse, adScore } from "./adopt-match.js";
 import { catAttrs } from "./catattrs.js";
 
 // ---------- feature flags (independent; frozen ones are forced off no matter what is configured) ----------
-export const HUB_FLAGS = ["hub", "feed", "search", "radar", "pulse", "adopt", "slideshow", "community", "clips", "stories", "discussions", "mycat", "foryou", "visual"];   // clips/stories/discussions were unfrozen by the owner (Najda Social approval); each is still an independent flag, off unless enabled
+export const HUB_FLAGS = ["hub", "feed", "search", "radar", "pulse", "adopt", "slideshow", "community", "clips", "stories", "discussions", "mycat", "foryou", "visual", "ux2"];   // clips/stories/discussions were unfrozen by the owner (Najda Social approval); each is still an independent flag, off unless enabled
 export const HUB_FROZEN = ["deals", "live", "match"];
 export function hubFlags(raw) {
   let r = raw; if (typeof r === "string") { try { r = JSON.parse(r); } catch (e) { r = {}; } }
   r = r && typeof r === "object" ? r : {};
   const all = r.all === true || r.all === "on" || r.all === 1, out = {};
-  for (const k of HUB_FLAGS) out[k] = k === "hub" ? !!(r.hub === true || r.hub === "on" || r.hub === 1 || all) : !!(out.hub && (r[k] === true || r[k] === "on" || r[k] === 1 || all));
+  for (const k of HUB_FLAGS) out[k] = k === "hub" ? !!(r.hub === true || r.hub === "on" || r.hub === 1 || all) : k === "ux2" ? !!(out.hub && (r.ux2 === true || r.ux2 === "on" || r.ux2 === 1)) : !!(out.hub && (r[k] === true || r[k] === "on" || r[k] === 1 || all));
   for (const k of HUB_FROZEN) out[k] = false;
   return out;
 }

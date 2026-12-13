@@ -6,6 +6,7 @@
 //            prefs: { load(): Promise<obj>, save(obj): Promise<void> } | null, openItem(item), share({title,text,url}),
 //            track(name, props), alert(want): Promise<{ok,need}>, link(path), flags }
 import { createSocial, SOC_TABS } from "./hub-social-ui.js";
+import { shellHtml2, pageOf, servicesHtml, subBack, profileHtml, interestOf } from "./hub-ux2.js";
 import { hubSearch, hubParse, hubPath, hubRank, TYPE_AR } from "./hub-core.js";
 
 export const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -88,6 +89,7 @@ export function commStripHtml(comms, st) {
 const QUICK = ["قطة بيضاء صغيرة", "قطط هادئة للأطفال", "تبني في جدة", "مفقودة قريبة مني"];
 const TABS = [["you", "🏡", "الرئيسية"], ["vis", "🖼", "مرئي"], ["adopt", "🏠", "تبني"], ["news", "📰", "أخبار تلقرام"], ["comm", "💬", "مجتمعات"], ["lost", "😿", "مفقودات"], ["mine", "♥", "محفوظاتي"]];
 export function shellHtml(F, st) {
+  if (F.ux2) return shellHtml2(F, st, QUICK);
   const tabs = [...SOC_TABS.filter(([k]) => k === "fy" ? F.foryou : F[{ clips: "clips", disc: "discussions", cat: "mycat" }[k]]), ...TABS].filter(([k]) => (k !== "comm" || F.community) && (k !== "news" || F.community) && (k !== "adopt" || F.adopt !== false));
   return `<div class="hb">
     <header class="hb-hero"><div class="hb-hero-t"><div><h1>اكتشف نجدة</h1><p>قطط للتبني، مفقودات، ومجتمعات، في مكان واحد</p></div>${F.slideshow ? `<button class="hb-btn hb-show" id="hbShow" aria-label="عرض سريع للقطط">▶ عرض سريع</button>` : ""}</div>
@@ -115,7 +117,14 @@ export function mountHub(root, deps) {
     return `<article class="hb-cover" data-id="${esc(pick.id)}" tabindex="0" role="link" aria-label="${esc(pick.title)}">${imgOf(pick)}<div class="hb-cover-c"><span class="hb-slide-k">${pick.type === "adopt" ? "قصة اليوم · تبني" : esc(TYPE_AR[pick.type] || "")}</span><h2>${esc(pick.title)}</h2><p>${esc([pick.city, ...(pick.tags || []).slice(0, 3)].filter(Boolean).join(" · "))}</p></div>${heart(pick, st.saved)}</article>`
       + [[fresh, "جديد اليوم", "vis"], [near, "تبني قريب منك", "adopt"], [cm, "من المجتمعات", "comm"], [lost, "مفقودات تحتاج مساعدتك", "lost"]].filter(([l]) => l.length).map(([l, t, m]) => `<section class="hb-sec">${head(t, m === "comm" && !F.community ? "" : m)}<div class="hb-rail">${l.map(i => miniHtml(i, ctx())).join("")}</div></section>`).join("");
   };
-  const main = () => {
+  const bump = k => { try { const b = JSON.parse(deps.store.get("hub:bhv") || "{}"); b[k] = (+b[k] || 0) + 1; deps.store.set("hub:bhv", JSON.stringify(b)); } catch (e) {} };
+  deps.bump = deps.bump || bump;
+  const interest = () => { let b = {}; try { b = JSON.parse(deps.store.get("hub:bhv") || "{}"); } catch (e) {} return interestOf(deps.store.get("hub:interest") || "", b); };
+  const main = () => { if (!F.ux2) return main0(); const t = st.t;
+    if (!st.results) { if (t === "svc") return servicesHtml(F); if (t === "me2") return profileHtml({ name: deps.name ? deps.name() : "", avatar: deps.store.get("avatar") || "", ini: ((deps.name && deps.name()) || "").trim()[0], stories: SO.state.stories.filter(s => s.mine).reduce((a, s) => a + (s.n || 1), 0), follows: st.follows.size, saved: st.saved.size, hasCat: !!(SO.state.myCats && SO.state.myCats.length), interest: interest() });
+      if (t === "radar") return subBack(t) + (F.radar ? radarHtml(st, F) : empty("📡", "الرادار غير متاح الحين.")); }
+    return (st.results ? "" : subBack(t)) + main0(); };
+  const main0 = () => {
     if (st.results) return st.results.length ? `<div class="hb-grid">${st.results.slice(0, st.n).map(i => cardHtml(i, ctx())).join("")}</div>` : empty("🔎", "ما لقينا شي يطابق طلبك الحين. فعّل الرادار ونخبرك لما ينزل.");
     if (st.t === "news") return newsHtml();
     if (SO.tabs().some(x => x[0] === st.t)) return SO.html(st.t);
@@ -251,6 +260,7 @@ export function mountHub(root, deps) {
   const total = () => st.results ? st.results.length : st.t === "news" || SO.tabs().some(x => x[0] === st.t) ? 0 : st.t === "comm" ? (st.comm ? view().length : 0) : st.t === "vis" ? withImg(st.items).length * 2 : st.t === "adopt" ? adoptList().length : st.t === "lost" ? byType("lost").length : 0;
   const draw = () => {
     const m = root.querySelector("#hbMain"); if (!m) return; m.innerHTML = main();
+    if (F.ux2) { const pg = pageOf(st.t), hb = root.querySelector(".hb2"); if (hb) hb.dataset.page = pg; root.querySelectorAll(".hb2-nav [data-pg]").forEach(b => { const on = b.dataset.pg === pg && !st.results; b.classList.toggle("on", on); if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); }); }
     root.querySelector("#hbMore").innerHTML = total() > st.n ? `<button class="hb-btn" id="hbMoreB">أرني أكثر</button>` : "";
     root.querySelectorAll(".hb-tabs [data-t]").forEach(b => { const on = b.dataset.t === st.t && !st.results; b.classList.toggle("on", on); b.setAttribute("aria-selected", on ? "true" : "false"); });
     const pu = root.querySelector("#hbPulse"); if (pu) pu.innerHTML = !st.loaded ? "" : pulseHtml(st.pulse, [...st.items].sort((a, b) => b.at - a.at).filter(i => i.at), Date.now());
@@ -258,7 +268,7 @@ export function mountHub(root, deps) {
     if (st.t === "news") mountEmbeds();
     SO.after(st.t);
   };
-  const open = it => { st.seen[it.id] = 1; deps.track("hub_open", { type: it.type, src: it.source.kind }); persist(); deps.openItem(it); };
+  const open = it => { st.seen[it.id] = 1; bump(it.type); deps.track("hub_open", { type: it.type, src: it.source.kind }); persist(); deps.openItem(it); };
   const note = t => { const n = root.querySelector("#hbNote"); if (n) n.textContent = t || ""; };
   async function load() {
     const key = "hub:feed", c = JSON.parse(deps.store.get(key) || "null"); let data = c && Date.now() - c.at < 45000 ? c.data : null;
@@ -296,7 +306,16 @@ export function mountHub(root, deps) {
   const SO = createSocial({ deps, root, F, st, city, esc, AR, note, draw: () => draw(), cardHtml: i => cardHtml(i, ctx()), byId, open, panel: (id, cm) => panelHtml(id, cm), loadCm: id => loadCm(id), cmOf: id => N().cm[id] });
   root.innerHTML = shellHtml(F, st); draw(); if (SO.tabs().some(x => x[0] === st.t)) SO.enter(st.t);
   root.addEventListener("submit", e => { const f = e.target.closest("[data-cform],[data-rform]"); if (f) { e.preventDefault(); sendCm(f, f.dataset.rform ? +f.dataset.parent : 0); } });
+  const proxy = (k, v) => { const b = root.ownerDocument.createElement("button"); b.dataset[k] = v; return b; };
+  const svcGo = a => { const [k, v] = a.split(":"); if (k === "t") setTab(v); else if (k === "act") deps.act(v); else if (k === "skind") { SO.click({ target: proxy("skind", v), preventDefault() {} }); setTab("fy"); } };
+  root.addEventListener("input", e => { const q = e.target.closest && e.target.closest("[data-svc-q]"); if (q) root.querySelectorAll(".hb2-grid [data-svc]").forEach(b => { b.hidden = !!q.value.trim() && !b.textContent.includes(q.value.trim()); }); });
   root.addEventListener("click", e => {
+    if (F.ux2) { const t = e.target, g = t.closest && t.closest("[data-pg],[data-svc],[data-ux],[data-sos],[data-intr],[data-intr-skip],[data-pact],[data-pstory]");
+      if (g) { if (g.dataset.pg) setTab(g.dataset.pg); else if (g.dataset.svc) svcGo(g.dataset.a); else if (g.hasAttribute("data-sos")) deps.act("rescue");
+        else if (g.dataset.ux === "search") { const b = root.querySelector("#hb2Sbar"); if (b) { b.hidden = !b.hidden; if (!b.hidden) { const q = root.querySelector("#hbQ"); q && q.focus(); } } } else if (g.dataset.ux === "bell") deps.act("activity");
+        else if (g.dataset.intr) { deps.store.set("hub:interest", g.dataset.intr); deps.store.set("hub:int-seen", "1"); deps.track("hub_interest", { k: g.dataset.intr }); draw(); } else if (g.hasAttribute("data-intr-skip")) { deps.store.set("hub:int-seen", "1"); draw(); }
+        else if (g.dataset.pact === "invite") { deps.track("hub_share", { type: "invite" }); deps.share({ title: "نجدة", text: "انضم لنجدة: تبنّي وإنقاذ ومجتمع قطط", url: deps.link("/hub") }); } else if (g.dataset.pact) deps.act(g.dataset.pact); else if (g.hasAttribute("data-pstory")) { const mine = SO.state.stories.find(s => s.mine); if (mine) SO.click({ target: proxy("story", mine.by), preventDefault() {} }); else note("ما عندك قصص نشطة، اضغط ＋ وانشر أول قصة."); }
+        return; } }
     if (SO.click(e)) return;
     if (newsClick(e)) return;
     const t = e.target; const sv = t.closest("[data-save]"); if (sv) { e.stopPropagation(); const id = sv.dataset.save; st.saved.has(id) ? st.saved.delete(id) : st.saved.add(id); persist(); deps.track("hub_save", { on: st.saved.has(id) }); draw(); return; }
