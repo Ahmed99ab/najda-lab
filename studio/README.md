@@ -155,3 +155,6 @@ distribution), **precision** (contextual cards only), **hybrid** (broad stream u
 activations, retained 7/30 days, complete rejection, opt-outs, time to value), with a reach × activations × retained × rejection bubble chart, deltas with per-seed sign counts,
 and a sweep of the relevance threshold (conversation intent ≥ 0 … 0.7) and frequency cap (2 … 6). 30-day retention is shown with its window coverage because faster
 strategies have more activated users whose window has elapsed. Nothing is tuned for hybrid to win; it loses some metrics (e.g. opt-outs).
+
+## Publishing without GitHub Actions
+`scripts/publish-studio-local.sh` publishes the simulators from the Mac when Actions is unavailable (billing): it runs the hub sync check and `tests/qa-lab/studio.test.mjs`, copies only the `studio/*` files listed in `qa-lab/export.mjs` into the public `najda-lab` repo, pushes over HTTPS with the `gh` login (no secrets) and runs `scripts/verify-pages.mjs`. Links: `…/studio/?device=iphone`, `?device=android`, `?device=tg` (add `&full=1` for full screen). The lab report/dashboard itself still comes from `lab.yml`.

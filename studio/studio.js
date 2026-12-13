@@ -309,6 +309,7 @@
     simT = setInterval(() => {
       if (document.hidden) return;
       if (!store.apps.some(a => a.on("liveSim"))) return;
+      if (document.querySelector(".hs-sv")) return; // a story viewer is open: a simulated event would re-render the screen and close it
       if (store.apps.some(a => a.overlay || a.el.contains(document.activeElement) && /INPUT|TEXTAREA/.test(document.activeElement.tagName))) return; // don't disrupt typing/sheets
       simEvent(pick(["like", "like", "comment", "follower", "rescue", "order", "found", "adopt"]));
     }, store.ui.simSpeed * 1000);
