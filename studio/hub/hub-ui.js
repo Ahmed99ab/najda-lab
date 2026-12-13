@@ -5,8 +5,8 @@
 //   deps = { api, fetchJson(url, opt), token(): Promise<string|null>, city(): string, store: { get(k), set(k, v) },
 //            prefs: { load(): Promise<obj>, save(obj): Promise<void> } | null, openItem(item), share({title,text,url}),
 //            track(name, props), alert(want): Promise<{ok,need}>, link(path), flags }
-import { createSocial, SOC_TABS } from "./hub-social-ui.js?v=17";
-import { ico, shellHtml2, pageOf, pathOfTab, tabOfPath, servicesHtml, subBack, profileHtml, interestOf } from "./hub-ux2.js?v=6";
+import { createSocial, SOC_TABS } from "./hub-social-ui.js?v=19";
+import { ico, shellHtml2, pageOf, pathOfTab, tabOfPath, servicesHtml, subBack, profileHtml, interestOf } from "./hub-ux2.js?v=7";
 import { hubSearch, hubParse, hubPath, hubRank, TYPE_AR } from "./hub-core.js?v=6";
 
 export const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -315,7 +315,7 @@ export function mountHub(root, deps) {
       if (g) { if (g.dataset.pg) setTab(g.dataset.pg); else if (g.dataset.svc) svcGo(g.dataset.a); else if (g.hasAttribute("data-sos")) deps.act("rescue");
         else if (g.dataset.ux === "search") { const b = root.querySelector("#hb2Sbar"); if (b) { b.hidden = !b.hidden; if (!b.hidden) { const q = root.querySelector("#hbQ"); q && q.focus(); } } } else if (g.dataset.ux === "bell") deps.act("activity");
         else if (g.dataset.intr) { deps.store.set("hub:interest", g.dataset.intr); deps.store.set("hub:int-seen", "1"); deps.track("hub_interest", { k: g.dataset.intr }); draw(); } else if (g.hasAttribute("data-intr-skip")) { deps.store.set("hub:int-seen", "1"); draw(); }
-        else if (g.dataset.pact === "invite") { deps.track("hub_share", { type: "invite" }); shr({ title: "نجدة", text: "انضم لنجدة: تبنّي وإنقاذ ومجتمع قطط", url: deps.link("/hub") }); } else if (g.dataset.pact) deps.act(g.dataset.pact); else if (g.hasAttribute("data-pstory")) { const mine = SO.state.stories.find(s => s.mine); if (mine) SO.click({ target: proxy("story", mine.by), preventDefault() {} }); else note("ما عندك قصص نشطة، اضغط ＋ وانشر أول قصة."); }
+        else if (g.dataset.pact === "invite") { deps.track("hub_share", { type: "invite" }); shr({ title: "نجدة", text: "انضم لنجدة: تبنّي وإنقاذ ومجتمع قطط", url: deps.link("/hub") + (deps.refCode && deps.refCode() ? (deps.link("/hub").includes("?") ? "&" : "?") + "ref=" + deps.refCode() : "") }); } else if (g.dataset.pact) deps.act(g.dataset.pact); else if (g.hasAttribute("data-pstory")) { const mine = SO.state.stories.find(s => s.mine); if (mine) SO.click({ target: proxy("story", mine.by), preventDefault() {} }); else note("ما عندك قصص نشطة، اضغط ＋ وانشر أول قصة."); }
         return; } }
     if (SO.click(e)) return;
     if (newsClick(e)) return;
