@@ -5,7 +5,7 @@
 //   deps = { api, fetchJson(url, opt), token(): Promise<string|null>, city(): string, store: { get(k), set(k, v) },
 //            prefs: { load(): Promise<obj>, save(obj): Promise<void> } | null, openItem(item), share({title,text,url}),
 //            track(name, props), alert(want): Promise<{ok,need}>, link(path), flags }
-import { createSocial, SOC_TABS } from "./hub-social-ui.js?v=12";
+import { createSocial, SOC_TABS } from "./hub-social-ui.js?v=13";
 import { ico, shellHtml2, pageOf, pathOfTab, tabOfPath, servicesHtml, subBack, profileHtml, interestOf } from "./hub-ux2.js?v=4";
 import { hubSearch, hubParse, hubPath, hubRank, TYPE_AR } from "./hub-core.js?v=6";
 
