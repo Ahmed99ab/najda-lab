@@ -88,6 +88,7 @@ function socDemo(TG, u, o, app) {
     const tab = q.get("tab"); if (tab === "following") l = l.filter(i => S.fol.has(i.by) || mine(i)); if (tab === "nearby") l = l.filter(i => i.city === q.get("city")); l.sort((a, b) => b.at - a.at);
     const r = { items: l.filter(i => i.kind !== "story").map(out), more: false }; if (!q.get("before")) { const g = {}; S.items.filter(i => i.kind === "story" && vis(i) && live(i)).forEach(i => { (g[i.by] ||= { by: i.by, name: i.name, n: 0, at: 0, mine: mine(i), following: S.fol.has(i.by) }).n++; g[i.by].at = Math.max(g[i.by].at, i.at); }); r.stories = Object.values(g).sort((a, b) => b.mine - a.mine || b.at - a.at); } return r; }
   if (sub === "stories") return { items: S.items.filter(i => i.kind === "story" && i.by === q.get("by") && vis(i) && live(i)).map(out) };
+  if (sub === "media/cfg") return { ok: true, store: "d1", r2: false, kill: 0, maxMs: 8000, maxB: 1.9e6, px: 540, kbps: 420, q: "auto" };   // simulator: inline storage, same limits as staging without R2
   if (sub === "item") { const it = S.items.find(i => i.m === +q.get("m")); return it && vis(it) ? { item: out(it) } : { error: "none" }; }
   if (sub === "votes") return { votes: Object.fromEntries(Object.entries(S.votes).map(([c, v]) => [c, { n: v.size, mine: v.has("me") }])) };
   if (sub === "cat/log") return { log: (S.log[q.get("cat")] || []).map(x => ({ ...x })) };
