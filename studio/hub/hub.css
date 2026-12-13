@@ -281,3 +281,5 @@ html:has(.hb2) #tabbar{display:none}#ov:has(.hb2) .ohead{display:none}#ov:has(.h
 .hb2-int{margin-top:14px;background:var(--n-surface,#fff);border:1px solid var(--n-line,#e4ded2);border-radius:16px;padding:12px}.hb2-int div{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.hb2-int button{border:1px solid var(--n-line,#d7d0c3);background:#fff;border-radius:999px;padding:7px 12px;font:600 13px system-ui;cursor:pointer}.hb2-int button.on{background:#0B7A5C;color:#fff;border-color:#0B7A5C}
 .hs-ckg3{grid-template-columns:repeat(3,1fr)}.hs-cmp-menu .hs-cmp-sh{border-radius:18px 18px 0 0}
 .hb2-why{margin:0 2px 6px;font-size:12.5px;opacity:.75}
+/* Studio simulators: with D+ the hub is the whole app (its five destinations replace the Studio chrome) */
+.app:has(.hb2)>nav.tabs,.app:has(.hb2) .hdr{display:none}.app:has(.hb2) .scr{height:100%;padding-bottom:0}
