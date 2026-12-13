@@ -2,7 +2,7 @@
 // The same screen renders in the iPhone, Android and Mini App frames; the adapter is the only platform-specific part (this is the contract a native shell implements).
 (function () {
   const NS = window.NajdaStudio; let mods = null;
-  const load = () => mods || (mods = Promise.all([import("./hub/hub-ui.js?v=19"), import("./hub/hub-core.js")]));
+  const load = () => mods || (mods = Promise.all([import("./hub/hub-ui.js?v=20"), import("./hub/hub-core.js")]));
   const NOW = () => (NS.now ? NS.now() : Date.now());
   const DESC = { "إنقاذ": "فريق متطوعين ينقذون القطط المصابة ويوصلونها للعيادات. (وصف تجريبي)", "تبني": "قطط تدوّر بيت دافي، وقصص تبني ناجحة من الأعضاء. (وصف تجريبي)", "مفقود": "نساعد بعض نلاقي القطط الضايعة بسرعة. (وصف تجريبي)", "صور": "أحلى لقطات القطط من عدسات الأعضاء. (وصف تجريبي)", "عناية": "نصائح عناية وتغذية وصحة من أصحاب الخبرة. (وصف تجريبي)", "سوق": "سوق خيري لمستلزمات القطط، ريعه للإنقاذ. (وصف تجريبي)" };
   const POSTS = ["صور جديدة من اللقاء الأسبوعي، شكراً لكل من حضر", "نحتاج متطوع للنقل صباح الجمعة", "نتيجة الفحص طلعت سليمة والحمد لله", "نصيحة اليوم: ماء نظيف وطعام بعيد عن الرمل", "قصة نجاح: قطة الشارع صارت ملكة البيت"];
@@ -22,7 +22,9 @@
         fetchJson: async (u, o) => { if (/\/hub\/social/.test(u)) return socDemo(TG, u, o, app); if (/\/hub\/tgnews/.test(u)) return tgnDemo(TG, u, o, app); if (/\/hub\/search/.test(u)) { const q = JSON.parse(o.body).q, r = core.hubSearch(q, all, { city: "الرياض", max: 30 }); return { ok: true, want: r.want, kinds: r.kinds, total: r.total, results: r.results }; }
           return { items: all, pulse: core.hubPulse(all, { supply: comms.length }, NOW()), communities: comms }; },
         openItem: it => app.toast(it.type === "adopt" ? "في الموقع الحقيقي يفتح تفاصيل القط وطلب التبني" : "في الموقع الحقيقي يفتح المنشور الأصلي على تلقرام", "🔗"), share: d => app.toast("مشاركة: " + d.title, "📤"), track: ev => app.track && app.track("hub_" + ev),
-        token: async () => "demo", embed: d => { d.innerHTML = `<div style="padding:14px;background:#eef6f2;border-radius:12px;direction:rtl">📨 منشور تلقرام (تجربة)<br><small>${d.dataset.post}</small></div>`; },
+        token: async () => "demo", name: () => "أنا",
+        compose: (kind, d) => { const SO = NS.__soc; const n = 9000 + Math.floor(Math.random() * 900), c = { n, id: "ncase/" + n, ref: kind + ":composer" + n, col: kind === "found" ? "found" : kind, title: ((d.text || "حالة جديدة") + "").slice(0, 60) + " (تجربة)", sub: [d.city, "من مؤلف القصة"].filter(Boolean).join(" · "), city: d.city || "الرياض", at: Date.now(), img: d.photo || "" }; if (SO && SO.cases) SO.cases.unshift(c); window.dispatchEvent(new CustomEvent("najda-demo-case", { detail: c })); const t = document.createElement("div"); t.setAttribute("role", "status"); t.style.cssText = "position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#0B7A5C;color:#fff;padding:10px 14px;border-radius:12px;z-index:99;font:600 13px system-ui;max-width:88%;text-align:center"; t.textContent = "في التطبيق الحقيقي يفتح نموذج نجدة الرسمي (" + kind + ") وصورتك ووصفك جاهزين فيه. هنا أنشأنا حالة تجريبية وحدة بدون تكرار."; document.body.appendChild(t); setTimeout(() => t.remove(), 4500);},
+        embed: d => { d.innerHTML = `<div style="padding:14px;background:#eef6f2;border-radius:12px;direction:rtl">📨 منشور تلقرام (تجربة)<br><small>${d.dataset.post}</small></div>`; },
         act: (a) => app.toast(a === "rescue" ? "في الموقع الحقيقي يفتح بلاغ إنقاذ جديد" : "في الموقع الحقيقي يفتح بلاغ المفقودات/الملقوطات", "🐈"), link: p => "najda-demo:" + p, alert: async () => { app.toast("🔔 تم تفعيل التنبيه (تجربة)", "🔔"); return { ok: true }; } };
       UI.mountHub(host, deps);
     }
