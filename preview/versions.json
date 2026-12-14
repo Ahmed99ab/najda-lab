@@ -1,8 +1,13 @@
 {
- "head": "1206c6b",
+ "head": "9c2ca1c",
  "designHead": "7bb6c27",
- "generatedAt": "2026-12-14T17:36:47.133Z",
+ "generatedAt": "2026-12-14T19:52:52.127Z",
  "versions": [
+  {
+   "id": "9c2ca1c",
+   "at": "2026-12-14T22:52:35+03:00",
+   "subject": "lab: preview — Najda Network (Radar, Matches, Deals, Live, Discussions, Communities), permanent links"
+  },
   {
    "id": "1206c6b",
    "at": "2026-12-14T20:36:33+03:00",
@@ -197,11 +202,6 @@
    "id": "b12e9f8",
    "at": "2026-12-14T15:11:50+03:00",
    "subject": "native: lost-and-found publishing (shared /lost/native contract), Media3/AVPlayer playback of Najda clips, clip capture+compression+upload, server-side MP4 location stripping, tests"
-  },
-  {
-   "id": "ffefb3f",
-   "at": "2026-12-14T14:58:17+03:00",
-   "subject": "native: iOS startup/memory self-measurement (-NajdaPerf), perf capture in acceptance.sh, Kotlin name-shadow fix"
   }
  ],
  "builds": [
