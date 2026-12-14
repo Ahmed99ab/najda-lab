@@ -1,8 +1,13 @@
 {
- "head": "a0b7198",
+ "head": "29bcf74",
  "designHead": "7bb6c27",
- "generatedAt": "2026-12-14T17:32:22.351Z",
+ "generatedAt": "2026-12-14T17:33:34.179Z",
  "versions": [
+  {
+   "id": "29bcf74",
+   "at": "2026-12-14T20:33:27+03:00",
+   "subject": "lab: preview — cat map card above the map, wider marker spread, icon/journey docs"
+  },
   {
    "id": "a0b7198",
    "at": "2026-12-14T20:32:08+03:00",
@@ -197,11 +202,6 @@
    "id": "9ab1ac5",
    "at": "2026-12-14T04:31:48+03:00",
    "subject": "android: missing rememberSaveable import in PublishScreen"
-  },
-  {
-   "id": "59d0514",
-   "at": "2026-12-14T04:28:20+03:00",
-   "subject": "native: simulator session fallback (CI keychain), fit-to-pins initial map camera"
   }
  ],
  "builds": [
