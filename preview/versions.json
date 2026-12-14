@@ -1,8 +1,13 @@
 {
- "head": "bc137cc",
+ "head": "1f64310",
  "designHead": "7bb6c27",
- "generatedAt": "2026-12-14T22:11:47.261Z",
+ "generatedAt": "2026-12-14T22:13:13.267Z",
  "versions": [
+  {
+   "id": "1f64310",
+   "at": "2026-12-15T01:12:20+03:00",
+   "subject": "lab: preview — map and comments sheet use theme text colour"
+  },
   {
    "id": "bc137cc",
    "at": "2026-12-15T01:08:33+03:00",
@@ -197,11 +202,6 @@
    "id": "61f55e5",
    "at": "2026-12-14T16:56:52+03:00",
    "subject": "lab: preview — sanitized server-side staging snapshot, clip id fix, escaped external content, gestures, Stories/Clips/Telegram promoted on Home"
-  },
-  {
-   "id": "3618e03",
-   "at": "2026-12-14T16:50:03+03:00",
-   "subject": "lab: preview v4 — real staging data (read-only): stories, Telegram communities, clips playback, adoption/lost photos, radar, search; read-only/privacy test"
   }
  ],
  "builds": [
