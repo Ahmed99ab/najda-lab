@@ -1,8 +1,13 @@
 {
- "head": "d1b325d",
+ "head": "c314882",
  "designHead": "7bb6c27",
- "generatedAt": "2026-12-14T21:17:08.285Z",
+ "generatedAt": "2026-12-14T22:06:18.855Z",
  "versions": [
+  {
+   "id": "c314882",
+   "at": "2026-12-15T01:04:49+03:00",
+   "subject": "lab: preview — seeded demo data, immersive clips, living Beacon map, SOS out of browsing headers"
+  },
   {
    "id": "d1b325d",
    "at": "2026-12-15T00:11:41+03:00",
@@ -197,11 +202,6 @@
    "id": "3dfdc8d",
    "at": "2026-12-14T16:39:47+03:00",
    "subject": "lab: preview v3 fix — include v3 styles and full string catalog"
-  },
-  {
-   "id": "d9cc607",
-   "at": "2026-12-14T16:38:53+03:00",
-   "subject": "lab: preview v3 — Beacon extended to all 37 screens (journeys, browse, profile, web, staff) with loading/empty/error/offline states, dialogs, validation"
   }
  ],
  "builds": [
