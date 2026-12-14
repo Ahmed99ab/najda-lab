@@ -1,8 +1,13 @@
 {
- "head": "1b89faf",
+ "head": "e28012b",
  "designHead": "7bb6c27",
- "generatedAt": "2026-12-14T15:31:36.365Z",
+ "generatedAt": "2026-12-14T15:36:56.799Z",
  "versions": [
+  {
+   "id": "e28012b",
+   "at": "2026-12-14T18:36:49+03:00",
+   "subject": "lab: preview — website feature parity (share to Telegram/WhatsApp/X/TikTok/native/story card/copy, card actions, saved, communities, archive, studio, import, poster, profile hub, stories and clips actions)"
+  },
   {
    "id": "1b89faf",
    "at": "2026-12-14T18:31:18+03:00",
@@ -197,11 +202,6 @@
    "id": "0d38997",
    "at": "2026-12-14T03:27:07+03:00",
    "subject": "ios: one @State per declaration"
-  },
-  {
-   "id": "68ba479",
-   "at": "2026-12-14T03:12:51+03:00",
-   "subject": "native android: MapLibre 11.8.1 (13.x needs Kotlin 2.2)"
   }
  ],
  "builds": [
