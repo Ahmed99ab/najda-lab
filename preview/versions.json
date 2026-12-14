@@ -1,8 +1,13 @@
 {
- "head": "eea417b",
+ "head": "2aa2ca1",
  "designHead": "7bb6c27",
- "generatedAt": "2026-12-14T19:55:15.633Z",
+ "generatedAt": "2026-12-14T19:56:50.133Z",
  "versions": [
+  {
+   "id": "2aa2ca1",
+   "at": "2026-12-14T22:56:43+03:00",
+   "subject": "lab: Network implementation plan and evidence"
+  },
   {
    "id": "eea417b",
    "at": "2026-12-14T22:54:59+03:00",
@@ -197,11 +202,6 @@
    "id": "3c1fa4c",
    "at": "2026-12-14T15:40:06+03:00",
    "subject": "native: media3 opt-in for clip pager"
-  },
-  {
-   "id": "8c121d2",
-   "at": "2026-12-14T15:39:32+03:00",
-   "subject": "native: Compose design system v2 (shell, home+sheet, case tracker, adopt deck, clips pager, create sheet), unified tokens"
   }
  ],
  "builds": [
