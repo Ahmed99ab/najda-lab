@@ -1,8 +1,13 @@
 {
- "head": "91f0fe1",
+ "head": "1206c6b",
  "designHead": "7bb6c27",
- "generatedAt": "2026-12-14T17:35:45.289Z",
+ "generatedAt": "2026-12-14T17:36:40.808Z",
  "versions": [
+  {
+   "id": "1206c6b",
+   "at": "2026-12-14T20:36:33+03:00",
+   "subject": "lab: preview — pass photo frame eyes position"
+  },
   {
    "id": "91f0fe1",
    "at": "2026-12-14T20:35:28+03:00",
@@ -197,11 +202,6 @@
    "id": "ffefb3f",
    "at": "2026-12-14T14:58:17+03:00",
    "subject": "native: iOS startup/memory self-measurement (-NajdaPerf), perf capture in acceptance.sh, Kotlin name-shadow fix"
-  },
-  {
-   "id": "d8585e1",
-   "at": "2026-12-14T14:57:05+03:00",
-   "subject": "native: adoption publishing + photo capture/pick (EXIF-free), report photos; rules: adoption contentLang any tag; E2E adoption contract"
   }
  ],
  "builds": [
