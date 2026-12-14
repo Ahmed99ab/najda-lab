@@ -1,8 +1,13 @@
 {
- "head": "e28012b",
+ "head": "c8b5f1c",
  "designHead": "7bb6c27",
- "generatedAt": "2026-12-14T15:37:09.156Z",
+ "generatedAt": "2026-12-14T15:39:45.956Z",
  "versions": [
+  {
+   "id": "c8b5f1c",
+   "at": "2026-12-14T18:39:37+03:00",
+   "subject": "lab: preview — one primary action per card, icon row for secondary actions"
+  },
   {
    "id": "e28012b",
    "at": "2026-12-14T18:36:49+03:00",
@@ -197,11 +202,6 @@
    "id": "bb7316e",
    "at": "2026-12-14T03:29:50+03:00",
    "subject": "ios: MapScreen main-actor isolated; print compiler errors on failure"
-  },
-  {
-   "id": "0d38997",
-   "at": "2026-12-14T03:27:07+03:00",
-   "subject": "ios: one @State per declaration"
   }
  ],
  "builds": [
