@@ -1,8 +1,13 @@
 {
- "head": "7505505",
+ "head": "27557c5",
  "designHead": "7bb6c27",
- "generatedAt": "2026-12-14T23:41:36.918Z",
+ "generatedAt": "2026-12-14T23:42:29.727Z",
  "versions": [
+  {
+   "id": "27557c5",
+   "at": "2026-12-15T02:41:42+03:00",
+   "subject": "preview: sync build"
+  },
   {
    "id": "7505505",
    "at": "2026-12-15T02:39:49+03:00",
@@ -197,11 +202,6 @@
    "id": "2de518e",
    "at": "2026-12-14T19:50:26+03:00",
    "subject": "lab: Beacon evolution preview: 5-tab architecture, Najda Cats, Community, Pet Pass, inbox, AI, accounts, history, maps, roadmap"
-  },
-  {
-   "id": "58edd68",
-   "at": "2026-12-14T18:41:35+03:00",
-   "subject": "docs: website vs preview parity and prod/staging differences"
   }
  ],
  "builds": [
