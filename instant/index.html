@@ -1,0 +1,89 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Najda Instant Update — Lab demo</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#0b0d11;color:#f4f1ea;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:18px 20px;border-bottom:1px solid #23262e}h1{margin:0;font-size:20px}header p{margin:4px 0 0;color:#b4b0a6;max-width:900px}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding:18px 20px;max-width:1300px;margin:auto}@media(min-width:1000px){.wrap{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}}
+.phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.ph{border:1px solid #23262e;border-radius:26px;background:#14161b;padding:10px;display:flex;flex-direction:column;gap:8px}.ph h3{margin:2px 6px;font-size:13px;display:flex;justify-content:space-between;gap:6px;align-items:center}
+.pill{font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid #394;color:#7fe0a0;white-space:nowrap}.pill.c{border-color:#a73;color:#f0b060}.pill.s{border-color:#68f;color:#9bb0ff}
+.scr{border-radius:20px;padding:12px;min-height:420px;display:flex;flex-direction:column;gap:12px;background:var(--bg);color:var(--text);transition:.25s;font-size:calc(14px*var(--font))}
+.scr .sos{margin-top:auto;border:0;border-radius:calc(var(--r)*1.4);background:#e5352b;color:#fff;font-weight:700;padding:13px;font:inherit;font-weight:700;cursor:pointer}.scr .sos small{display:block;font-weight:400;opacity:.85;font-size:.75em}
+.st{display:flex;flex-direction:column}.rw{display:flex;gap:8px;flex-wrap:wrap}.cd{background:var(--surface);border-radius:var(--r);padding:12px}.sp{flex:none}.dv{height:1px;background:var(--muted);opacity:.3}
+.tx{margin:0}.tx.title{font-weight:700;font-size:1.15em}.tx.caption{color:var(--muted);font-size:.85em}.bd{font-size:.75em;padding:2px 8px;border-radius:99px;background:var(--surface)}
+.bn{border-radius:var(--r);padding:14px;background:var(--surface);border:1px solid var(--accent)}.bn b{display:block}.bn span{color:var(--muted);font-size:.9em}.bn.calm{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--surface))}
+.bt{border:0;border-radius:calc(var(--r)*1.4);padding:10px 14px;background:var(--accent);color:var(--onAccent);font:inherit;font-weight:600}.bt.secondary{background:var(--surface);color:var(--text)}
+.tg{display:grid;gap:8px}.tl{background:var(--surface);border-radius:var(--r);padding:12px 6px;text-align:center;font-size:.8em}.tl i{display:grid;place-items:center;width:34px;height:34px;margin:0 auto 4px;border-radius:50%;border:2px solid var(--accent);color:var(--accent);font-style:normal;font-weight:700}
+.sr{display:flex;gap:8px}.sr i{width:38px;height:38px;border-radius:50%;border:2px solid var(--accent);background:var(--surface)}.cc{border-radius:var(--r);background:var(--surface);padding:12px;border:1px dashed var(--accent);font-size:.85em;color:var(--muted)}
+.ctl{display:flex;gap:6px;flex-wrap:wrap;margin:0 4px}button.k{background:#1b1e25;color:#f4f1ea;border:1px solid #30343d;border-radius:10px;padding:7px 11px;font:inherit;cursor:pointer}button.k:hover{border-color:#f5b02e}button.k.on{border-color:#f5b02e;color:#f5b02e}button.p{background:#f5b02e;color:#1a1204;border-color:#f5b02e;font-weight:600}button.d{border-color:#7a3030;color:#ff9a8f}
+.box{border:1px solid #23262e;border-radius:18px;padding:14px;background:#12141a;margin-bottom:14px}.box h2{margin:0 0 8px;font-size:14px;letter-spacing:.02em}.row{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+#log{max-height:260px;overflow:auto;font:12px/1.5 ui-monospace,Menlo,monospace}#log div{padding:2px 0;border-bottom:1px solid #1b1e25}#log .ok{color:#7fe0a0}#log .no{color:#ff9a8f}#log .in{color:#9bb0ff}
+.rel{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #1b1e25;font-size:12.5px}.rel span:last-child{color:#f5b02e}
+table{width:100%;border-collapse:collapse;font-size:12.5px}td{padding:5px 4px;border-bottom:1px solid #1b1e25}td:last-child{text-align:end}.good{color:#7fe0a0}.bad{color:#ff9a8f}small{color:#b4b0a6}
+</style></head><body>
+<header><h1>Najda Instant Update — Lab demo</h1><p>The real pipeline code (<code>native/ui/instant.js</code>, <code>instant-server.js</code>) running in your browser with a throw-away demo signing key (not the production key). The "server" is in-memory; the phones are the reference <em>client</em> (verify signature → verify hashes → validate → swap → cache). No executable code is ever shipped: only data that each app's own native components interpret. Nothing here touches production.</p></header>
+<div class="wrap"><section>
+ <div class="ctl" style="margin-bottom:10px"><button class="k" id="lang">العربية</button><button class="k" id="mode">Dawn</button><button class="k" id="net">Network: online</button><button class="k" id="pull">Pull update on both live phones</button></div>
+ <div class="phones" id="phones"></div>
+ <div class="box" style="margin-top:14px"><h2>What each phone shows</h2><small>Phone A = current build (understands UI level 2). Phone B = an old build that only understands level 1: it keeps working, using fallbacks for components it was never built with. The staging phone previews the staged release before the owner approves it. The red emergency button is compiled into every build: it is outside the server-driven tree and never depends on remote data.</small></div>
+</section><aside>
+ <div class="box"><h2>1 · Release console (owner)</h2><div class="row"><button class="k" id="stage2">Stage v2 (teal theme, new layout, strings)</button><button class="k p" id="approve">Approve &amp; go live</button><button class="k d" id="rollback">Instant rollback</button></div><div id="rels"></div></div>
+ <div class="box"><h2>2 · Must be rejected</h2><div class="row"><button class="k d" data-bad="contrast">Low-contrast theme</button><button class="k d" data-bad="emergency">Override emergency screen</button><button class="k d" data-bad="code">Script in text</button><button class="k d" data-bad="url">Open-URL action</button><button class="k d" data-bad="nofb">New component, no fallback</button></div></div>
+ <div class="box"><h2>3 · Attacks and failures on the network</h2><div class="row"><button class="k" data-atk="manifest">Tamper manifest</button><button class="k" data-atk="part">Tamper a part</button><button class="k" data-atk="down">Server down</button><button class="k" data-atk="none">Clear</button></div></div>
+ <div class="box"><h2>4 · Automatic scenario check <button class="k p" id="run" style="float:right">Run all</button></h2><table id="sc"></table></div>
+ <div class="box"><h2>Log</h2><div id="log"></div></div>
+</aside></div>
+<script type="module">
+import { createClient, canon, UI_SCHEMA, text, verifyText } from "./native/ui/instant.js";
+import { stage, approve, rollback, getManifest, getPart, loadState } from "./native/ui/instant-server.js";
+import * as FX from "./native/ui/fixtures.js";
+const $=s=>document.querySelector(s),L=[];const kp=await crypto.subtle.generateKey({name:"ECDSA",namedCurve:"P-256"},true,["sign","verify"]);const priv=await crypto.subtle.exportKey("jwk",kp.privateKey),pub=await crypto.subtle.exportKey("jwk",kp.publicKey);
+const mkKV=()=>{const m=new Map();return{get:async k=>m.get(k)??null,put:async(k,v)=>{m.set(k,v)},m}};let kv=mkKV();
+let lang="en",mode="night",net={mode:"none",online:true},attack="none";const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const log=(t,c="in")=>{const d=document.createElement("div");d.className=c;d.textContent=new Date().toLocaleTimeString()+"  "+t;$("#log").prepend(d)};
+function mkPhone(id,title,cap,channel){let cache=null;const st={id,title,cap,channel,cache:()=>cache,online:true};
+ st.c=createClient({pub,compiled:FX.COMPILED,cap,channel,store:{get:()=>cache,set:x=>{cache=x}},
+  fetchManifest:async()=>{if(attack==="down"||!st.online)throw new Error("down");const r=await getManifest(kv,channel);if(!r)return null;if(attack==="manifest"&&channel==="live")return{manifest:{...r.manifest,notes:"evil"},sig:r.sig};return r},
+  fetchPart:async(k,sha)=>{if(attack==="down"||!st.online)throw new Error("down");const p=await getPart(kv,sha);if(attack==="part"&&k==="screens"&&channel==="live")return{...p,home:{...p.home,v:99}};return p}});return st}
+const phones=[mkPhone("a","Live · build A (UI level 2)",2,"live"),mkPhone("b","Live · old build B (UI level 1)",1,"live"),mkPhone("s","Staging preview",2,"staging")];
+// ---- the "native component registry": how THIS client turns data into pixels. A real app does the same with SwiftUI / Compose views it shipped.
+const tr=()=>phones[0].c.strings();
+function R(n,ph){const t=v=>esc(text(v,lang,ph.c.strings()));const act=a=>a?` data-a="${esc(a.type+":"+(a.to||""))}"`:"";const K=(n.k||[]).map(k=>R(k,ph)).join("");const p=n.p||{};
+ switch(n.c){case"stack":return`<div class="st" style="gap:${p.gap??8}px">${K}</div>`;case"row":return`<div class="rw" style="gap:${p.gap??8}px">${K}</div>`;case"card":return`<div class="cd">${K}</div>`;case"spacer":return`<div class="sp" style="height:${p.size??8}px"></div>`;case"divider":return`<div class="dv"></div>`;
+ case"text":return`<p class="tx ${p.style||"body"}">${t(p.text)}</p>`;case"badge":return`<span class="bd">${t(p.text)}</span>`;
+ case"banner":return`<div class="bn ${p.tone||""}"${act(p.action)}><b>${t(p.title)}</b><span>${t(p.body)}</span></div>`;case"button":return`<button class="bt ${p.kind||""}"${act(p.action)}>${t(p.label)}</button>`;
+ case"tileGrid":return`<div class="tg" style="grid-template-columns:repeat(${p.cols||2},1fr)">${K}</div>`;case"tile":return`<div class="tl"${act(p.action)}><i>${"◆"}</i>${t(p.label)}</div>`;
+ case"storiesRow":return`<div class="sr"><i></i><i></i><i></i><i></i></div>`;case"catCard":return`<div class="cc">🐾 ${lang==="ar"?"بطاقة قط مرتبطة بقائمة التبنّي (مكوّن أصلي)":"Cat card bound to adoption feed (native component)"}</div>`;case"serviceList":return`<div class="cc">services</div>`;default:return""}}
+function draw(){$("#phones").innerHTML=phones.map(ph=>{const sc=ph.c.screen("home"),tk=ph.c.tokens(),m=tk[mode],greet=text({t:"home.greet"},lang,ph.c.strings()),em=ph.c.screen("emergency").tree;
+  const v=`--bg:${m.bg};--surface:${m.surface};--text:${m.text};--muted:${m.muted};--accent:${m.accent};--onAccent:${m.onAccent};--r:${tk.radius}px;--font:${tk.font};--sp:${tk.space}`;
+  return`<div class="ph"><h3>${esc(ph.title)}<span class="pill ${sc.source==="remote"?(ph.channel==="staging"?"s":""):"c"}">${sc.source==="remote"?"rev "+ph.c.rev()+" · remote":"compiled defaults"}</span></h3><div class="scr" dir="${lang==="ar"?"rtl":"ltr"}" style="${v}"><b>${esc(greet)}</b>${sc.tree?R(sc.tree,ph):""}<button class="sos">${esc(text(em.p.label,lang))}<small>${lang==="ar"?"مدمج في التطبيق · لا يعتمد على الإنترنت":"compiled into the app · works offline"}</small></button></div></div>`}).join("");
+ const s=JSON.parse(kv.m.get("nr:state")||"null")||{releases:[],live:null};$("#rels").innerHTML=(s.releases.length?s.releases.map(r=>`<div class="rel"><span>${esc(r.id)} · ${esc(r.notes||"")}</span><span>${r.state}${r.liveRev?" (rev "+r.liveRev+")":""}</span></div>`).join(""):"<small>No releases yet.</small>")+`<small>Live manifest: ${s.live?"rev "+s.live.manifest.rev+(s.live.manifest.rollbackOf?" (rollback of "+s.live.manifest.rollbackOf+")":"")+" · approved by "+s.live.manifest.approvedBy:"none"}</small>`}
+async function pull(which){for(const ph of phones.filter(p=>!which||which.includes(p.id))){const before=ph.c.log.length;const r=await ph.c.refresh();log(`${ph.title}: ${r.msg}`,r.ok?"ok":"no")}draw()}
+$("#lang").onclick=()=>{lang=lang==="en"?"ar":"en";$("#lang").textContent=lang==="en"?"العربية":"English";draw()};$("#mode").onclick=()=>{mode=mode==="night"?"dawn":"night";$("#mode").textContent=mode==="night"?"Dawn":"Night";draw()};
+$("#net").onclick=()=>{const on=!phones[0].online;phones.forEach(p=>p.online=on);$("#net").textContent="Network: "+(on?"online":"OFFLINE");log("network "+(on?"online":"offline"),"in");draw()};
+$("#pull").onclick=()=>pull(["a","b"]);
+const res=r=>{log(r.ok?"server accepted":"server REJECTED: "+r.errors.slice(0,2).join(" | "),r.ok?"ok":"no");return r};
+let lastStaged=null;
+async function doStage(rel,msg){const r=res(await stage(kv,{parts:rel,notes:msg,minCap:1},priv));if(r.ok){lastStaged=r.id;await pull(["s"])}draw();return r}
+$("#stage2").onclick=()=>doStage(FX.REL_V2,"v2 teal theme + layout");
+$("#approve").onclick=async()=>{const s=await loadState(kv);const r=s.releases.find(x=>x.state==="staged");if(!r){log("nothing staged","no");return}res(await approve(kv,r.id,"owner",priv));await pull(["a","b"])};
+$("#rollback").onclick=async()=>{res(await rollback(kv,"owner",priv));await pull(["a","b"])};
+document.querySelectorAll("[data-bad]").forEach(b=>b.onclick=async()=>{const k=b.dataset.bad,rel=k==="contrast"?{...FX.REL_V1,tokens:FX.TOKENS_BAD}:k==="emergency"?{...FX.REL_V1,screens:FX.SCREENS_BAD_PROTECTED}:k==="code"?{...FX.REL_V1,screens:FX.SCREENS_BAD_CODE}:k==="url"?{...FX.REL_V1,screens:FX.SCREENS_BAD_URL}:{...FX.REL_V1,screens:FX.SCREENS_BAD_NOFB};await doStage(rel,"bad "+k)});
+document.querySelectorAll("[data-atk]").forEach(b=>b.onclick=async()=>{attack=b.dataset.atk;log("network condition: "+attack,"in");await pull(["a","b"])});
+// ---- scenario runner: executes the whole story on a fresh server and checks each claim
+$("#run").onclick=async()=>{const rows=[],ck=(n,ok)=>rows.push([n,ok]);const keep={kv,attack};kv=mkKV();attack="none";phones.forEach(p=>{p.online=true;});
+ const fresh=()=>phones.map(p=>mkPhone(p.id,p.title,p.cap,p.channel));const P=fresh();phones.splice(0,3,...P);const [A,B,S]=P;
+ ck("Cold start with no network: compiled defaults, emergency present",(await A.c.refresh(),A.c.screen("home").source==="compiled"&&A.c.screen("emergency").tree.p.action.type==="report"));
+ ck("Invalid releases rejected (contrast, protected screen, code, URL, no fallback)",(await Promise.all([FX.TOKENS_BAD&&stage(kv,{parts:{...FX.REL_V1,tokens:FX.TOKENS_BAD}},priv),stage(kv,{parts:{...FX.REL_V1,screens:FX.SCREENS_BAD_PROTECTED}},priv),stage(kv,{parts:{...FX.REL_V1,screens:FX.SCREENS_BAD_CODE}},priv),stage(kv,{parts:{...FX.REL_V1,screens:FX.SCREENS_BAD_URL}},priv),stage(kv,{parts:{...FX.REL_V1,screens:FX.SCREENS_BAD_NOFB}},priv)])).every(r=>!r.ok));
+ let s1=await stage(kv,{parts:FX.REL_V1,notes:"v1"},priv);ck("Staged release is not live",(await getManifest(kv,"live"))===null);
+ await approve(kv,s1.id,"owner",priv);await A.c.refresh();await B.c.refresh();ck("v1 live on both builds, signed and verified",A.c.rev()>0&&B.c.rev()>0&&A.c.screen("home").source==="remote");
+ const s2=await stage(kv,{parts:FX.REL_V2,notes:"v2"},priv);await S.c.refresh();ck("Staging phone previews v2 while live phones still show v1",S.c.screen("home").tree.k.length===5&&A.c.tokens().radius===18);
+ await approve(kv,s2.id,"owner",priv);await A.c.refresh();await B.c.refresh();ck("v2 live instantly: new tokens + layout + strings, no app update",A.c.tokens().radius===24&&A.c.screen("home").tree.k[3].c==="catCard"&&A.c.strings().en["home.greet"]==="Welcome back");
+ ck("Old build B stays compatible: gets the fallback card, not a crash",B.c.screen("home").tree.k[3].c==="card");
+ const r=await rollback(kv,"owner",priv);await A.c.refresh();await B.c.refresh();ck("Instant rollback to v1 on every phone (new higher rev)",r.ok&&A.c.tokens().radius===18&&A.c.rev()===r.liveRev);
+ const tam=mkPhone("t","t",2,"live");tam.c=createClient({pub,compiled:FX.COMPILED,store:{get:()=>null,set(){}},fetchManifest:async()=>{const m=await getManifest(kv,"live");return{manifest:{...m.manifest,rev:99},sig:m.sig}},fetchPart:async()=>({})});await tam.c.refresh();ck("Tampered manifest rejected (signature)",/bad signature/.test(tam.c.log.at(-1).msg));
+ attack="part";const t2=mkPhone("t2","t",2,"live");await t2.c.refresh();ck("Tampered part rejected (hash), cache untouched",/hash mismatch/.test(t2.c.log.at(-1).msg)&&t2.c.rev()===0);attack="none";
+ A.online=false;await A.c.refresh();ck("Offline: cached release keeps working",A.c.screen("home").source==="remote");A.online=true;
+ ck("Emergency is compiled-in on every phone in every state",P.every(p=>p.c.screen("emergency").source==="compiled"));
+ kv=keep.kv;attack=keep.attack;rows.forEach(([n,ok])=>log((ok?"PASS ":"FAIL ")+n,ok?"ok":"no"));$("#sc").innerHTML=rows.map(([n,ok])=>`<tr><td>${esc(n)}</td><td class="${ok?"good":"bad"}">${ok?"PASS":"FAIL"}</td></tr>`).join("")+`<tr><td><b>${rows.filter(r=>r[1]).length} / ${rows.length}</b></td><td></td></tr>`;kv=mkKV();phones.splice(0,3,...fresh());window.__scenarios=rows.map(r=>r[1]);draw()};
+draw();log("Demo ready. Try: Stage v2 → Approve → Instant rollback, or Run all.");
+</script></body></html>

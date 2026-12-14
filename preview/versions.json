@@ -1,8 +1,13 @@
 {
- "head": "2aa2ca1",
+ "head": "b0986fd",
  "designHead": "7bb6c27",
- "generatedAt": "2026-12-14T19:56:57.794Z",
+ "generatedAt": "2026-12-14T20:04:18.644Z",
  "versions": [
+  {
+   "id": "b0986fd",
+   "at": "2026-12-14T23:04:09+03:00",
+   "subject": "native: Instant Update architecture (server-driven UI schema, component registry, tokens, signed manifest, approval, rollback) + Lab demo"
+  },
   {
    "id": "2aa2ca1",
    "at": "2026-12-14T22:56:43+03:00",
@@ -197,11 +202,6 @@
    "id": "7e8697f",
    "at": "2026-12-14T15:40:42+03:00",
    "subject": "ios: clips pager target layout"
-  },
-  {
-   "id": "3c1fa4c",
-   "at": "2026-12-14T15:40:06+03:00",
-   "subject": "native: media3 opt-in for clip pager"
   }
  ],
  "builds": [
