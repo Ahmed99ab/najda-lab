@@ -1,8 +1,13 @@
 {
- "head": "8596e0e",
+ "head": "c8f56ea",
  "designHead": "7bb6c27",
- "generatedAt": "2026-12-14T20:36:00.943Z",
+ "generatedAt": "2026-12-14T20:38:32.847Z",
  "versions": [
+  {
+   "id": "c8f56ea",
+   "at": "2026-12-14T23:36:33+03:00",
+   "subject": "lab: preview — link colour in Dawn"
+  },
   {
    "id": "8596e0e",
    "at": "2026-12-14T23:34:15+03:00",
@@ -197,11 +202,6 @@
    "id": "874db67",
    "at": "2026-12-14T16:27:33+03:00",
    "subject": "lab: preview v2 'Najda Beacon' design proposal (night-first identity, dispatch home, live case, hold-to-alert create, story deck, impact rings); fidelity gate suspended pending approval"
-  },
-  {
-   "id": "7bb6c27",
-   "at": "2026-12-14T16:16:55+03:00",
-   "subject": "fidelity: clips and profile fixtures, per-component regions, outdated-vs-current labelling, deviations for profile list and clip data gap"
   }
  ],
  "builds": [
