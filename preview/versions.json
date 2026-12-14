@@ -1,8 +1,13 @@
 {
- "head": "1b953a8",
+ "head": "3fe80c8",
  "designHead": "7bb6c27",
- "generatedAt": "2026-12-14T23:33:58.654Z",
+ "generatedAt": "2026-12-14T23:34:52.598Z",
  "versions": [
+  {
+   "id": "3fe80c8",
+   "at": "2026-12-15T02:34:07+03:00",
+   "subject": "preview: sync build"
+  },
   {
    "id": "1b953a8",
    "at": "2026-12-15T02:32:15+03:00",
@@ -197,11 +202,6 @@
    "id": "7aac589",
    "at": "2026-12-14T18:40:49+03:00",
    "subject": "lab: preview — no duplicate original link, taller share list"
-  },
-  {
-   "id": "c8b5f1c",
-   "at": "2026-12-14T18:39:37+03:00",
-   "subject": "lab: preview — one primary action per card, icon row for secondary actions"
   }
  ],
  "builds": [
