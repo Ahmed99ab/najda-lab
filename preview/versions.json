@@ -1,8 +1,13 @@
 {
- "head": "0e6a65d",
+ "head": "94cb514",
  "designHead": "7bb6c27",
- "generatedAt": "2026-12-14T15:23:58.398Z",
+ "generatedAt": "2026-12-14T15:25:23.809Z",
  "versions": [
+  {
+   "id": "94cb514",
+   "at": "2026-12-14T18:25:16+03:00",
+   "subject": "lab: preview — always-labelled tabs, tidier card actions, readable Telegram card headlines"
+  },
   {
    "id": "0e6a65d",
    "at": "2026-12-14T18:23:46+03:00",
@@ -197,11 +202,6 @@
    "id": "cd88342",
    "at": "2026-12-14T02:55:55+03:00",
    "subject": "docs: native official-SDK-first strategy (audit + decision matrix); map/auth catalog and config"
-  },
-  {
-   "id": "2c53b44",
-   "at": "2026-12-14T02:45:57+03:00",
-   "subject": "lab: native evidence page (iOS simulator screenshots en/ar, package verification, i18n/regional tests); iPad type selection fix"
   }
  ],
  "builds": [
