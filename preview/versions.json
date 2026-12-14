@@ -1,8 +1,13 @@
 {
- "head": "3618e03",
+ "head": "61f55e5",
  "designHead": "7bb6c27",
- "generatedAt": "2026-12-14T13:50:09.051Z",
+ "generatedAt": "2026-12-14T13:56:56.080Z",
  "versions": [
+  {
+   "id": "61f55e5",
+   "at": "2026-12-14T16:56:52+03:00",
+   "subject": "lab: preview — sanitized server-side staging snapshot, clip id fix, escaped external content, gestures, Stories/Clips/Telegram promoted on Home"
+  },
   {
    "id": "3618e03",
    "at": "2026-12-14T16:50:03+03:00",
@@ -197,11 +202,6 @@
    "id": "92f9983",
    "at": "2026-12-14T02:25:27+03:00",
    "subject": "native ios acceptance: pick a modern iPhone type, add iPad adaptive screenshots"
-  },
-  {
-   "id": "b84dd9a",
-   "at": "2026-12-14T02:21:01+03:00",
-   "subject": "native ios acceptance: create a fresh simulator (pre-made ones fail data migration)"
   }
  ],
  "builds": [
