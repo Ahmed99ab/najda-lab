@@ -1,8 +1,13 @@
 {
- "head": "9c2ca1c",
+ "head": "f929df7",
  "designHead": "7bb6c27",
- "generatedAt": "2026-12-14T19:52:58.463Z",
+ "generatedAt": "2026-12-14T19:54:02.413Z",
  "versions": [
+  {
+   "id": "f929df7",
+   "at": "2026-12-14T22:53:55+03:00",
+   "subject": "lab: preview — Network labels follow language"
+  },
   {
    "id": "9c2ca1c",
    "at": "2026-12-14T22:52:35+03:00",
@@ -197,11 +202,6 @@
    "id": "5982cf0",
    "at": "2026-12-14T15:35:57+03:00",
    "subject": "native: design system v2 (tokens.json -> SwiftUI/Compose), iOS shell/home/tracker/deck/clips pager, docs"
-  },
-  {
-   "id": "b12e9f8",
-   "at": "2026-12-14T15:11:50+03:00",
-   "subject": "native: lost-and-found publishing (shared /lost/native contract), Media3/AVPlayer playback of Najda clips, clip capture+compression+upload, server-side MP4 location stripping, tests"
   }
  ],
  "builds": [
