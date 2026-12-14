@@ -1,8 +1,13 @@
 {
- "head": "b0986fd",
+ "head": "1e4f3c5",
  "designHead": "7bb6c27",
- "generatedAt": "2026-12-14T20:04:24.209Z",
+ "generatedAt": "2026-12-14T20:14:43.300Z",
  "versions": [
+  {
+   "id": "1e4f3c5",
+   "at": "2026-12-14T23:13:52+03:00",
+   "subject": "lab: preview — matching v2, persistent radar, editorial Live, official brand glyphs, SOS in header, OSM clinics"
+  },
   {
    "id": "b0986fd",
    "at": "2026-12-14T23:04:09+03:00",
@@ -197,11 +202,6 @@
    "id": "76a9a87",
    "at": "2026-12-14T15:44:35+03:00",
    "subject": "android: disambiguate media3 Composition from Compose runtime Composition"
-  },
-  {
-   "id": "7e8697f",
-   "at": "2026-12-14T15:40:42+03:00",
-   "subject": "ios: clips pager target layout"
   }
  ],
  "builds": [
