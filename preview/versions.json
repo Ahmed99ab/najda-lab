@@ -1,8 +1,13 @@
 {
- "head": "5f65d77",
+ "head": "0e6a65d",
  "designHead": "7bb6c27",
- "generatedAt": "2026-12-14T14:00:14.148Z",
+ "generatedAt": "2026-12-14T15:23:51.710Z",
  "versions": [
+  {
+   "id": "0e6a65d",
+   "at": "2026-12-14T18:23:46+03:00",
+   "subject": "lab: preview product excellence — Discover home, labelled nav, guest emergency, honest live case, adoption hub, communities, My Radar, services, multilingual search, sharing"
+  },
   {
    "id": "5f65d77",
    "at": "2026-12-14T17:00:02+03:00",
@@ -197,11 +202,6 @@
    "id": "2c53b44",
    "at": "2026-12-14T02:45:57+03:00",
    "subject": "lab: native evidence page (iOS simulator screenshots en/ar, package verification, i18n/regional tests); iPad type selection fix"
-  },
-  {
-   "id": "a0d335a",
-   "at": "2026-12-14T02:38:39+03:00",
-   "subject": "native: region feature 'map', Lab native evidence page generator"
   }
  ],
  "builds": [
