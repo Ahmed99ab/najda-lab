@@ -1,8 +1,13 @@
 {
- "head": "1236455",
+ "head": "71aa95e",
  "designHead": "7bb6c27",
- "generatedAt": "2026-12-14T20:27:19.138Z",
+ "generatedAt": "2026-12-14T20:28:11.538Z",
  "versions": [
+  {
+   "id": "71aa95e",
+   "at": "2026-12-14T23:28:02+03:00",
+   "subject": "lab: preview — remaining 44px touch targets"
+  },
   {
    "id": "1236455",
    "at": "2026-12-14T23:26:22+03:00",
@@ -197,11 +202,6 @@
    "id": "d148d5b",
    "at": "2026-12-14T16:01:15+03:00",
    "subject": "lab: preview parity check tied to native code/catalogs; pre-push auto-publish hook (installer, not yet installed)"
-  },
-  {
-   "id": "4e7c817",
-   "at": "2026-12-14T15:54:44+03:00",
-   "subject": "lab: Najda Live Preview (interactive iOS/Android simulation, native evidence, before/after, version history, freshness) + auto-publish after builds"
   }
  ],
  "builds": [
