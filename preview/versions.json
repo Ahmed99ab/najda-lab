@@ -1,8 +1,13 @@
 {
- "head": "42dc710",
+ "head": "5f65d77",
  "designHead": "7bb6c27",
- "generatedAt": "2026-12-14T13:59:07.095Z",
+ "generatedAt": "2026-12-14T14:00:08.389Z",
  "versions": [
+  {
+   "id": "5f65d77",
+   "at": "2026-12-14T17:00:02+03:00",
+   "subject": "lab: preview — keep Stories header on one line"
+  },
   {
    "id": "42dc710",
    "at": "2026-12-14T16:58:43+03:00",
@@ -197,11 +202,6 @@
    "id": "a0d335a",
    "at": "2026-12-14T02:38:39+03:00",
    "subject": "native: region feature 'map', Lab native evidence page generator"
-  },
-  {
-   "id": "ad0a8b8",
-   "at": "2026-12-14T02:37:51+03:00",
-   "subject": "native ios acceptance: longer wait for network screens, iPad type selection, version keys"
   }
  ],
  "builds": [
