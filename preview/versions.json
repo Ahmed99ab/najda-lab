@@ -1,8 +1,13 @@
 {
- "head": "1e4f3c5",
+ "head": "9e55afe",
  "designHead": "7bb6c27",
- "generatedAt": "2026-12-14T20:15:30.173Z",
+ "generatedAt": "2026-12-14T20:21:52.989Z",
  "versions": [
+  {
+   "id": "9e55afe",
+   "at": "2026-12-14T23:21:41+03:00",
+   "subject": "lab: preview — fix build write, matching syntax"
+  },
   {
    "id": "1e4f3c5",
    "at": "2026-12-14T23:13:52+03:00",
@@ -197,11 +202,6 @@
    "id": "943c27a",
    "at": "2026-12-14T15:48:36+03:00",
    "subject": "design: install audited design skills as dev tools (pinned), mechanical design-audit gate in preflight, a11y/perf fixes (Dynamic Type, graphicsLayer, press styles, adaptive widths)"
-  },
-  {
-   "id": "76a9a87",
-   "at": "2026-12-14T15:44:35+03:00",
-   "subject": "android: disambiguate media3 Composition from Compose runtime Composition"
   }
  ],
  "builds": [
