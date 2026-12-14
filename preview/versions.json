@@ -1,8 +1,13 @@
 {
- "head": "791f3f2",
+ "head": "2e090a4",
  "designHead": "7bb6c27",
- "generatedAt": "2026-12-14T23:13:41.209Z",
+ "generatedAt": "2026-12-14T23:14:37.588Z",
  "versions": [
+  {
+   "id": "2e090a4",
+   "at": "2026-12-15T02:14:15+03:00",
+   "subject": "lab: resolved cases leave the adoption deck and read as resolved"
+  },
   {
    "id": "791f3f2",
    "at": "2026-12-15T02:11:46+03:00",
@@ -197,11 +202,6 @@
    "id": "1b89faf",
    "at": "2026-12-14T18:31:18+03:00",
    "subject": "lab: preview — clinics screen uses the staging directory result"
-  },
-  {
-   "id": "62d1713",
-   "at": "2026-12-14T18:29:53+03:00",
-   "subject": "lab: preview — honest share fallback, no client-side merging of different posts, staging clinic directory integration, implementation plan"
   }
  ],
  "builds": [
