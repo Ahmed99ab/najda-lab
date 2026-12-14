@@ -1,8 +1,13 @@
 {
- "head": "317b6f0",
+ "head": "a0b7198",
  "designHead": "7bb6c27",
- "generatedAt": "2026-12-14T17:31:18.146Z",
+ "generatedAt": "2026-12-14T17:32:16.045Z",
  "versions": [
+  {
+   "id": "a0b7198",
+   "at": "2026-12-14T20:32:08+03:00",
+   "subject": "lab: preview — keep chip rows on one line"
+  },
   {
    "id": "317b6f0",
    "at": "2026-12-14T20:31:03+03:00",
@@ -197,11 +202,6 @@
    "id": "59d0514",
    "at": "2026-12-14T04:28:20+03:00",
    "subject": "native: simulator session fallback (CI keychain), fit-to-pins initial map camera"
-  },
-  {
-   "id": "ce44b11",
-   "at": "2026-12-14T04:15:36+03:00",
-   "subject": "native: server-driven config (signed /v1/native-config, kill switches, rollout, region overrides, rollback), Android+iOS clients, docs, tests"
   }
  ],
  "builds": [
