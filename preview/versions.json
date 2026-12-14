@@ -1,8 +1,13 @@
 {
- "head": "71aa95e",
+ "head": "56b7e53",
  "designHead": "7bb6c27",
- "generatedAt": "2026-12-14T20:28:21.858Z",
+ "generatedAt": "2026-12-14T20:29:29.217Z",
  "versions": [
+  {
+   "id": "56b7e53",
+   "at": "2026-12-14T23:29:21+03:00",
+   "subject": "lab: preview — desktop layout (rail navigation, centred column)"
+  },
   {
    "id": "71aa95e",
    "at": "2026-12-14T23:28:02+03:00",
@@ -197,11 +202,6 @@
    "id": "b927656",
    "at": "2026-12-14T16:11:52+03:00",
    "subject": "native: reproduce approved preview geometry (shared layout tokens, tab bar, detents, create list, tiles, adopt card); fixture mode + visual-fidelity gate (capture, SSIM comparator, deviations register); honest preview labels"
-  },
-  {
-   "id": "d148d5b",
-   "at": "2026-12-14T16:01:15+03:00",
-   "subject": "lab: preview parity check tied to native code/catalogs; pre-push auto-publish hook (installer, not yet installed)"
   }
  ],
  "builds": [
