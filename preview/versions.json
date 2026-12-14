@@ -1,8 +1,13 @@
 {
- "head": "6f2466e",
+ "head": "f5fee4e",
  "designHead": "7bb6c27",
- "generatedAt": "2026-12-14T22:20:39.676Z",
+ "generatedAt": "2026-12-14T23:01:24.370Z",
  "versions": [
+  {
+   "id": "f5fee4e",
+   "at": "2026-12-15T02:00:30+03:00",
+   "subject": "lab: acceptance gaps (24 cases, 10 clinics, 12 products, 8 stories, 10 vertical clips, Arabic time, personas, seed guards at boundaries, Instant Update hardening)"
+  },
   {
    "id": "6f2466e",
    "at": "2026-12-15T01:19:01+03:00",
@@ -197,11 +202,6 @@
    "id": "0e6a65d",
    "at": "2026-12-14T18:23:46+03:00",
    "subject": "lab: preview product excellence — Discover home, labelled nav, guest emergency, honest live case, adoption hub, communities, My Radar, services, multilingual search, sharing"
-  },
-  {
-   "id": "5f65d77",
-   "at": "2026-12-14T17:00:02+03:00",
-   "subject": "lab: preview — keep Stories header on one line"
   }
  ],
  "builds": [
