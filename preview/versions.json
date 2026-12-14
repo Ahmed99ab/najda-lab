@@ -1,8 +1,13 @@
 {
- "head": "62d1713",
+ "head": "1b89faf",
  "designHead": "7bb6c27",
- "generatedAt": "2026-12-14T15:30:09.465Z",
+ "generatedAt": "2026-12-14T15:31:27.668Z",
  "versions": [
+  {
+   "id": "1b89faf",
+   "at": "2026-12-14T18:31:18+03:00",
+   "subject": "lab: preview — clinics screen uses the staging directory result"
+  },
   {
    "id": "62d1713",
    "at": "2026-12-14T18:29:53+03:00",
@@ -197,11 +202,6 @@
    "id": "68ba479",
    "at": "2026-12-14T03:12:51+03:00",
    "subject": "native android: MapLibre 11.8.1 (13.x needs Kotlin 2.2)"
-  },
-  {
-   "id": "96eb46a",
-   "at": "2026-12-14T03:09:43+03:00",
-   "subject": "native: MapLibre provider (osmdroid retired), server-side map privacy + recent-login delete, ML Kit/NaturalLanguage, Crashlytics/App Check gated on config, owner checklist"
   }
  ],
  "builds": [
