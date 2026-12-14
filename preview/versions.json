@@ -1,8 +1,13 @@
 {
- "head": "28dc86e",
+ "head": "91f0fe1",
  "designHead": "7bb6c27",
- "generatedAt": "2026-12-14T17:34:58.466Z",
+ "generatedAt": "2026-12-14T17:35:36.237Z",
  "versions": [
+  {
+   "id": "91f0fe1",
+   "at": "2026-12-14T20:35:28+03:00",
+   "subject": "lab: preview — language-safe theme and service labels"
+  },
   {
    "id": "28dc86e",
    "at": "2026-12-14T20:34:42+03:00",
@@ -197,11 +202,6 @@
    "id": "d8585e1",
    "at": "2026-12-14T14:57:05+03:00",
    "subject": "native: adoption publishing + photo capture/pick (EXIF-free), report photos; rules: adoption contentLang any tag; E2E adoption contract"
-  },
-  {
-   "id": "15529a3",
-   "at": "2026-12-14T14:41:32+03:00",
-   "subject": "native: community, reputation, shop, clinics, consent+growth events, privacy split (rules candidate + tests, capability-gated dual-write), perf tweaks, dependency audit, matrix reconciled"
   }
  ],
  "builds": [
