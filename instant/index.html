@@ -108,7 +108,7 @@ $("#run").onclick=async()=>{const rows=[],ck=(n,ok)=>rows.push([n,!!ok]);const V
  ck("The stage key alone can NEVER go live (no token / token from a non-owner key)",!(await approve(V.ctx(),{id:s1.id,token:null})).ok&&!(await approve(V.ctx(),{id:s1.id,token:await makeApproval("approve",s1.id,s1.manifestSha,"owner-1",(await genKey()).priv)})).ok);
  const tok=await V.approval("approve",s1.id,s1.manifestSha);ck("Owner-signed approval goes live; manifest records the approver",(await approve(V.ctx(),{id:s1.id,token:tok})).ok&&P((await loadState(V.store)).live.payload).approvedBy==="owner-1");
  ck("The same approval cannot be used twice",!(await approve(V.ctx(),{id:s1.id,token:tok})).ok);
- await A.c.refresh();await B.c.refresh();ck("v1 live on both builds: signature chain, hashes and content verified",A.c.rev()>0&&B.c.rev()>0&&A.c.screen("home").source==="remote");
+ [A,B].forEach(p=>p.adv(40*60e3));await A.c.refresh();await B.c.refresh();ck("v1 live on both builds: signature chain, hashes and content verified",A.c.rev()>0&&B.c.rev()>0&&A.c.screen("home").source==="remote");
  const s2=await V.stage(FX.REL_V2,"v2");await S.c.refresh();ck("Staging phone previews v2 while live phones still show v1",S.c.screen("home").tree.k.length===5&&A.c.tokens("home").radius===18);
  ck("Approval is bound to reviewed content: a token for older content is refused",!(await approve(V.ctx(),{id:s2.id,token:await V.approval("approve",s2.id,s1.manifestSha)})).ok);
  ck("Approval expires and has a bounded lifetime",!(await approve(V.ctx(),{id:s2.id,token:await V.approval("approve",s2.id,s2.manifestSha,{ttl:-1})})).ok&&!(await approve(V.ctx(),{id:s2.id,token:await V.approval("approve",s2.id,s2.manifestSha,{ttl:36e5})})).ok);
