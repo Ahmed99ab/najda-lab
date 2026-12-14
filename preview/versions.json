@@ -1,8 +1,13 @@
 {
- "head": "b74d701",
+ "head": "62d1713",
  "designHead": "7bb6c27",
- "generatedAt": "2026-12-14T15:26:47.846Z",
+ "generatedAt": "2026-12-14T15:30:01.045Z",
  "versions": [
+  {
+   "id": "62d1713",
+   "at": "2026-12-14T18:29:53+03:00",
+   "subject": "lab: preview — honest share fallback, no client-side merging of different posts, staging clinic directory integration, implementation plan"
+  },
   {
    "id": "b74d701",
    "at": "2026-12-14T18:26:33+03:00",
@@ -197,11 +202,6 @@
    "id": "96eb46a",
    "at": "2026-12-14T03:09:43+03:00",
    "subject": "native: MapLibre provider (osmdroid retired), server-side map privacy + recent-login delete, ML Kit/NaturalLanguage, Crashlytics/App Check gated on config, owner checklist"
-  },
-  {
-   "id": "4b68c66",
-   "at": "2026-12-14T03:02:07+03:00",
-   "subject": "native: map (provider abstraction, MapKit/osmdroid, Google Maps behind key), GPS, clustering, privacy, Firebase REST auth, account, manual country"
   }
  ],
  "builds": [
