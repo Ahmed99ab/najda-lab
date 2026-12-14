@@ -1,8 +1,13 @@
 {
- "head": "2e090a4",
+ "head": "abdb87f",
  "designHead": "7bb6c27",
- "generatedAt": "2026-12-14T23:15:27.658Z",
+ "generatedAt": "2026-12-14T23:16:59.989Z",
  "versions": [
+  {
+   "id": "abdb87f",
+   "at": "2026-12-15T02:16:10+03:00",
+   "subject": "lab: story viewer text and action clear of reply bar"
+  },
   {
    "id": "2e090a4",
    "at": "2026-12-15T02:14:15+03:00",
@@ -197,11 +202,6 @@
    "id": "e28012b",
    "at": "2026-12-14T18:36:49+03:00",
    "subject": "lab: preview — website feature parity (share to Telegram/WhatsApp/X/TikTok/native/story card/copy, card actions, saved, communities, archive, studio, import, poster, profile hub, stories and clips actions)"
-  },
-  {
-   "id": "1b89faf",
-   "at": "2026-12-14T18:31:18+03:00",
-   "subject": "lab: preview — clinics screen uses the staging directory result"
   }
  ],
  "builds": [
