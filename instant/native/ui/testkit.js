@@ -5,7 +5,7 @@ import * as FX from "./fixtures.js";
 export const mkKV = () => { const m = new Map(); return { get: async k => m.get(k) ?? null, put: async (k, v) => { m.set(k, v); }, m }; };
 export async function makeWorld({ jitter, now = () => Date.now() } = {}) {
   const r1 = await genKey(), r2 = await genKey(), op1 = await genKey(), ap = await genKey(), roots = [{ kid: "root-1", pub: r1.pub }, { kid: "root-2", pub: r2.pub }], rootPriv = { "root-1": r1.priv, "root-2": r2.priv };
-  const keyset = (seq, keys, { revoked = [], revokedRoots = [], signer = "root-1", issuedAt = now() } = {}) => signEnv(DOMAIN.keyset, canon({ kind: "najda.keyset", v: 1, seq, issuedAt, keys, revoked, revokedRoots }), signer, rootPriv[signer]);
+  const keyset = (seq, keys, { revoked = [], revokedRoots = [], signer = "root-1", issuedAt = now(), epoch = 1 } = {}) => signEnv(DOMAIN.keyset, canon({ kind: "najda.keyset", v: 1, seq, epoch, issuedAt, keys, revoked, revokedRoots }), signer, rootPriv[signer]);
   const keyEntry = (kid, k, notBefore = 0, notAfter = null) => ({ kid, pub: k.pub, notBefore, notAfter });
   const ks1 = await keyset(1, [keyEntry("op-1", op1)]);
   const w = { roots, rootPriv, keys: { op1 }, keyset, keyEntry, ks1, approver: { kid: "owner-1", ...ap }, kv: mkKV(), store: memStore(jitter), now, kid: "op-1", priv: op1.priv };

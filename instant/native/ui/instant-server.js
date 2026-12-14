@@ -15,13 +15,14 @@ export const loadState = async store => (await store.read()).state;
 export const getPart = async (kv, sha) => /^[0-9a-f]{64}$/.test(sha) ? await kv.get("nr:part:" + sha) : null;   // raw text, served byte-for-byte
 /** what clients fetch: the signed manifest + the signed keyset in one conditional request */
 export async function getBundle(ctx, channel = "live") { const s = await loadState(ctx.store), m = channel === "staging" ? s.staging : s.live; if (!m || !s.keyset) return null; return { manifest: m, keyset: s.keyset, etag: (await sha256(m.payload + s.keyset.payload)).slice(0, 32) }; }
+const epochOf = s => (s.keyset && P(s.keyset).epoch) || 1;
 const trustErr = (ctx, s) => { if (!s.keyset) return "no keyset published: publish a root-signed keyset first"; const ks = P(s.keyset), k = ks.keys.find(x => x.kid === ctx.kid); if ((ks.revoked || []).includes(ctx.kid)) return `signing key ${ctx.kid} is revoked`; if (!k) return `signing key ${ctx.kid} is not in the keyset`; return null; };
 export async function stage(ctx, { parts, notes = "", minCap = 1 }, now = Date.now()) {
   const v = validateParts(parts); if (!v.ok) return { ok: false, errors: v.errors }; const compat = compatReport(v.parts.screens); if (compat.some(r => !r.ok)) return { ok: false, errors: ["compatibility: a screen renders nothing on an older client; add a fallback (fb)"] };
   const comp = complianceReport(v.parts); if (comp.some(c => !c.ok)) return { ok: false, errors: comp.filter(c => !c.ok).map(c => "compliance: " + c.id) };
   const raw = {}, sha = {}; for (const k of PARTS) { raw[k] = canon(v.parts[k]); sha[k] = await sha256(raw[k]); await ctx.kv.put("nr:part:" + sha[k], raw[k]); }
   return mutate(ctx.store, async s => { const te = trustErr(ctx, s); if (te) return { commit: false, result: { ok: false, errors: [te] } }; const rev = ++s.counter;
-    const payload = manifestPayload({ rev, prev: s.live ? P(s.live).rev : 0, channel: "staging", parts: sha, notes, minCap, now, kid: ctx.kid }); s.staging = await signEnv(DOMAIN.manifest, payload, ctx.kid, ctx.priv);
+    const payload = manifestPayload({ rev, prev: s.live ? P(s.live).rev : 0, channel: "staging", parts: sha, notes, minCap, now, kid: ctx.kid, epoch: epochOf(s) }); s.staging = await signEnv(DOMAIN.manifest, payload, ctx.kid, ctx.priv);
     s.releases.forEach(x => { if (x.state === "staged") x.state = "superseded"; }); s.releases.unshift({ id: "rel" + rev, rev, state: "staged", notes, createdAt: now, parts: sha, minCap, compliance: comp.map(c => [c.id, c.ok]) }); s.releases = s.releases.slice(0, 50);
     log(s, "stage", ctx.actor || "stage-key", { id: "rel" + rev, rev }, now); return { commit: true, result: { ok: true, id: "rel" + rev, rev, compat, compliance: comp, manifestSha: await sha256(payload), fingerprint: await registryFingerprint() } }; });
 }
@@ -33,7 +34,7 @@ export async function approve(ctx, { id, token }, now = Date.now()) {
     const va = await verifyApproval(token, ctx.approvers, { action: "approve", target: id, manifestSha: await sha256(s.staging.payload), now, usedNonces: s.nonces.map(n => n.n) }); if (!va.ok) return deny(s, "approve", va.why, ctx, now);
     const parts = {}; for (const k of PARTS) { const t = await getPart(ctx.kv, r.parts[k]); if (t == null || (await sha256(t)) !== r.parts[k]) return deny(s, "approve", "stored parts missing or altered", ctx, now); parts[k] = JSON.parse(t); }
     const v = validateParts(parts); if (!v.ok) return deny(s, "approve", v.errors[0], ctx, now); const rev = ++s.counter;
-    const payload = manifestPayload({ rev, prev: s.live ? P(s.live).rev : 0, channel: "live", parts: r.parts, notes: r.notes, minCap: r.minCap, approvedBy: va.kid, approval: { kid: va.kid, nonce: va.approval.nonce }, now, kid: ctx.kid });
+    const payload = manifestPayload({ rev, prev: s.live ? P(s.live).rev : 0, channel: "live", parts: r.parts, notes: r.notes, minCap: r.minCap, approvedBy: va.kid, approval: { kid: va.kid, nonce: va.approval.nonce }, now, kid: ctx.kid, epoch: epochOf(s) });
     if (s.live) s.history.unshift(s.live); s.history = s.history.slice(0, 10); s.live = await signEnv(DOMAIN.manifest, payload, ctx.kid, ctx.priv); s.nonces.unshift({ n: va.approval.nonce, exp: va.approval.exp }); s.nonces = s.nonces.filter(n => n.exp > now - 36e5).slice(0, 200);
     s.releases.forEach(x => { if (x.state === "live") x.state = "superseded"; }); r.state = "live"; r.liveRev = rev; log(s, "approve", va.kid, { id, rev }, now); return { commit: true, result: { ok: true, liveRev: rev, approvedBy: va.kid } }; });
 }
@@ -41,13 +42,13 @@ export async function approve(ctx, { id, token }, now = Date.now()) {
 export async function rollback(ctx, { token }, now = Date.now()) {
   return mutate(ctx.store, async s => { if (!s.live || !s.history.length) return { commit: false, result: { ok: false, errors: ["nothing to roll back to"] } }; const te = trustErr(ctx, s); if (te) return { commit: false, result: { ok: false, errors: [te] } };
     const cur = P(s.live), va = await verifyApproval(token, ctx.approvers, { action: "rollback", target: cur.rev, now, usedNonces: s.nonces.map(n => n.n) }); if (!va.ok) return deny(s, "rollback", va.why, ctx, now);
-    const old = P(s.history[0]), rev = ++s.counter, payload = manifestPayload({ rev, prev: cur.rev, channel: "live", parts: old.parts, notes: "Rollback to rev " + old.rev, minCap: old.minCap, approvedBy: va.kid, approval: { kid: va.kid, nonce: va.approval.nonce }, rollbackOf: old.rev, now, kid: ctx.kid, refreshMin: 5 });
+    const old = P(s.history[0]), rev = ++s.counter, payload = manifestPayload({ rev, prev: cur.rev, channel: "live", parts: old.parts, notes: "Rollback to rev " + old.rev, minCap: old.minCap, approvedBy: va.kid, approval: { kid: va.kid, nonce: va.approval.nonce }, rollbackOf: old.rev, now, kid: ctx.kid, refreshMin: 5, epoch: epochOf(s) });
     s.history.shift(); s.live = await signEnv(DOMAIN.manifest, payload, ctx.kid, ctx.priv); s.nonces.unshift({ n: va.approval.nonce, exp: va.approval.exp }); s.nonces = s.nonces.slice(0, 200);
     s.releases.forEach(x => { if (x.state === "live") x.state = "rolled-back"; if (x.liveRev === old.rev) x.state = "live"; }); log(s, "rollback", va.kid, { rev, restoredFrom: old.rev, replaced: cur.rev }, now); return { commit: true, result: { ok: true, liveRev: rev, restoredFrom: old.rev, replaced: cur.rev } }; });
 }
 /** Keyset publication: must verify against the compiled-in roots and have a higher seq. This is how keys are rotated, revoked and recovered without an app release. */
 export async function publishKeyset(ctx, env, now = Date.now()) {
-  return mutate(ctx.store, async s => { const cur = s.keyset ? P(s.keyset) : null, v = await verifyKeyset(env, { roots: ctx.roots, floorSeq: cur ? cur.seq + 1 : 0, revokedRoots: cur ? cur.revokedRoots || [] : [] }); if (!v.ok) return { commit: false, result: { ok: false, errors: [v.why] } };
+  return mutate(ctx.store, async s => { const cur = s.keyset ? P(s.keyset) : null, v = await verifyKeyset(env, { roots: ctx.roots, floorSeq: cur ? cur.seq + 1 : 0, revokedRoots: cur ? cur.revokedRoots || [] : [] }); if (!v.ok) return { commit: false, result: { ok: false, errors: [v.why] } }; if (cur && (v.keyset.epoch || 1) < (cur.epoch || 1)) return { commit: false, result: { ok: false, errors: ["keyset epoch cannot go backwards"] } };
     s.keyset = env; log(s, "keyset", v.root, { seq: v.keyset.seq, active: v.keyset.keys.map(k => k.kid), revoked: v.keyset.revoked || [] }, now); return { commit: true, result: { ok: true, seq: v.keyset.seq } }; });
 }
 const ctEq = async (a, b) => { const x = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(a)))), y = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(b)))); let d = 0; for (let i = 0; i < 32; i++) d |= x[i] ^ y[i]; return d === 0; };

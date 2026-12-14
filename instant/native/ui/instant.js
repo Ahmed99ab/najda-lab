@@ -94,11 +94,11 @@ const no = why => ({ ok: false, why });
 
 // ---------- trust chain: compiled-in ROOT keys -> keyset (signed by a root) -> operational signing keys -> manifests ----------
 // Roots live OFFLINE with the owner (never on the Worker, never in CI). The Worker holds only an operational key. Rotation, revocation and recovery are keyset changes, not app releases.
-/** keyset payload: { kind:"najda.keyset", v:1, seq, issuedAt, keys:[{kid,pub,notBefore,notAfter|null}], revoked:[kid], revokedRoots:[rootKid] }. seq only ever increases. */
+/** keyset payload: { kind:"najda.keyset", v:1, seq, epoch, issuedAt, keys:[{kid,pub,notBefore,notAfter|null}], revoked:[kid], revokedRoots:[rootKid] }. seq only ever increases. epoch (default 1) is raised only after a key compromise: releases of an older epoch are void and the revision floor restarts, so a leaked key cannot poison the floor with a huge revision. */
 export async function verifyKeyset(env, { roots, floorSeq = 0, revokedRoots = [] }) {
   const root = (roots || []).find(r => r.kid === (env && env.kid)); if (!root) return no("keyset signed by an unknown root"); if (revokedRoots.includes(root.kid)) return no("keyset signed by a revoked root");
   if (!(await verifyEnv(DOMAIN.keyset, env, root.pub))) return no("bad keyset signature"); const k = J(env.payload);
-  if (!k || k.kind !== "najda.keyset" || k.v !== 1 || !Number.isInteger(k.seq) || !Array.isArray(k.keys) || k.keys.some(x => !x || typeof x.kid !== "string" || typeof x.pub !== "string" || !Number.isFinite(x.notBefore))) return no("bad keyset format");
+  if (!k || k.kind !== "najda.keyset" || k.v !== 1 || !Number.isInteger(k.seq) || !Array.isArray(k.keys) || (k.epoch != null && !(Number.isInteger(k.epoch) && k.epoch >= 1)) || k.keys.some(x => !x || typeof x.kid !== "string" || typeof x.pub !== "string" || !Number.isFinite(x.notBefore))) return no("bad keyset format");
   if ((k.revokedRoots || []).includes(root.kid)) return no("a keyset cannot be signed by a root it revokes"); if (k.seq < floorSeq) return no(`keyset seq ${k.seq} is older than ${floorSeq} (rollback)`);
   return { ok: true, keyset: k, root: root.kid };
 }
@@ -107,7 +107,7 @@ export async function verifyManifest(env, keyset, { channel = "live", cap = UI_S
   if (!(await verifyEnv(DOMAIN.manifest, env, key.pub))) return no("bad signature (tamper or wrong key)"); const m = J(env.payload);
   if (!m || m.kind !== "najda.manifest" || m.v !== 1) return no("unknown manifest format"); if (m.kid !== key.kid) return no("manifest kid does not match its signer");
   if (m.issuedAt < key.notBefore || (key.notAfter != null && m.issuedAt > key.notAfter)) return no("signing key was not valid when this was issued");
-  if (m.channel !== channel) return no(`channel ${m.channel} is not ${channel}`); if (m.minCap > cap) return { ok: false, soft: true, why: "release needs a newer app build" };
+  if ((m.epoch || 1) !== (keyset.epoch || 1)) return no(`release belongs to trust epoch ${m.epoch || 1}, current is ${keyset.epoch || 1}`); if (m.channel !== channel) return no(`channel ${m.channel} is not ${channel}`); if (m.minCap > cap) return { ok: false, soft: true, why: "release needs a newer app build" };
   if (m.rev < floorRev) return no(`rev ${m.rev} is older than installed ${floorRev} (replay)`); return { ok: true, manifest: m, key: key.kid };
 }
 export const verifyPart = async (raw, sha) => typeof raw === "string" && /^[0-9a-f]{64}$/.test(sha) && (await sha256(raw)) === sha;
@@ -156,8 +156,8 @@ export function complianceReport(parts) {
   chk("tokens-accessible", sanitizeTokens(parts.tokens).ok, "WCAG AA contrast on every role pair, bounded radius/spacing/scale");
   return r;
 }
-export function manifestPayload({ rev, prev = 0, channel, parts, notes = "", minCap = 1, approvedBy = null, approval = null, rollbackOf = null, now = Date.now(), kid, refreshMin = REFRESH.defaultMin }) {
-  return canon({ kind: "najda.manifest", v: 1, kid, rev, prev, channel, issuedAt: now, minCap, refreshMin: Math.min(REFRESH.maxMin, Math.max(REFRESH.minMin, refreshMin)), notes: String(notes).slice(0, 160), approvedBy, approval, rollbackOf, parts });
+export function manifestPayload({ rev, prev = 0, epoch = 1, channel, parts, notes = "", minCap = 1, approvedBy = null, approval = null, rollbackOf = null, now = Date.now(), kid, refreshMin = REFRESH.defaultMin }) {
+  return canon({ kind: "najda.manifest", v: 1, kid, rev, prev, epoch, channel, issuedAt: now, minCap, refreshMin: Math.min(REFRESH.maxMin, Math.max(REFRESH.minMin, refreshMin)), notes: String(notes).slice(0, 160), approvedBy, approval, rollbackOf, parts });
 }
 
 // ---------- update propagation: cheap on battery and data ----------
@@ -180,10 +180,12 @@ export function refreshPolicy({ lastCheckAt = 0, failures = 0, refreshMin } = {}
  */
 export function createClient({ roots, store, fetchBundle, fetchPart, cap = UI_SCHEMA, channel = "live", compiled, now = Date.now, rnd = Math.random }) {
   const log = []; let live = null; const note = (ok, msg, x = {}) => { log.push({ ok, msg, at: now() }); return { ok, msg, ...x }; };
-  const blank = () => ({ keyset: null, release: null, floor: { rev: 0, ksSeq: 0, revokedRoots: [] }, meta: { lastCheckAt: 0, failures: 0, etag: null, refreshMin: REFRESH.defaultMin } });
+  const blank = () => ({ keyset: null, release: null, floor: { rev: 0, ksSeq: 0, epoch: 1, revokedRoots: [] }, meta: { lastCheckAt: 0, failures: 0, etag: null, refreshMin: REFRESH.defaultMin } });
   const rec = () => { const r = store.get() || blank(); r.floor = { ...blank().floor, ...r.floor }; r.meta = { ...blank().meta, ...r.meta }; return r; };
   /** best verified keyset among the one compiled into this build and the cached/fetched one (highest seq wins) */
-  async function bestKeyset(extra, r) { let best = null; for (const env of [compiled && compiled.keyset, r.keyset, extra]) { if (!env) continue; const v = await verifyKeyset(env, { roots, floorSeq: 0, revokedRoots: r.floor.revokedRoots }); if (v.ok && (!best || v.keyset.seq > best.keyset.seq) && v.keyset.seq >= r.floor.ksSeq) best = { ...v, env }; } return best; }
+  async function bestKeyset(extra, r) { let best = null; for (const env of [compiled && compiled.keyset, r.keyset, extra]) { if (!env) continue; const v = await verifyKeyset(env, { roots, floorSeq: 0, revokedRoots: r.floor.revokedRoots }); if (v.ok && (!best || v.keyset.seq > best.keyset.seq) && v.keyset.seq >= r.floor.ksSeq && (v.keyset.epoch || 1) >= r.floor.epoch) best = { ...v, env }; } return best; }
+  /** remember what a verified keyset taught us; a higher epoch restarts the revision floor */
+  const adopt = (r, ks) => { r.keyset = ks.env; r.floor.ksSeq = Math.max(r.floor.ksSeq, ks.keyset.seq); r.floor.revokedRoots = [...new Set([...r.floor.revokedRoots, ...(ks.keyset.revokedRoots || [])])]; if ((ks.keyset.epoch || 1) > r.floor.epoch) { r.floor.epoch = ks.keyset.epoch; r.floor.rev = 0; } };
   async function verifyRelease(ks, release, floorRev) {
     const mv = await verifyManifest(release.manifest, ks, { channel, cap, floorRev }); if (!mv.ok) return mv; const m = mv.manifest, raw = {}, got = {};
     for (const k of PARTS) { raw[k] = release.parts[k]; if (!(await verifyPart(raw[k], m.parts[k]))) return no(`${k} hash mismatch (tampered part)`); got[k] = J(raw[k]); if (got[k] == null) return no(k + " is not valid JSON"); }
@@ -192,8 +194,7 @@ export function createClient({ roots, store, fetchBundle, fetchPart, cap = UI_SC
   /** COLD START: call before first render. Verifies everything in the cache again; anything doubtful is discarded (floor kept, so old revisions stay rejected). */
   async function load() {
     const r = rec(), ks = await bestKeyset(null, r); live = null; if (!ks) return note(false, "no trusted keyset: using compiled defaults");
-    if (ks.env !== r.keyset) r.keyset = ks.env;   // an unverifiable cached keyset is discarded, never trusted
-    r.floor.ksSeq = Math.max(r.floor.ksSeq, ks.keyset.seq); r.floor.revokedRoots = [...new Set([...r.floor.revokedRoots, ...(ks.keyset.revokedRoots || [])])];
+    adopt(r, ks);   // an unverifiable cached keyset is discarded, never trusted
     if (!r.release) { store.set(r); return note(true, "no cached release"); }
     const v = await verifyRelease(ks.keyset, r.release, 0);
     if (!v.ok) { r.release = null; store.set(r); return note(false, "cache REJECTED at startup (" + v.why + "): using compiled defaults"); }
@@ -204,7 +205,7 @@ export function createClient({ roots, store, fetchBundle, fetchPart, cap = UI_SC
     r.meta.lastCheckAt = now(); let b; try { b = await fetchBundle({ etag: r.meta.etag }); } catch { r.meta.failures++; store.set(r); return note(false, "offline or server error: keeping cached release"); }
     if (b && b.status === 304) { r.meta.failures = 0; store.set(r); return note(true, "up to date (304)"); } if (!b || !b.manifest || !b.keyset) { r.meta.failures++; store.set(r); return note(false, "no manifest"); }
     const ks = await bestKeyset(b.keyset, r); if (!ks) { store.set(r); return note(false, "REJECTED: keyset is not signed by a trusted root"); }
-    if (ks.env !== r.keyset) { r.keyset = ks.env; r.floor.ksSeq = Math.max(r.floor.ksSeq, ks.keyset.seq); r.floor.revokedRoots = [...new Set([...r.floor.revokedRoots, ...(ks.keyset.revokedRoots || [])])];
+    if (ks.env !== r.keyset) { adopt(r, ks);
       if (r.release) { const again = await verifyRelease(ks.keyset, r.release, 0); if (!again.ok) { r.release = null; live = null; note(false, "cached release dropped: no longer valid under the new keyset (" + again.why + ")"); } } }
     const mv = await verifyManifest(b.manifest, ks.keyset, { channel, cap, floorRev: r.floor.rev }); if (!mv.ok) { r.meta.failures = mv.soft ? 0 : r.meta.failures + 1; store.set(r); return note(false, (mv.soft ? "kept cache: " : "REJECTED: ") + mv.why); }
     const m = mv.manifest; r.meta.refreshMin = m.refreshMin || REFRESH.defaultMin; if (r.release && JSON.parse(r.release.manifest.payload).rev === m.rev && live) { r.meta.failures = 0; r.meta.etag = b.etag || null; store.set(r); return note(true, "up to date"); }
