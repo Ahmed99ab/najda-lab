@@ -1,8 +1,13 @@
 {
- "head": "61f55e5",
+ "head": "42dc710",
  "designHead": "7bb6c27",
- "generatedAt": "2026-12-14T13:57:01.783Z",
+ "generatedAt": "2026-12-14T13:58:52.594Z",
  "versions": [
+  {
+   "id": "42dc710",
+   "at": "2026-12-14T16:58:43+03:00",
+   "subject": "lab: preview polish — Clips playback overlay, compact Home chips, adoption card framing, Stories loading state"
+  },
   {
    "id": "61f55e5",
    "at": "2026-12-14T16:56:52+03:00",
@@ -197,11 +202,6 @@
    "id": "ad0a8b8",
    "at": "2026-12-14T02:37:51+03:00",
    "subject": "native ios acceptance: longer wait for network screens, iPad type selection, version keys"
-  },
-  {
-   "id": "92f9983",
-   "at": "2026-12-14T02:25:27+03:00",
-   "subject": "native ios acceptance: pick a modern iPhone type, add iPad adaptive screenshots"
   }
  ],
  "builds": [
