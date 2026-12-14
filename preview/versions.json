@@ -1,8 +1,18 @@
 {
- "head": "d148d5b",
- "designHead": "ac9d271",
- "generatedAt": "2026-12-14T13:01:19.387Z",
+ "head": "daab6a6",
+ "designHead": "b927656",
+ "generatedAt": "2026-12-14T13:12:10.501Z",
  "versions": [
+  {
+   "id": "daab6a6",
+   "at": "2026-12-14T16:12:07+03:00",
+   "subject": "lab: preview publish ignores hook git env; hook unsets GIT_DIR"
+  },
+  {
+   "id": "b927656",
+   "at": "2026-12-14T16:11:52+03:00",
+   "subject": "native: reproduce approved preview geometry (shared layout tokens, tab bar, detents, create list, tiles, adopt card); fixture mode + visual-fidelity gate (capture, SSIM comparator, deviations register); honest preview labels"
+  },
   {
    "id": "d148d5b",
    "at": "2026-12-14T16:01:15+03:00",
