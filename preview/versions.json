@@ -1,8 +1,13 @@
 {
- "head": "0328b05",
+ "head": "8596e0e",
  "designHead": "7bb6c27",
- "generatedAt": "2026-12-14T20:30:59.525Z",
+ "generatedAt": "2026-12-14T20:35:12.207Z",
  "versions": [
+  {
+   "id": "8596e0e",
+   "at": "2026-12-14T23:34:15+03:00",
+   "subject": "lab: preview — OSM clinics cache, radar since-last-visit, plan round 2"
+  },
   {
    "id": "0328b05",
    "at": "2026-12-14T23:30:40+03:00",
@@ -197,11 +202,6 @@
    "id": "7bb6c27",
    "at": "2026-12-14T16:16:55+03:00",
    "subject": "fidelity: clips and profile fixtures, per-component regions, outdated-vs-current labelling, deviations for profile list and clip data gap"
-  },
-  {
-   "id": "daab6a6",
-   "at": "2026-12-14T16:12:07+03:00",
-   "subject": "lab: preview publish ignores hook git env; hook unsets GIT_DIR"
   }
  ],
  "builds": [
