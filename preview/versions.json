@@ -1,8 +1,13 @@
 {
- "head": "c314882",
+ "head": "bc137cc",
  "designHead": "7bb6c27",
- "generatedAt": "2026-12-14T22:07:06.581Z",
+ "generatedAt": "2026-12-14T22:09:15.657Z",
  "versions": [
+  {
+   "id": "bc137cc",
+   "at": "2026-12-15T01:08:33+03:00",
+   "subject": "lab: preview — compact seed banner, map fit, sheet actions first, persona name"
+  },
   {
    "id": "c314882",
    "at": "2026-12-15T01:04:49+03:00",
@@ -197,11 +202,6 @@
    "id": "3618e03",
    "at": "2026-12-14T16:50:03+03:00",
    "subject": "lab: preview v4 — real staging data (read-only): stories, Telegram communities, clips playback, adoption/lost photos, radar, search; read-only/privacy test"
-  },
-  {
-   "id": "3dfdc8d",
-   "at": "2026-12-14T16:39:47+03:00",
-   "subject": "lab: preview v3 fix — include v3 styles and full string catalog"
   }
  ],
  "builds": [
