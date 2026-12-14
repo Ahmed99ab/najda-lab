@@ -1,8 +1,13 @@
 {
- "head": "abdb87f",
+ "head": "1b953a8",
  "designHead": "7bb6c27",
- "generatedAt": "2026-12-14T23:18:09.309Z",
+ "generatedAt": "2026-12-14T23:33:12.391Z",
  "versions": [
+  {
+   "id": "1b953a8",
+   "at": "2026-12-15T02:32:15+03:00",
+   "subject": "staging seed importer (isolated, reversible), website data modes, flaky partner test fix, docs"
+  },
   {
    "id": "abdb87f",
    "at": "2026-12-15T02:16:10+03:00",
@@ -197,11 +202,6 @@
    "id": "c8b5f1c",
    "at": "2026-12-14T18:39:37+03:00",
    "subject": "lab: preview — one primary action per card, icon row for secondary actions"
-  },
-  {
-   "id": "e28012b",
-   "at": "2026-12-14T18:36:49+03:00",
-   "subject": "lab: preview — website feature parity (share to Telegram/WhatsApp/X/TikTok/native/story card/copy, card actions, saved, communities, archive, studio, import, poster, profile hub, stories and clips actions)"
   }
  ],
  "builds": [
