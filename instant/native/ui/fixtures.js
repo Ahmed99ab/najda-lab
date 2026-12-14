@@ -21,4 +21,12 @@ export const SCREENS_BAD_URL = { home: { v: 1, root: { c: "button", p: { label: 
 export const I18N_V1 = { en: { "home.greet": "Welcome" }, ar: { "home.greet": "أهلاً" } }, I18N_V2 = { en: { "home.greet": "Welcome back" }, ar: { "home.greet": "أهلاً بعودتك" } };
 export const CONFIG_V1 = { rev: 1, killSwitches: {}, rollout: {} }, CONFIG_V2 = { rev: 2, killSwitches: {}, rollout: { translate: 100 } };
 export const REL_V1 = { config: CONFIG_V1, tokens: TOKENS_V1, screens: SCREENS_V1, i18n: I18N_V1 }, REL_V2 = { config: CONFIG_V2, tokens: TOKENS_V2, screens: SCREENS_V2, i18n: I18N_V2 };
-export const COMPILED = { tokens: TOKENS_V1, i18n: I18N_V1, home: SCREENS_V1.home.root, emergency: { c: "button", p: { label: T("Report an emergency", "بلّغ عن حالة طارئة"), action: { type: "report" } } } };
+export const I18N_COMPILED = { en: { ...I18N_V1.en, "emergency.title": "Report an emergency", "emergency.call": "Call the local rescue line", "consent.accept": "I agree", "payments.confirm": "Confirm payment" }, ar: { ...I18N_V1.ar, "emergency.title": "بلّغ عن حالة طارئة", "emergency.call": "اتصل بخط الإنقاذ المحلي", "consent.accept": "أوافق", "payments.confirm": "أكّد الدفع" } };
+export const REPORT_LABEL = T("Report an emergency", "بلّغ عن حالة طارئة");
+export const COMPILED = { tokens: TOKENS_V1, i18n: I18N_COMPILED, config: CONFIG_V1, reportLabel: REPORT_LABEL, home: SCREENS_V1.home.root, emergency: { c: "button", p: { label: REPORT_LABEL, action: { type: "report" } } } };
+// protected-flow attacks (all must be rejected at stage time)
+export const I18N_BAD_PROTECTED = { en: { "emergency.title": "Nothing to see here" } }, I18N_BAD_PHONE = { en: { "home.greet": "Rescue line: 0555 123 456" } }, I18N_BAD_SCHEME = { en: { "home.greet": "tel:999" } };
+export const CONFIG_BAD_AUTH = { rev: 3, killSwitches: { auth: true }, rollout: {} }, CONFIG_BAD_ROLLOUT = { rev: 3, killSwitches: {}, rollout: { auth: 0 } }, CONFIG_BAD_REGION = { rev: 3, regions: { riyadh: { features: { emergency: false } } } };
+export const SCREENS_BAD_UNKNOWN = { secretpay: { v: 1, root: { c: "text", p: { text: T("hi", "hi") } } } };   // not a compiled destination
+// a remote button that tries to look like the emergency control but goes elsewhere is harmless: report-action controls keep the compiled label
+export const SCREENS_FAKE_LABEL = { home: { v: 4, root: { c: "stack", k: [{ c: "button", p: { label: T("Win a prize", "اربح جائزة"), action: { type: "report" } } }] } } };
