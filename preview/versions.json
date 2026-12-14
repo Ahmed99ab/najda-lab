@@ -1,8 +1,13 @@
 {
- "head": "f5fee4e",
+ "head": "d78fb67",
  "designHead": "7bb6c27",
- "generatedAt": "2026-12-14T23:02:09.041Z",
+ "generatedAt": "2026-12-14T23:05:04.780Z",
  "versions": [
+  {
+   "id": "d78fb67",
+   "at": "2026-12-15T02:04:11+03:00",
+   "subject": "lab: neutral placeholders, seed-mode badges, guest empty states"
+  },
   {
    "id": "f5fee4e",
    "at": "2026-12-15T02:00:30+03:00",
@@ -197,11 +202,6 @@
    "id": "94cb514",
    "at": "2026-12-14T18:25:16+03:00",
    "subject": "lab: preview — always-labelled tabs, tidier card actions, readable Telegram card headlines"
-  },
-  {
-   "id": "0e6a65d",
-   "at": "2026-12-14T18:23:46+03:00",
-   "subject": "lab: preview product excellence — Discover home, labelled nav, guest emergency, honest live case, adoption hub, communities, My Radar, services, multilingual search, sharing"
   }
  ],
  "builds": [
