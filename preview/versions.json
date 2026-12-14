@@ -1,8 +1,13 @@
 {
- "head": "a666992",
+ "head": "6f2466e",
  "designHead": "7bb6c27",
- "generatedAt": "2026-12-14T22:16:51.651Z",
+ "generatedAt": "2026-12-14T22:19:50.284Z",
  "versions": [
+  {
+   "id": "6f2466e",
+   "at": "2026-12-15T01:19:01+03:00",
+   "subject": "seed data: deterministic synthetic seed (single source), guards, docs; preview: reduced-motion clips, map/clips captions"
+  },
   {
    "id": "a666992",
    "at": "2026-12-15T01:15:08+03:00",
@@ -197,11 +202,6 @@
    "id": "5f65d77",
    "at": "2026-12-14T17:00:02+03:00",
    "subject": "lab: preview — keep Stories header on one line"
-  },
-  {
-   "id": "42dc710",
-   "at": "2026-12-14T16:58:43+03:00",
-   "subject": "lab: preview polish — Clips playback overlay, compact Home chips, adoption card framing, Stories loading state"
   }
  ],
  "builds": [
