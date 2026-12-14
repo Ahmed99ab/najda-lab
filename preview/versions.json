@@ -1,8 +1,13 @@
 {
- "head": "d78fb67",
+ "head": "727175b",
  "designHead": "7bb6c27",
- "generatedAt": "2026-12-14T23:06:03.568Z",
+ "generatedAt": "2026-12-14T23:10:09.282Z",
  "versions": [
+  {
+   "id": "727175b",
+   "at": "2026-12-15T02:09:25+03:00",
+   "subject": "lab: creator names on story rail"
+  },
   {
    "id": "d78fb67",
    "at": "2026-12-15T02:04:11+03:00",
@@ -197,11 +202,6 @@
    "id": "b74d701",
    "at": "2026-12-14T18:26:33+03:00",
    "subject": "lab: preview — readable card action buttons"
-  },
-  {
-   "id": "94cb514",
-   "at": "2026-12-14T18:25:16+03:00",
-   "subject": "lab: preview — always-labelled tabs, tidier card actions, readable Telegram card headlines"
   }
  ],
  "builds": [
