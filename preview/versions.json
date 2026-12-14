@@ -1,8 +1,13 @@
 {
- "head": "58edd68",
+ "head": "2de518e",
  "designHead": "7bb6c27",
- "generatedAt": "2026-12-14T15:41:44.966Z",
+ "generatedAt": "2026-12-14T16:50:33.355Z",
  "versions": [
+  {
+   "id": "2de518e",
+   "at": "2026-12-14T19:50:26+03:00",
+   "subject": "lab: Beacon evolution preview: 5-tab architecture, Najda Cats, Community, Pet Pass, inbox, AI, accounts, history, maps, roadmap"
+  },
   {
    "id": "58edd68",
    "at": "2026-12-14T18:41:35+03:00",
@@ -197,11 +202,6 @@
    "id": "bfa6c74",
    "at": "2026-12-14T03:55:54+03:00",
    "subject": "native: guest upgrade via signUp(idToken) (update is blocked by the project's email-verification setting; found by E2E), Google web client id, E2E script 11/11, iOS push await fix"
-  },
-  {
-   "id": "da077a8",
-   "at": "2026-12-14T03:44:51+03:00",
-   "subject": "native: Google sign-in, guest->account linking, FCM/APNs registration, Crashlytics/Performance/App Check (config-gated), auth providers as data"
   }
  ],
  "builds": [
