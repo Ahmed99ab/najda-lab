@@ -1,8 +1,13 @@
 {
- "head": "56b7e53",
+ "head": "0328b05",
  "designHead": "7bb6c27",
- "generatedAt": "2026-12-14T20:29:36.523Z",
+ "generatedAt": "2026-12-14T20:30:49.318Z",
  "versions": [
+  {
+   "id": "0328b05",
+   "at": "2026-12-14T23:30:40+03:00",
+   "subject": "lab: preview — amber text in Dawn, view-switch targets"
+  },
   {
    "id": "56b7e53",
    "at": "2026-12-14T23:29:21+03:00",
@@ -197,11 +202,6 @@
    "id": "daab6a6",
    "at": "2026-12-14T16:12:07+03:00",
    "subject": "lab: preview publish ignores hook git env; hook unsets GIT_DIR"
-  },
-  {
-   "id": "b927656",
-   "at": "2026-12-14T16:11:52+03:00",
-   "subject": "native: reproduce approved preview geometry (shared layout tokens, tab bar, detents, create list, tiles, adopt card); fixture mode + visual-fidelity gate (capture, SSIM comparator, deviations register); honest preview labels"
   }
  ],
  "builds": [
