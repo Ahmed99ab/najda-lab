@@ -1,8 +1,18 @@
 {
- "head": "ac9d271",
+ "head": "d148d5b",
  "designHead": "ac9d271",
- "generatedAt": "2026-12-14T12:54:44.646Z",
+ "generatedAt": "2026-12-14T13:01:19.387Z",
  "versions": [
+  {
+   "id": "d148d5b",
+   "at": "2026-12-14T16:01:15+03:00",
+   "subject": "lab: preview parity check tied to native code/catalogs; pre-push auto-publish hook (installer, not yet installed)"
+  },
+  {
+   "id": "4e7c817",
+   "at": "2026-12-14T15:54:44+03:00",
+   "subject": "lab: Najda Live Preview (interactive iOS/Android simulation, native evidence, before/after, version history, freshness) + auto-publish after builds"
+  },
   {
    "id": "ac9d271",
    "at": "2026-12-14T15:50:58+03:00",
