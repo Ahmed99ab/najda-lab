@@ -1,8 +1,13 @@
 {
- "head": "7aac589",
+ "head": "58edd68",
  "designHead": "7bb6c27",
- "generatedAt": "2026-12-14T15:41:09.983Z",
+ "generatedAt": "2026-12-14T15:41:44.966Z",
  "versions": [
+  {
+   "id": "58edd68",
+   "at": "2026-12-14T18:41:35+03:00",
+   "subject": "docs: website vs preview parity and prod/staging differences"
+  },
   {
    "id": "7aac589",
    "at": "2026-12-14T18:40:49+03:00",
@@ -197,11 +202,6 @@
    "id": "da077a8",
    "at": "2026-12-14T03:44:51+03:00",
    "subject": "native: Google sign-in, guest->account linking, FCM/APNs registration, Crashlytics/Performance/App Check (config-gated), auth providers as data"
-  },
-  {
-   "id": "96893d9",
-   "at": "2026-12-14T03:32:06+03:00",
-   "subject": "ios: onCamera closure arity"
   }
  ],
  "builds": [
