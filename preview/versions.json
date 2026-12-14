@@ -1,8 +1,13 @@
 {
- "head": "d9cc607",
+ "head": "3dfdc8d",
  "designHead": "7bb6c27",
- "generatedAt": "2026-12-14T13:38:59.642Z",
+ "generatedAt": "2026-12-14T13:39:49.737Z",
  "versions": [
+  {
+   "id": "3dfdc8d",
+   "at": "2026-12-14T16:39:47+03:00",
+   "subject": "lab: preview v3 fix — include v3 styles and full string catalog"
+  },
   {
    "id": "d9cc607",
    "at": "2026-12-14T16:38:53+03:00",
@@ -197,11 +202,6 @@
    "id": "c8d9e19",
    "at": "2026-12-14T02:06:51+03:00",
    "subject": "native android: fix imports and a rename slip"
-  },
-  {
-   "id": "bb5883b",
-   "at": "2026-12-14T01:58:16+03:00",
-   "subject": "native android: launcher background color resource"
   }
  ],
  "builds": [
