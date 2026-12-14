@@ -1,8 +1,13 @@
 {
- "head": "3fe80c8",
+ "head": "7505505",
  "designHead": "7bb6c27",
- "generatedAt": "2026-12-14T23:34:52.598Z",
+ "generatedAt": "2026-12-14T23:40:46.207Z",
  "versions": [
+  {
+   "id": "7505505",
+   "at": "2026-12-15T02:39:49+03:00",
+   "subject": "search synonyms+suggestions, strict-city match with reasons, district/distance on cards, hub no-result suggestions"
+  },
   {
    "id": "3fe80c8",
    "at": "2026-12-15T02:34:07+03:00",
@@ -197,11 +202,6 @@
    "id": "58edd68",
    "at": "2026-12-14T18:41:35+03:00",
    "subject": "docs: website vs preview parity and prod/staging differences"
-  },
-  {
-   "id": "7aac589",
-   "at": "2026-12-14T18:40:49+03:00",
-   "subject": "lab: preview — no duplicate original link, taller share list"
   }
  ],
  "builds": [
