@@ -1,8 +1,13 @@
 {
- "head": "e0fe098",
+ "head": "dab749f",
  "designHead": "7bb6c27",
- "generatedAt": "2026-12-15T13:36:10.823Z",
+ "generatedAt": "2026-12-15T13:37:58.596Z",
  "versions": [
+  {
+   "id": "dab749f",
+   "at": "2026-12-15T16:37:08+03:00",
+   "subject": "preview: fix collapsed photo field, extend link and rail hit areas"
+  },
   {
    "id": "e0fe098",
    "at": "2026-12-15T16:34:08+03:00",
@@ -197,11 +202,6 @@
    "id": "317b6f0",
    "at": "2026-12-14T20:31:03+03:00",
    "subject": "lab: preview — Beacon icon system, unified Stories, Najda Cats views, premium Pet Pass and wallet previews, social profile, likes/saved, universal search"
-  },
-  {
-   "id": "c5c45ec",
-   "at": "2026-12-14T20:08:42+03:00",
-   "subject": "lab: preview — chips stay on one row"
   }
  ],
  "builds": [
