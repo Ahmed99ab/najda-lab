@@ -1,8 +1,13 @@
 {
- "head": "a3826b5",
+ "head": "e540326",
  "designHead": "7bb6c27",
- "generatedAt": "2026-12-15T13:42:06.074Z",
+ "generatedAt": "2026-12-15T13:50:33.957Z",
  "versions": [
+  {
+   "id": "e540326",
+   "at": "2026-12-15T16:49:33+03:00",
+   "subject": "preview: back control on website-page mockups (7 dead ends)"
+  },
   {
    "id": "a3826b5",
    "at": "2026-12-15T16:39:17+03:00",
@@ -197,11 +202,6 @@
    "id": "29bcf74",
    "at": "2026-12-14T20:33:27+03:00",
    "subject": "lab: preview — cat map card above the map, wider marker spread, icon/journey docs"
-  },
-  {
-   "id": "a0b7198",
-   "at": "2026-12-14T20:32:08+03:00",
-   "subject": "lab: preview — keep chip rows on one line"
   }
  ],
  "builds": [
