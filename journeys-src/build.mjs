@@ -14,12 +14,12 @@ const J = f => JSON.parse(f);
 const LAYOUT = path.join(here, 'vendor/ui-journey-review/layout.py');
 
 async function loadParts() {
-  const M = { screens: {}, desktop: {}, lint: {}, states: {}, errors: {}, audits: {}, journeys: {}, staging: {}, videos: [], clipProbe: [], deep: null, metas: [] };
+  const M = { screens: {}, desktop: {}, lint: {}, states: {}, errors: {}, audits: {}, journeys: {}, staging: {}, videos: [], clipProbe: [], deep: null, videocheck: {}, metas: [] };
   for (const f of await readdir(path.join(OUT, 'data'))) {
     if (!f.endsWith('.json')) continue; const d = J(await readFile(path.join(OUT, 'data', f), 'utf8')); M.metas.push(d.meta);
     for (const k of ['screens', 'desktop', 'lint', 'states', 'errors', 'audits', 'journeys', 'staging']) if (d[k]) Object.assign(M[k], d[k]);
     for (const k of ['keys', 'caps', 'groups']) if (d[k]) M[k] = d[k];
-    if (d.videos) M.videos = d.videos; if (d.clipProbe) M.clipProbe = d.clipProbe; if (d.checks) M.deep = d;
+    if (d.videos) M.videos = d.videos; if (d.clipProbe) M.clipProbe = d.clipProbe; if (d.checks) M.deep = d; if (d.videocheck) M.videocheck = d.videocheck;
   }
   return M;
 }
@@ -129,7 +129,7 @@ async function summarize(M, meta, addAsset, built, problems) {
     const stg = (STAGING_STEPS[j.id] || []).map(st => { const recs = (M.staging[`${j.id}.${st.id}`] || []); recs.forEach(r => addAsset(r.shot)); return { id: st.id, en: st.en, ar: st.ar, status: (recs[0] && recs[0].status) || st.status, note: (recs[0] && recs[0].note) || st.note || '', shots: recs.map(r => ({ device: r.device, lang: r.lang, scheme: r.scheme, shot: r.shot })), none: !!st.none }; });
     return { id: j.id, n: j.n, en: j.en, ar: j.ar, steps, staging: stg, viewers: { en: built.includes(`${j.id}.en`), ar: built.includes(`${j.id}.ar`) } };
   });
-  const videos = (M.videos || []).map(v => { (v.frames || []).forEach(f => addAsset(f.file)); return v; });
+  const videos = (M.videos || []).map(v => { (v.frames || []).forEach(f => addAsset(f.file)); const vc = M.videocheck[path.basename(v.file || '')]; if (vc) (vc.frameFiles || []).forEach(f => addAsset(f.file)); return { ...v, check: vc || null }; });
   (M.clipProbe || []).forEach(c => addAsset(c.frame));
   const status = { REAL: 0, PARTIAL: 0, 'PREVIEW-ONLY': 0, 'EXTERNAL DEPENDENCY': 0 }; screens.forEach(s => { if (status[s.status] !== undefined) status[s.status]++; });
   const stgStatus = {}; journeys.forEach(j => j.staging.forEach(s => stgStatus[s.status] = (stgStatus[s.status] || 0) + 1));

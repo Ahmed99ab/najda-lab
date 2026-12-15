@@ -74,12 +74,15 @@ jobs:
         with: { node-version: 24 }
       - uses: actions/download-artifact@v4
         with: { pattern: 'jr-*', path: jr-parts }
+      - name: Install ffmpeg (decode the recordings)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - name: Merge parts and build the Journey Review site
         run: |
           set -eu
           mkdir -p jr-out/assets jr-out/data jr-out/video
           for d in jr-parts/*; do cp -n "$d"/assets/* jr-out/assets/ 2>/dev/null || true; cp -n "$d"/video/* jr-out/video/ 2>/dev/null || true; cp "$d"/data/*.json jr-out/data/ 2>/dev/null || true; done
           ls jr-out/data
+          JR_OUT=$PWD/jr-out node journeys-src/videocheck.mjs
           # keep the previous release for regression comparison and the history of past runs
           if [ -f journeys/data/summary.json ]; then mkdir -p jr-out/prev && cp journeys/data/summary.json jr-out/prev/summary.json; fi
           if [ -d journeys/history ]; then cp -R journeys/history jr-out/history; fi
