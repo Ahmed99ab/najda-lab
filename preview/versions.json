@@ -1,8 +1,13 @@
 {
- "head": "24daa08",
+ "head": "e0fe098",
  "designHead": "7bb6c27",
- "generatedAt": "2026-12-14T23:48:58.958Z",
+ "generatedAt": "2026-12-15T13:35:12.347Z",
  "versions": [
+  {
+   "id": "e0fe098",
+   "at": "2026-12-15T16:34:08+03:00",
+   "subject": "preview: honest feedback for dead buttons, accessibility pass (names, roles, keyboard, hit areas); lab: smarter audit"
+  },
   {
    "id": "24daa08",
    "at": "2026-12-15T02:47:16+03:00",
@@ -197,11 +202,6 @@
    "id": "c5c45ec",
    "at": "2026-12-14T20:08:42+03:00",
    "subject": "lab: preview — chips stay on one row"
-  },
-  {
-   "id": "cf722b4",
-   "at": "2026-12-14T19:53:15+03:00",
-   "subject": "lab: preview — chat bubble class, AI context default off"
   }
  ],
  "builds": [
