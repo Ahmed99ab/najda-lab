@@ -1,6 +1,6 @@
 {
   "journey": "deals-en",
-  "inputSHA256": "1f44f18b89e1c2208fbdf8a9f02cd1d175dceca15075e73e5f184c2d0bbb8cba",
+  "inputSHA256": "46a08e7a9e9e6793f3a329c48e2b03a833524d0cc4117812afac387c9a64a8f8",
   "frameworkSHA256": {
     "build.py": "8d9ccd248e270bb6d97f41732635c24543ead437f17a76c6c1dedfadfae557c0",
     "journey.js": "deba79ef16ac554ab476c29f89136f3a82c22cb3417254fe1d431e6239d082c8",

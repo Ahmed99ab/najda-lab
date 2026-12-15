@@ -1,6 +1,6 @@
 {
   "journey": "health-en",
-  "inputSHA256": "cb2e6b805d2248f0628136ddddd8c48c3ecdbe9907ddec68c681beada5719af4",
+  "inputSHA256": "ce7266294be63602f0377f6fc17ec1e2a0c2e0231067bc650be9bf152e836950",
   "frameworkSHA256": {
     "build.py": "8d9ccd248e270bb6d97f41732635c24543ead437f17a76c6c1dedfadfae557c0",
     "journey.js": "deba79ef16ac554ab476c29f89136f3a82c22cb3417254fe1d431e6239d082c8",
