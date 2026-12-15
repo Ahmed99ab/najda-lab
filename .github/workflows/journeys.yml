@@ -84,5 +84,6 @@ jobs:
           set -eu
           if [ -d journeys-new ]; then rm -rf journeys && mv journeys-new journeys; else mkdir -p journeys-raw && cp -r jr-out/data journeys-raw/; fi
           git config user.name 'Najda QA'; git config user.email 'actions@users.noreply.github.com'
-          git add -A journeys journeys-raw 2>/dev/null || true
+          git add -A journeys
+          [ -d journeys-raw ] && git add -A journeys-raw || true
           git diff --cached --quiet || (git commit -m "journey review: regenerated ($GITHUB_SHA)" && git push)
