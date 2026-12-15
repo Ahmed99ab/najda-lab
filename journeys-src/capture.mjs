@@ -36,7 +36,7 @@ async function partMatrix(browser) {
       try {
         const e0 = pv.errors.length; await pv.go(k); const pair = await pv.pair();
         (res.screens[k] ||= {})[`${signed ? 'signed' : 'anon'}.${lang}`] = pair;
-        if (!signed) { res.lint[`${k}.${lang}`] = await pv.lint(); if (lang === 'en') { const st = {}; for (const s of ['loading', 'empty', 'error']) { await pv.setState(s); st[s] = await pv.shot(); } await pv.setState('ok'); res.states[k] = st; } }
+        if (!signed) { res.lint[`${k}.${lang}`] = await pv.lint(); if (lang === 'en') { const st = {}; for (const s of ['loading', 'empty', 'error', 'offline', 'limit']) { await pv.setState(s); st[s] = await pv.shot(); } await pv.setState('ok'); res.states[k] = st; } }
         const errs = pv.errors.slice(e0); if (errs.length) (res.errors[k] ||= []).push(...errs.slice(0, 2));
       } catch (e) { (res.errors[k] ||= []).push('harness: ' + String(e.message).split('\n')[0].slice(0, 100)); }
     }

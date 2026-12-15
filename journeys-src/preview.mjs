@@ -16,7 +16,7 @@ export const PRESET = `(k)=>{ try{
 }catch(e){} }`;
 
 export class PV {
-  constructor(page, log = () => {}) { this.page = page; this.log = log; this.errors = []; page.on('pageerror', e => this.errors.push('pageerror: ' + String(e.message).slice(0, 160))); page.on('console', m => { if (m.type() === 'error') this.errors.push('console: ' + m.text().slice(0, 160)); }); }
+  constructor(page, log = () => {}) { this.page = page; this.log = log; this.errors = []; page.on('pageerror', e => this.errors.push('pageerror: ' + String(e.message).slice(0, 160))); page.on('console', m => { if (m.type() === 'error') this.errors.push('console: ' + m.text().slice(0, 160)); }); page.on('response', r => { if (r.status() >= 400) this.errors.push(`http ${r.status()} ${r.url().replace(/^https?:\/\//, '').slice(0, 110)}`); }); }
   async open({ lang = 'en', mode = 'dark', signed = false, persona = 'sd-p-maha' } = {}) {
     await this.page.goto(PREVIEW + '?bare=1&r=' + Date.now(), { waitUntil: 'load' });
     await this.page.waitForFunction(() => typeof st !== 'undefined' && typeof SC !== 'undefined' && document.getElementById('phone') && document.getElementById('phone').children.length, null, { timeout: 45000 });
@@ -55,8 +55,8 @@ export async function auditScreen(pv, key, { max = 36 } = {}) {
   for (const c of todo.slice(0, max)) {
     await pv.go(key); await pv.controls(); const before = await pv.state(); let outcome = 'none', to = null, err = null, evidence = null;
     const nErr = pv.errors.length; const popups = []; const onPop = p => popups.push(p); pv.page.context().on('page', onPop);
+    const loc = pv.page.locator(`#phone [data-jidx="${c.i}"]`).first();
     try {
-      const loc = pv.page.locator(`#phone [data-jidx="${c.i}"]`).first();
       if (c.tag === 'input' || c.tag === 'textarea') { await loc.click({ timeout: 2000 }); outcome = 'focus-input'; }
       else await loc.click({ timeout: 2000 });
       await pv.page.waitForTimeout(380);
@@ -71,7 +71,15 @@ export async function auditScreen(pv, key, { max = 36 } = {}) {
         else if (popups.length) { outcome = 'external'; to = 'new tab'; }
       }
       evidence = await pv.shot(42);
-    } catch (e) { outcome = 'unclickable'; err = String(e.message).split('\n')[0].slice(0, 100); }
+    } catch (e) {
+      const msg = String(e.message); err = msg.split('\n')[0].slice(0, 100); outcome = 'unclickable';
+      if (/not enabled|disabled/i.test(msg)) outcome = 'disabled';
+      else {
+        // does it work when forced? then it is covered or mis-positioned for a real finger
+        try { await loc.click({ force: true, timeout: 1500 }); await pv.page.waitForTimeout(380); const after = await pv.state(); if (after.cur !== before.cur || after.dlg !== before.dlg || after.sheet !== before.sheet || after.toast || after.f !== before.f) { outcome = 'obscured'; to = after.cur !== before.cur ? after.cur : (after.dlg || after.sheet || 'update'); err = (/intercepts pointer events/.test(msg) ? 'covered by another element' : 'not reachable by a normal tap') + '; works only when forced'; } } catch { }
+      }
+      try { evidence = await pv.shot(42); } catch { }
+    }
     pv.page.context().off('page', onPop); for (const p of popups) await p.close().catch(() => {});
     const errs = pv.errors.slice(nErr);
     out.push({ screen: key, key: c.key, text: c.text, tag: c.tag, size: [c.w, c.h], outcome, to, err, errors: errs.slice(0, 2), evidence, via: 'click' });

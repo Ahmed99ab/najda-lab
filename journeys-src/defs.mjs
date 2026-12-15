@@ -63,7 +63,7 @@ export const JOURNEYS = [
   ] },
   { id: 'map', n: 7, en: 'Living Beacon map', ar: 'خريطة بيكون الحيّة', steps: [
     s('map', 'Living map', 'الخريطة الحيّة', nav('umap')),
-    s('zoom', 'Zoom in', 'تكبير', seq(nav('umap'), async P => { const b = await P.page.locator('#phone .leaflet-container, #phone canvas, #phone [class*=map]').first().boundingBox().catch(() => null); if (!b) return 'failed'; await P.page.mouse.move(b.x + b.width / 2, b.y + b.height / 2); await P.page.mouse.wheel(0, -500); await P.page.waitForTimeout(900); return 'click'; })),
+    s('zoom', 'Zoom in', 'تكبير', seq(nav('umap'), async P => { const b = await P.page.locator('#lmap').first().boundingBox().catch(() => null); if (!b) return 'failed'; await P.page.mouse.move(b.x + b.width / 2, b.y + b.height / 2); await P.page.mouse.wheel(0, -500); await P.page.waitForTimeout(900); return 'click'; })),
     s('map2', 'Case map with filters', 'خريطة البلاغات', nav('map')),
     s('pick', 'Pick a location', 'تحديد موقع', nav('pick')),
   ] },

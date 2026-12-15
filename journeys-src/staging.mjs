@@ -50,7 +50,7 @@ export const STAGING_STEPS = {
   ],
   radar: [
     pg('radar', 'Hub: Radar', 'الهب: الرادار', 'PARTIAL', '/hub/services/radar', null, 'Saving a radar needs a signed-in or Telegram identity; not exercised.'),
-    pg('notify', 'Website: notify me of nearby cases', 'الموقع: علّمني بالقريب', 'PARTIAL', '/?ux2=off', async p => { await p.getByText(/علّمني لما يجي بلاغ قريب|Notify me/).first().click({ timeout: 4000 }); await sleep(800); }, 'Push permission is a browser/OS prompt; not granted in automation.'),
+    pg('notify', 'Website: notify me of nearby cases', 'الموقع: علّمني بالقريب', 'PARTIAL', '/?ux2=off', async p => { await p.getByText(/علّمني لما يجي بلاغ قريب|Notify me/).first().click({ timeout: 4000, force: true }); await sleep(800); }, 'Push permission is a browser/OS prompt; not granted in automation.'),
   ],
   matching: [
     pg('match', 'Hub: matching by search', 'الهب: مطابقة بالبحث', 'REAL', '/hub', hubSearch('قط أبيض الرياض')),

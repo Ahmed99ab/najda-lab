@@ -45,12 +45,12 @@ export async function partVideo(browser, { log }) {
     }, { lang }));
     res.videos.push(await rec(browser, 'map', async ({ page, pv, frame }) => {
       await pv.go('umap'); await sleep(1800); await frame('living map');
-      const b = await page.locator('#phone .leaflet-container').first().boundingBox().catch(() => null) || (await center(page)).b;
+      const b = await page.locator('#lmap').first().boundingBox().catch(() => null) || (await center(page)).b;
       const cx = b.x + b.width / 2, cy = b.y + b.height / 2; await page.mouse.move(cx, cy);
       await page.mouse.wheel(0, -400); await sleep(900); await frame('zoom in'); await page.mouse.wheel(0, -400); await sleep(900); await frame('zoom in more');
       await page.mouse.move(cx, cy); await page.mouse.down(); for (let i = 1; i <= 14; i++) { await page.mouse.move(cx + i * 8, cy + i * 5); await sleep(20); } await page.mouse.up(); await sleep(700); await frame('pan');
       await page.mouse.wheel(0, 900); await sleep(1000); await frame('zoom out: clustering');
-      const m = page.locator('#phone .leaflet-marker-icon').first(); if (await m.count()) { await m.click({ timeout: 2000 }).catch(() => {}); await sleep(700); await frame('marker tapped'); }
+      const m = page.locator('#lmap .mk').first(); if (await m.count()) { await m.click({ timeout: 2000 }).catch(() => {}); await sleep(700); await frame('marker tapped'); }
     }, { lang }));
     res.videos.push(await rec(browser, 'emergency', async ({ page, pv, frame }) => {
       await pv.go('rescue'); await frame('send disabled'); await pv.tap('act:dlg:camera'); await frame('camera dialog');

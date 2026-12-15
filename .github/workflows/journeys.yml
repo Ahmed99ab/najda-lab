@@ -43,6 +43,10 @@ jobs:
           curl --fail --silent --show-error --location --retry 2 --max-time 120 https://storage.googleapis.com/chrome-for-testing-public/158.0.8127.91/linux64/chrome-headless-shell-linux64.zip -o "$RUNNER_TEMP/chrome.zip"
           unzip -q "$RUNNER_TEMP/chrome.zip" -d "$RUNNER_TEMP"
           echo "CHROME_PATH=$RUNNER_TEMP/chrome-headless-shell-linux64/chrome-headless-shell" >> "$GITHUB_ENV"
+      - name: Install the Playwright recorder (ffmpeg)
+        if: matrix.part == 'video'
+        working-directory: journeys-src
+        run: npx --no-install playwright-core install ffmpeg
       - name: Capture ${{ matrix.name }}
         env:
           JR_OUT: ${{ github.workspace }}/jr-out
