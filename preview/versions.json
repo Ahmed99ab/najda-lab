@@ -1,8 +1,13 @@
 {
- "head": "168f29f",
+ "head": "84387db",
  "designHead": "7bb6c27",
- "generatedAt": "2026-12-15T15:55:58.406Z",
+ "generatedAt": "2026-12-15T16:23:29.025Z",
  "versions": [
+  {
+   "id": "84387db",
+   "at": "2026-12-15T19:22:41+03:00",
+   "subject": "preview: story caption contrast; lab: clips checks for embedded players, mic control classified as device-needed"
+  },
   {
    "id": "168f29f",
    "at": "2026-12-15T18:54:10+03:00",
@@ -197,11 +202,6 @@
    "id": "1206c6b",
    "at": "2026-12-14T20:36:33+03:00",
    "subject": "lab: preview — pass photo frame eyes position"
-  },
-  {
-   "id": "91f0fe1",
-   "at": "2026-12-14T20:35:28+03:00",
-   "subject": "lab: preview — language-safe theme and service labels"
   }
  ],
  "builds": [
