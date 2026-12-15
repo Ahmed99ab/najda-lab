@@ -1,0 +1,84 @@
+name: journey review
+# Journey Review Lab: real Playwright captures of the approved Beacon preview and the staging website, built into
+# https://ahmed99ab.github.io/najda-lab/journeys/. Public repository, so Actions minutes are free. Nothing here writes to production.
+on:
+  workflow_dispatch:
+    inputs:
+      parts:
+        description: 'comma list of capture parts (matrix,audit,journeys,staging,video) or all'
+        default: all
+  repository_dispatch:
+    types: [journeys]
+  schedule:
+    - cron: '17 3 * * 1'   # weekly refresh
+permissions:
+  contents: write
+concurrency: { group: journeys, cancel-in-progress: true }
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { part: matrix, shard: '0/1', name: matrix }
+          - { part: journeys, shard: '0/1', name: journeys }
+          - { part: staging, shard: '0/1', name: staging }
+          - { part: video, shard: '0/1', name: video }
+          - { part: audit, shard: '0/4', name: audit-0 }
+          - { part: audit, shard: '1/4', name: audit-1 }
+          - { part: audit, shard: '2/4', name: audit-2 }
+          - { part: audit, shard: '3/4', name: audit-3 }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - name: Install capture dependencies
+        working-directory: journeys-src
+        run: npm install --no-audit --no-fund
+      - name: Install pinned Chrome headless shell
+        run: |
+          set -eu
+          curl --fail --silent --show-error --location --retry 2 --max-time 120 https://storage.googleapis.com/chrome-for-testing-public/158.0.8127.91/linux64/chrome-headless-shell-linux64.zip -o "$RUNNER_TEMP/chrome.zip"
+          unzip -q "$RUNNER_TEMP/chrome.zip" -d "$RUNNER_TEMP"
+          echo "CHROME_PATH=$RUNNER_TEMP/chrome-headless-shell-linux64/chrome-headless-shell" >> "$GITHUB_ENV"
+      - name: Capture ${{ matrix.name }}
+        env:
+          JR_OUT: ${{ github.workspace }}/jr-out
+        run: |
+          set -eu
+          want="${{ inputs.parts || 'all' }}"
+          case ",$want," in *,all,*|*,${{ matrix.part }},*) ;; *) echo "skipped by input"; mkdir -p "$JR_OUT/data"; exit 0;; esac
+          node journeys-src/capture.mjs --part=${{ matrix.part }} --shard=${{ matrix.shard }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jr-${{ matrix.name }}
+          path: jr-out
+          if-no-files-found: ignore
+          retention-days: 7
+  build:
+    needs: capture
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'jr-*', path: jr-parts }
+      - name: Merge parts and build the Journey Review site
+        run: |
+          set -eu
+          mkdir -p jr-out/assets jr-out/data jr-out/video
+          for d in jr-parts/*; do cp -n "$d"/assets/* jr-out/assets/ 2>/dev/null || true; cp -n "$d"/video/* jr-out/video/ 2>/dev/null || true; cp "$d"/data/*.json jr-out/data/ 2>/dev/null || true; done
+          ls jr-out/data
+          [ -f journeys-src/build.mjs ] && JR_OUT=$PWD/jr-out JR_SITE=$PWD/journeys-new node journeys-src/build.mjs || echo "no build step yet"
+      - name: Publish to journeys/
+        run: |
+          set -eu
+          if [ -d journeys-new ]; then rm -rf journeys && mv journeys-new journeys; else mkdir -p journeys-raw && cp -r jr-out/data journeys-raw/; fi
+          git config user.name 'Najda QA'; git config user.email 'actions@users.noreply.github.com'
+          git add -A journeys journeys-raw 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "journey review: regenerated ($GITHUB_SHA)" && git push)

@@ -1,0 +1,7 @@
+{
+  "name": "najda-journey-review-lab",
+  "private": true,
+  "type": "module",
+  "description": "Journey Review Lab capture and build harness (runs in GitHub Actions)",
+  "dependencies": { "playwright-core": "1.65.2" }
+}
