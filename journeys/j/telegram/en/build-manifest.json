@@ -1,6 +1,6 @@
 {
   "journey": "telegram-en",
-  "inputSHA256": "de2acc2a5446fd54bc4499cc7489e010978bc028cd57cc443199375ea0c6ca28",
+  "inputSHA256": "bda22a8aeedf34c6dd005aec6275e4cc968c97452bd70f00b97a496b179e2704",
   "frameworkSHA256": {
     "build.py": "8d9ccd248e270bb6d97f41732635c24543ead437f17a76c6c1dedfadfae557c0",
     "journey.js": "deba79ef16ac554ab476c29f89136f3a82c22cb3417254fe1d431e6239d082c8",
