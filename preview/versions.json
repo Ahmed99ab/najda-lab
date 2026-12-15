@@ -1,8 +1,13 @@
 {
- "head": "dab749f",
+ "head": "a3826b5",
  "designHead": "7bb6c27",
- "generatedAt": "2026-12-15T13:38:48.295Z",
+ "generatedAt": "2026-12-15T13:40:04.028Z",
  "versions": [
+  {
+   "id": "a3826b5",
+   "at": "2026-12-15T16:39:17+03:00",
+   "subject": "preview: min hit size for rail steps and clip attribution links"
+  },
   {
    "id": "dab749f",
    "at": "2026-12-15T16:37:08+03:00",
@@ -197,11 +202,6 @@
    "id": "a0b7198",
    "at": "2026-12-14T20:32:08+03:00",
    "subject": "lab: preview — keep chip rows on one line"
-  },
-  {
-   "id": "317b6f0",
-   "at": "2026-12-14T20:31:03+03:00",
-   "subject": "lab: preview — Beacon icon system, unified Stories, Najda Cats views, premium Pet Pass and wallet previews, social profile, likes/saved, universal search"
   }
  ],
  "builds": [
