@@ -1,0 +1,31 @@
+:root{--bg:#0f1513;--s1:#18211e;--s2:#202b27;--ink:#e8ece9;--m:#9fb0a8;--line:#2c3833;--ok:#4cc38a;--part:#e5b23c;--sim:#6aa7ff;--nt:#9aa5a0;--bad:#ff6b5b;--ext:#c58bff;--acc:#f5b335}
+@media (prefers-color-scheme:light){:root{--bg:#f5f3ee;--s1:#fff;--s2:#efece5;--ink:#141a17;--m:#5d6c65;--line:#ddd8cc}}
+html[data-theme=dark]{--bg:#0f1513;--s1:#18211e;--s2:#202b27;--ink:#e8ece9;--m:#9fb0a8;--line:#2c3833}
+html[data-theme=light]{--bg:#f5f3ee;--s1:#fff;--s2:#efece5;--ink:#141a17;--m:#5d6c65;--line:#ddd8cc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+header{position:sticky;top:0;z-index:20;background:var(--s1);border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;padding:8px 14px;flex-wrap:wrap}
+header b{font-size:15px;margin-inline-end:8px}header nav{display:flex;gap:4px;flex-wrap:wrap;flex:1}
+a.tab,button.tab,.btn{color:var(--ink);background:var(--s2);border:1px solid var(--line);border-radius:999px;padding:5px 12px;text-decoration:none;font:inherit;cursor:pointer}
+a.tab[aria-current=page]{background:var(--acc);color:#1a1306;border-color:var(--acc);font-weight:700}
+main{padding:14px;max-width:1500px;margin:auto}
+.muted{color:var(--m)}.sm{font-size:12px}
+.grid{display:grid;gap:10px}.g4{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:12px}
+.big{font-size:28px;font-weight:800;line-height:1}
+.chip{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:700;border:1px solid currentColor;white-space:nowrap}
+.REAL,.s-REAL{color:var(--ok)}.PARTIAL,.s-PARTIAL{color:var(--part)}.SIMULATED,.PREVIEW-ONLY,.s-SIMULATED,.s-PREVIEW-ONLY{color:var(--sim)}.NOT-TESTED,.s-NOT-TESTED{color:var(--nt)}.EXTERNAL-DEPENDENCY{color:var(--ext)}
+table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:start;vertical-align:top}th{color:var(--m);font-weight:600;font-size:12px}
+.bar{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--s2);margin:6px 0}.bar i{display:block;height:100%}
+.split{display:grid;grid-template-columns:260px 1fr;gap:12px}@media(max-width:900px){.split{grid-template-columns:1fr}}
+.list{display:flex;flex-direction:column;gap:3px;max-height:78vh;overflow:auto}.list a{display:flex;gap:8px;align-items:center;color:var(--ink);text-decoration:none;padding:6px 8px;border-radius:10px}.list a:hover,.list a[aria-current=true]{background:var(--s2)}
+.list a b{color:var(--m);min-width:22px}
+iframe.viewer{width:100%;height:76vh;border:1px solid var(--line);border-radius:14px;background:#000}
+.thumbs{display:flex;gap:6px;flex-wrap:wrap}.thumbs img,.shot{width:96px;height:auto;border-radius:8px;border:1px solid var(--line);cursor:zoom-in;background:var(--s2)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.gal figure{margin:0;background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:8px}.gal img{width:100%;border-radius:8px;cursor:zoom-in;display:block}.gal figcaption{margin-top:6px;font-size:12px}
+.ctl{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0}.ctl select,.ctl input{background:var(--s2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:4px 8px;font:inherit}
+#lb{position:fixed;inset:0;z-index:50;background:#000d;display:flex;flex-direction:column}#lb[hidden]{display:none}
+#lb .bar2{display:flex;gap:8px;padding:8px;align-items:center;color:#fff}#lb .stage{flex:1;overflow:hidden;position:relative;touch-action:none;cursor:grab}#lb .stage img{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;user-select:none;-webkit-user-drag:none}
+video{max-width:100%;border-radius:12px;background:#000}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cmp img{width:100%;border-radius:10px;border:1px solid var(--line);cursor:zoom-in}
+.sev-high{color:var(--bad)}.sev-med{color:var(--part)}.sev-low{color:var(--m)}
+details{margin:6px 0}summary{cursor:pointer}
