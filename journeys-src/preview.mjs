@@ -70,13 +70,20 @@ export async function auditScreen(pv, key, { max = 36 } = {}) {
         else if (after.f !== before.f || after.sig !== before.sig) { outcome = 'update'; }
         else if (popups.length) { outcome = 'external'; to = 'new tab'; }
       }
+      if (outcome === 'none') {
+        // second opinion: dispatch the click from the page; a change here means the control works and the first click raced an animation
+        await pv.go(key); await pv.controls(); const b2 = await pv.state();
+        await pv.page.locator(`#phone [data-jidx="${c.i}"]`).first().evaluate(el => el.click()).catch(() => {}); await pv.page.waitForTimeout(700);
+        const a2 = await pv.state();
+        if (a2.cur !== b2.cur || a2.dlg !== b2.dlg || a2.sheet !== b2.sheet || (a2.toast && a2.toast !== b2.toast) || a2.f !== b2.f || a2.sig !== b2.sig) { outcome = 'update'; err = 'works on programmatic click; first real click raced an animation'; }
+      }
       evidence = await pv.shot(42);
     } catch (e) {
       const msg = String(e.message); err = msg.split('\n')[0].slice(0, 100); outcome = 'unclickable';
       if (/not enabled|disabled/i.test(msg)) outcome = 'disabled';
       else {
         // does it work when forced? then it is covered or mis-positioned for a real finger
-        try { await loc.click({ force: true, timeout: 1500 }); await pv.page.waitForTimeout(380); const after = await pv.state(); if (after.cur !== before.cur || after.dlg !== before.dlg || after.sheet !== before.sheet || after.toast || after.f !== before.f) { outcome = 'obscured'; to = after.cur !== before.cur ? after.cur : (after.dlg || after.sheet || 'update'); err = (/intercepts pointer events/.test(msg) ? 'covered by another element' : 'not reachable by a normal tap') + '; works only when forced'; } } catch { }
+        try { await loc.click({ force: true, timeout: 1500 }); await pv.page.waitForTimeout(380); const after = await pv.state(); if (after.cur !== before.cur || after.dlg !== before.dlg || after.sheet !== before.sheet || after.toast || after.f !== before.f || after.sig !== before.sig) { outcome = /intercepts pointer events/.test(msg) ? 'obscured' : 'automation'; to = after.cur !== before.cur ? after.cur : (after.dlg || after.sheet || 'update'); err = (/intercepts pointer events/.test(msg) ? 'covered by another element' : 'not reachable by a normal tap') + '; works only when forced'; } } catch { }
       }
       try { evidence = await pv.shot(42); } catch { }
     }

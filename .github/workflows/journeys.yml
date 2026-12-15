@@ -13,6 +13,7 @@ on:
     - cron: '17 3 * * 1'   # weekly refresh
 permissions:
   contents: write
+  pages: write
 concurrency: { group: journeys, cancel-in-progress: true }
 jobs:
   capture:
@@ -26,6 +27,7 @@ jobs:
           - { part: journeys, shard: '0/1', name: journeys }
           - { part: staging, shard: '0/1', name: staging }
           - { part: video, shard: '0/1', name: video }
+          - { part: deep, shard: '0/1', name: deep }
           - { part: audit, shard: '0/4', name: audit-0 }
           - { part: audit, shard: '1/4', name: audit-1 }
           - { part: audit, shard: '2/4', name: audit-2 }
@@ -78,12 +80,22 @@ jobs:
           mkdir -p jr-out/assets jr-out/data jr-out/video
           for d in jr-parts/*; do cp -n "$d"/assets/* jr-out/assets/ 2>/dev/null || true; cp -n "$d"/video/* jr-out/video/ 2>/dev/null || true; cp "$d"/data/*.json jr-out/data/ 2>/dev/null || true; done
           ls jr-out/data
+          # keep the previous release for regression comparison and the history of past runs
+          if [ -f journeys/data/summary.json ]; then mkdir -p jr-out/prev && cp journeys/data/summary.json jr-out/prev/summary.json; fi
+          if [ -d journeys/history ]; then cp -R journeys/history jr-out/history; fi
           [ -f journeys-src/build.mjs ] && JR_OUT=$PWD/jr-out JR_SITE=$PWD/journeys-new node journeys-src/build.mjs || echo "no build step yet"
       - name: Publish to journeys/
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
           if [ -d journeys-new ]; then rm -rf journeys && mv journeys-new journeys; else mkdir -p journeys-raw && cp -r jr-out/data journeys-raw/; fi
           git config user.name 'Najda QA'; git config user.email 'actions@users.noreply.github.com'
           git add -A journeys
           [ -d journeys-raw ] && git add -A journeys-raw || true
-          git diff --cached --quiet || (git commit -m "journey review: regenerated ($GITHUB_SHA)" && git push)
+          if ! git diff --cached --quiet; then
+            git commit -m "journey review: regenerated ($GITHUB_SHA)"
+            for i in 1 2 3; do git pull --rebase origin main && git push && break || sleep 5; done
+            # a push made with GITHUB_TOKEN may not start the Pages build by itself: ask for it explicitly (free)
+            gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" >/dev/null 2>&1 || echo "pages build request skipped"
+          fi

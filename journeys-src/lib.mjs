@@ -30,11 +30,11 @@ export const PROBE = `(()=>{
     go(k){ st.stack=ROOTS.includes(k)||['community','cats'].includes(k)?[k]:['home',k]; st.dlg=null; st.sheet=null; st.busy=0; st.toast=''; draw(1); },
     reset(base,k){ st.f=JSON.parse(base); this.go(k); },
     state(){ const p=document.getElementById('phone'); return {cur:cur(),depth:st.stack.length,dlg:st.dlg,sheet:st.sheet,toast:st.toast,state:st.state,sig:h(p.innerHTML),f:JSON.stringify(st.f)}; },
-    controls(){ const p=document.getElementById('phone'),pr=p.getBoundingClientRect(),out=[];
+    controls(){ const hit=(e,r)=>{let w=r.width,h=r.height;for(const ps of ['::before','::after']){const cs=getComputedStyle(e,ps);if(cs.content!=='none'&&cs.position==='absolute'){const pw=parseFloat(cs.width),ph=parseFloat(cs.height);if(pw>0&&ph>0&&pw>=w*0.9&&ph>=h*0.9&&pw*ph>w*h){w=Math.max(w,pw);h=Math.max(h,ph)}}}return [w,h]}; const p=document.getElementById('phone'),pr=p.getBoundingClientRect(),out=[];
       const sel='[data-act],[data-tab],[data-sheet],button,input,textarea,select,[role=button],a[href]';
       [...p.querySelectorAll(sel)].forEach(e=>{ const r=e.getBoundingClientRect(); if(r.width<2||r.height<2||r.bottom<pr.top||r.top>pr.bottom||r.right<pr.left||r.left>pr.right) return; if(getComputedStyle(e).visibility==='hidden'||getComputedStyle(e).display==='none') return;
         const key=e.dataset.act||(e.dataset.tab?'tab:'+e.dataset.tab:e.hasAttribute('data-sheet')?'sheet:create':e.tagName.toLowerCase()+':'+(e.getAttribute('aria-label')||e.textContent||e.placeholder||'').trim().slice(0,24));
-        out.push({key,tag:e.tagName.toLowerCase(),text:(e.getAttribute('aria-label')||e.textContent||e.placeholder||'').trim().replace(/\\s+/g,' ').slice(0,40),w:Math.round(r.width),h:Math.round(r.height),named:!!((e.getAttribute('aria-label')||e.textContent||e.title||e.placeholder||'').trim())}); e.dataset.jidx=String(out.length-1); });
+        out.push({key,tag:e.tagName.toLowerCase(),text:(e.getAttribute('aria-label')||e.textContent||e.placeholder||'').trim().replace(/\\s+/g,' ').slice(0,40),w:Math.round(hit(e,r)[0]),h:Math.round(hit(e,r)[1]),named:!!((e.getAttribute('aria-label')||e.textContent||e.title||e.placeholder||'').trim())}); e.dataset.jidx=String(out.length-1); });
       return out; },
     lint(lang){ const p=document.getElementById('phone'),pg=p.querySelector('.pg')||p,r=[];
       const ctl=this.controls(); const small=ctl.filter(c=>(c.w<40||c.h<40)&&c.tag!=='input'); const unnamed=ctl.filter(c=>!c.named);

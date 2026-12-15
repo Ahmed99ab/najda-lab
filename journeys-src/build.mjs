@@ -14,12 +14,12 @@ const J = f => JSON.parse(f);
 const LAYOUT = path.join(here, 'vendor/ui-journey-review/layout.py');
 
 async function loadParts() {
-  const M = { screens: {}, desktop: {}, lint: {}, states: {}, errors: {}, audits: {}, journeys: {}, staging: {}, videos: [], clipProbe: [], metas: [] };
+  const M = { screens: {}, desktop: {}, lint: {}, states: {}, errors: {}, audits: {}, journeys: {}, staging: {}, videos: [], clipProbe: [], deep: null, metas: [] };
   for (const f of await readdir(path.join(OUT, 'data'))) {
     if (!f.endsWith('.json')) continue; const d = J(await readFile(path.join(OUT, 'data', f), 'utf8')); M.metas.push(d.meta);
     for (const k of ['screens', 'desktop', 'lint', 'states', 'errors', 'audits', 'journeys', 'staging']) if (d[k]) Object.assign(M[k], d[k]);
     for (const k of ['keys', 'caps', 'groups']) if (d[k]) M[k] = d[k];
-    if (d.videos) M.videos = d.videos; if (d.clipProbe) M.clipProbe = d.clipProbe;
+    if (d.videos) M.videos = d.videos; if (d.clipProbe) M.clipProbe = d.clipProbe; if (d.checks) M.deep = d;
   }
   return M;
 }
@@ -83,10 +83,26 @@ async function main() {
   await mkdir(path.join(SITE, 'assets'), { recursive: true }); await mkdir(path.join(SITE, 'video'), { recursive: true });
   const usedAssets = new Set(); const addAsset = f => { if (f) usedAssets.add(f); return f; };
   const summary = await summarize(M, meta, addAsset, built, problems);
+  // deep behavioural checks (clips, stories, accessibility, RTL, responsive, keyboard)
+  const D = M.deep || { checks: [], clips: [], a11y: [] }; D.checks.forEach(c => addAsset(c.evidence)); D.clips.forEach(c => addAsset(c.shot));
+  const a11yRoll = {}; for (const o of D.a11y) for (const v of o.violations || []) { const k = `${o.target}:${v.id}`; (a11yRoll[k] ||= { target: o.target, id: v.id, impact: v.impact, help: v.help, nodes: 0, screens: [], sample: v.sample }); a11yRoll[k].nodes += v.n; if (!a11yRoll[k].screens.includes(o.screen)) a11yRoll[k].screens.push(o.screen); }
+  summary.deep = { checks: D.checks, clips: D.clips, a11y: Object.values(a11yRoll), a11yRuns: D.a11y.length };
+  const auto = D.checks.filter(c => c.pass === false).map(c => ({ id: 'auto:' + c.id, sev: 'med', area: c.area, kind: 'broken', status: 'open', en: 'Check failed: ' + c.title, ar: 'فشل الفحص: ' + c.title, detail_en: c.detail, detail_ar: c.detail, evidence: ['quality'] }));
+  summary.findings = [...FINDINGS.map(f => ({ status: 'open', ...f })), ...auto];
+  // regression against the previous release
+  const prevP = path.join(OUT, 'prev', 'summary.json'); let prev = null; try { prev = JSON.parse(await readFile(prevP, 'utf8')); } catch { }
+  const cur = { dead: summary.totals.dead.length, broken: summary.totals.broken.length, small: summary.totals.lint.smallTargets, unnamed: summary.totals.lint.unnamed, noExit: summary.totals.lint.noExit.length, interactions: summary.totals.interactions, verified: summary.totals.verified, checksPass: D.checks.filter(c => c.pass === true).length, checksFail: D.checks.filter(c => c.pass === false).length, checksNot: D.checks.filter(c => c.pass === null).length };
+  const was = prev && prev.snapshot; const checkMap = Object.fromEntries(((prev && prev.deep && prev.deep.checks) || []).map(c => [c.id, c.pass]));
+  const reg = { previous: was || null, current: cur, delta: was ? Object.fromEntries(Object.keys(cur).map(k => [k, cur[k] - (was[k] ?? 0)])) : null, regressed: D.checks.filter(c => checkMap[c.id] === true && c.pass === false).map(c => c.id), fixed: D.checks.filter(c => checkMap[c.id] === false && c.pass === true).map(c => c.id), newChecks: D.checks.filter(c => !(c.id in checkMap)).map(c => c.id) };
+  summary.snapshot = cur; summary.regression = reg;
+  const hist = []; try { hist.push(...JSON.parse(await readFile(path.join(OUT, 'history', 'index.json'), 'utf8'))); } catch { }
+  hist.push({ at: meta.capturedAt, preview: meta.previewHead, staging: meta.stagingCommit, ...cur }); summary.history = hist.slice(-60);
+  await mkdir(path.join(SITE, 'history'), { recursive: true }); await writeFile(path.join(SITE, 'history', 'index.json'), JSON.stringify(summary.history));
+  await writeFile(path.join(SITE, 'history', `${String(meta.capturedAt).replace(/[:.]/g, '-')}.json`), JSON.stringify({ at: meta.capturedAt, snapshot: cur, checks: D.checks.map(c => ({ id: c.id, pass: c.pass })) }));
   for (const f of usedAssets) if (existsSync(path.join(OUT, f))) await copyFile(path.join(OUT, f), path.join(SITE, f));
   for (const v of summary.videos) if (v.file && existsSync(path.join(OUT, v.file))) await copyFile(path.join(OUT, v.file), path.join(SITE, v.file));
   await mkdir(path.join(SITE, 'data'), { recursive: true }); await writeFile(path.join(SITE, 'data', 'summary.json'), JSON.stringify(summary));
-  for (const f of ['index.html', 'app.js', 'app.css']) await copyFile(path.join(here, 'site', f), path.join(SITE, f));
+  for (const f of ['index.html', 'app.js', 'app.css', 'device-checklist.html']) await copyFile(path.join(here, 'site', f), path.join(SITE, f));
   await writeFile(path.join(SITE, '.nojekyll'), '');
   await writeFile(path.join(SITE, 'REVIEW.md'), review(summary));
   console.log('built', built.length, 'viewers; problems:', problems.length); problems.forEach(p => console.log('  -', p));

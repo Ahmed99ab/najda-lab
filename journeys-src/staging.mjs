@@ -16,8 +16,10 @@ const NA_AUTH = 'Needs a signed-in staging account; creating accounts is outside
 export const STAGING_STEPS = {
   'first-visit': [
     pg('home', 'Website landing: map and nearby cases', 'الموقع: الخريطة والبلاغات', 'REAL', '/?ux2=off', null),
-    pg('hub', 'Hub: Discover', 'الهب: اكتشف', 'REAL', '/hub', null, 'Navigation is the older Discover / Clips / Create / Services / Profile bar, not the approved Beacon bar.'),
-    pg('services', 'Hub: Services', 'الهب: الخدمات', 'REAL', '/hub/services', null),
+    pg('hub', 'Hub: Discover', 'الهب: اكتشف', 'REAL', '/hub', null, 'Approved bar: Discover / Najda Cats / Create / Network / Profile (since the navigation milestone). The legacy site at / still has the old five tabs.'),
+    pg('cats', 'Hub: Najda Cats', 'الهب: قطط نجدة', 'REAL', '/hub/cats', null),
+    pg('network', 'Hub: Network', 'الهب: الشبكة', 'REAL', '/hub/network', null),
+    pg('profile', 'Hub: Profile', 'الهب: الملف', 'REAL', '/hub/me', null, 'Guest profile; signed-in profile needs a staging account.'),
   ],
   auth: [
     pg('account', 'Website: profile tab (guest)', 'الموقع: تبويب أنا (زائر)', 'PARTIAL', '/?ux2=off', clickTab('me'), 'Sign-in UI reached; sign-up, login and reset were not submitted.'),
