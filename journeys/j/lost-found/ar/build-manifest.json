@@ -1,6 +1,6 @@
 {
   "journey": "lost-found-ar",
-  "inputSHA256": "7612098035518d6317ca6bed9d185769613d446ff1b3aae6d09716d4e9418928",
+  "inputSHA256": "24151ed8e8fd12b5a042b8619fe826ce1f6d8cb527fb1e92b0c652780c042649",
   "frameworkSHA256": {
     "build.py": "8d9ccd248e270bb6d97f41732635c24543ead437f17a76c6c1dedfadfae557c0",
     "journey.js": "deba79ef16ac554ab476c29f89136f3a82c22cb3417254fe1d431e6239d082c8",
