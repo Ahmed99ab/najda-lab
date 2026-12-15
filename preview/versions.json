@@ -1,8 +1,13 @@
 {
- "head": "69b1ab4",
+ "head": "168f29f",
  "designHead": "7bb6c27",
- "generatedAt": "2026-12-15T13:55:25.394Z",
+ "generatedAt": "2026-12-15T15:55:14.307Z",
  "versions": [
+  {
+   "id": "168f29f",
+   "at": "2026-12-15T18:54:10+03:00",
+   "subject": "preview+hub: story hold-to-pause, contrast and focus fixes; journey deep checks, video decode, regression history, device checklist"
+  },
   {
    "id": "69b1ab4",
    "at": "2026-12-15T16:54:20+03:00",
@@ -197,11 +202,6 @@
    "id": "91f0fe1",
    "at": "2026-12-14T20:35:28+03:00",
    "subject": "lab: preview — language-safe theme and service labels"
-  },
-  {
-   "id": "28dc86e",
-   "at": "2026-12-14T20:34:42+03:00",
-   "subject": "lab: preview — settings uses real string keys"
   }
  ],
  "builds": [
