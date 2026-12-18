@@ -29,6 +29,7 @@ jobs:
           - { part: video, shard: '0/1', name: video }
           - { part: deep, shard: '0/1', name: deep }
           - { part: auth, shard: '0/1', name: auth }
+          - { part: uij, shard: '0/1', name: uij }
           - { part: audit, shard: '0/4', name: audit-0 }
           - { part: audit, shard: '1/4', name: audit-1 }
           - { part: audit, shard: '2/4', name: audit-2 }

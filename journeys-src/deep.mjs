@@ -87,6 +87,36 @@ async function clipsApi(browser, log) {
   await ctx.close(); log('clips api done');
 }
 
+// ---------- the 18 interactions the generic audit could not click (continuously re-rendering map/board screens): each one is driven by a semantic selector, one at a time,
+// and must change state (screen markup, st.f, toast, dialog or a new tab). A disabled-until-valid control is driven through its prerequisite first.
+async function interactions(browser, log) {
+  const ctx = await browser.newContext({ viewport: { width: 480, height: 900 }, deviceScaleFactor: 1 }); const page = await ctx.newPage(); const pv = new PV(page); await pv.open({ lang: 'en', mode: 'dark', signed: true });
+  const snap = () => page.evaluate(() => ({ h: document.querySelector('#phone').innerHTML.length + ':' + document.querySelector('#phone').innerHTML.slice(0, 4000).split('').reduce((a, c) => (a * 31 + c.charCodeAt(0)) | 0, 7), f: JSON.stringify(st.f), t: (document.querySelector('.toast') || {}).textContent || '', s: st.state }));
+  const one = async (id, title, screen, find, prep) => {
+    try {
+      await pv.go(screen); await sleep(900); if (prep) { await page.evaluate(prep); await sleep(3200); }
+      const has = await page.evaluate(find => { const el = (new Function('return (' + find + ')()'))(); if (!el) return false; el.setAttribute('data-uij', '1'); return true; }, find); if (!has) { add('int.' + id, 'Interactions', title, false, 'control not found'); return; }
+      const dis = await page.evaluate(() => document.querySelector('[data-uij]').disabled === true); const b = await snap(); const pop = []; ctx.on('page', p => pop.push(p));
+      await page.evaluate(() => document.querySelector('[data-uij]').click()); await sleep(900); const a = await snap(); const href = await page.evaluate(() => { const e = document.querySelector('[data-uij]'); return e && e.tagName === 'A' ? e.href + '|' + e.target + '|' + e.rel : ''; });
+      const changed = a.h !== b.h || a.f !== b.f || (a.t && a.t !== b.t) || a.s !== b.s; const ext = href && /^https:\/\//.test(href.split('|')[0]) && /_blank/.test(href) && /noopener/.test(href);
+      add('int.' + id, 'Interactions', title, !dis && (changed || ext), ext ? `external link ${href.split('|')[0].slice(0, 40)} opens in a new tab with noopener` : changed ? `state changed (${a.t ? 'toast: ' + a.t.slice(0, 40) : 'markup/state updated'})` : dis ? 'control disabled' : 'no change after click');
+    } catch (e) { add('int.' + id, 'Interactions', title, false, 'error: ' + String(e.message).slice(0, 120)); }
+  };
+  const byText = (re) => `() => [...document.querySelectorAll('#phone button')].find(b => ${re}.test((b.getAttribute('aria-label') || b.textContent).trim()))`;
+  for (const sc of ['map', 'umap']) {
+    await one(sc + '.chip-adoption', `${sc}: Adoption filter chip toggles the map layer`, sc, byText('/^Adoption/'));
+    await one(sc + '.chip-lost', `${sc}: Lost & found filter chip toggles the map layer`, sc, byText('/^Lost & found/'));
+    await one(sc + '.zoom-in', `${sc}: Zoom in`, sc, byText('/Zoom in/i'));
+    await one(sc + '.zoom-out', `${sc}: Zoom out`, sc, byText('/Zoom out/i'));
+    await one(sc + '.osm', `${sc}: OpenStreetMap attribution link`, sc, `() => document.querySelector('#phone a[href*="openstreetmap"]')`);
+  }
+  await one('adoptf.vac', 'Adoption form: vaccinated toggle', 'adoptf', `() => document.querySelector('[data-act="tog:vac"]')`);
+  await one('clip.submit', 'Share a clip: Submit works once a clip is prepared (disabled before)', 'clip', `() => document.querySelector('[data-act="submit:clip"]')`, `() => document.querySelector('[data-act^="clipprep"]').click()`);
+  for (let i = 1; i <= 5; i++) await one('board.sel' + i, `Board: open case sd-case-00${i}`, 'board', `() => document.querySelector('[data-act="sel:sd-case-00${i}"]')`);
+  await one('catp.lostmode', 'My cat: Lost Mode action', 'catp', `() => document.querySelector('[data-act="go:lostmode"]')`);
+  log('interactions done'); await ctx.close();
+}
+
 // ---------- broken image requests on staging, with the initiator stack from CDP (root-cause evidence)
 async function images(browser, log) {
   const rows = [];
@@ -147,6 +177,6 @@ async function a11y(browser, log) {
 }
 export async function partDeep(browser, { log }) {
   const out = { checks: R, clips: [], a11y: [] };
-  for (const [name, fn] of [['clips', clips], ['stories', stories], ['clipsApi', clipsApi], ['images', images], ['a11y', a11y]]) { try { const r = await fn(browser, log); if (name === 'clips') out.clips = r; if (name === 'a11y') out.a11y = r; } catch (e) { add(name + '.crash', name, name + ' deep test crashed', false, String(e.message).split('\n')[0]); } }
+  for (const [name, fn] of [['clips', clips], ['stories', stories], ['interactions', interactions], ['clipsApi', clipsApi], ['images', images], ['a11y', a11y]]) { try { const r = await fn(browser, log); if (name === 'clips') out.clips = r; if (name === 'a11y') out.a11y = r; } catch (e) { add(name + '.crash', name, name + ' deep test crashed', false, String(e.message).split('\n')[0]); } }
   return out;
 }
