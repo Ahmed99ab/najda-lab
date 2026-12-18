@@ -19,7 +19,7 @@ export async function partUij(browser, { log }) {
     await page.goto(`${STAGING}/hub/me/cat`, { waitUntil: 'domcontentloaded' }).catch(() => {}); await page.waitForSelector('[data-compose="cat"]', { timeout: 45000 }).catch(() => {});
     await step(P('ui.cat-create'), 'Pet Pass (UI)', 'Owner adds a cat through the real form and sees it in the list' + T, async () => {
       await page.click('[data-compose="cat"]'); await page.waitForSelector('[data-sform] [name="name"]', { timeout: 15000 }); await page.fill('[data-sform] [name="name"]', name); await page.fill('[data-sform] [name="personality"]', 'synthetic QA cat');
-      await page.evaluate(() => document.querySelector('[data-sform]').requestSubmit()); await page.waitForFunction(n => document.body.innerText.includes(n), name, { timeout: 30000 }); return { ok: true, detail: `cat ${name} listed`, page }; });
+      await page.click('[data-sform] button.go'); await page.waitForFunction(n => document.body.innerText.includes(n), name, { timeout: 30000 }); return { ok: true, detail: `cat ${name} listed`, page }; });
     await step(P('ui.pass-panel'), 'Pet Pass (UI)', 'Opening the cat shows the Pet Pass panel with a share link' + T, async () => {
       await page.evaluate(n => { const c = [...document.querySelectorAll('[data-scat],.hs-card')].find(e => e.innerText.includes(n)); (c.closest('[data-scat]') || c).click(); }, name); await page.waitForSelector('.hs-pass [data-ppcopy]', { timeout: 30000 });
       link = await page.evaluate(() => document.querySelector('[data-ppcopy]').dataset.ppcopy); return { ok: /\/pass\?c=\d+&k=\w{12,}/.test(link), detail: link.replace(/k=.*/, 'k=<redacted>'), page }; });
