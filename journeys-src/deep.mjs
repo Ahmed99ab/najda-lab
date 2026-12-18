@@ -74,10 +74,20 @@ async function images(browser, log) {
     const ctx = await browser.newContext({ viewport: M, locale: 'ar-SA' }); const page = await ctx.newPage(); const cdp = await ctx.newCDPSession(page); await cdp.send('Network.enable'); const init = {};
     cdp.on('Network.requestWillBeSent', e => { if (e.type === 'Image') init[e.requestId] = { url: e.request.url, stack: ((e.initiator.stack && e.initiator.stack.callFrames) || []).slice(0, 4).map(f => `${f.functionName || '?'}@${(f.url || '').split('/').pop()}:${f.lineNumber}`).join(' < '), type: e.initiator.type, from: e.initiator.url ? e.initiator.url.split('/').pop() : '' }; });
     cdp.on('Network.responseReceived', e => { if (e.type === 'Image' && e.response.status >= 400 && init[e.requestId]) rows.push({ page: p, status: e.response.status, ...init[e.requestId] }); });
-    await page.goto(STAGING + p, { waitUntil: 'domcontentloaded', timeout: 45000 }).catch(() => {}); await sleep(9000); await ctx.close();
+    await page.addInitScript(() => {
+      window.__bi = []; const bad = v => /(^|["'(\s])\/https?:\/\//.test(String(v)) || /workers\.dev\/https?:/.test(String(v)); const rec = (k, v) => { if (bad(v)) window.__bi.push(k + ' ' + String(v).slice(0, 140) + ' @' + (new Error().stack || '').split('\n').slice(2, 5).map(x => x.trim().slice(0, 80)).join(' < ')); };
+      const sa = Element.prototype.setAttribute; Element.prototype.setAttribute = function (k, v) { rec('setAttribute ' + k, v); return sa.call(this, k, v); };
+      const d = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src'); Object.defineProperty(HTMLImageElement.prototype, 'src', { set(v) { rec('img.src', v); d.set.call(this, v); }, get() { return d.get.call(this); } });
+      const ih = Object.getOwnPropertyDescriptor(Element.prototype, 'innerHTML'); Object.defineProperty(Element.prototype, 'innerHTML', { set(v) { rec('innerHTML', v); ih.set.call(this, v); }, get() { return ih.get.call(this); } });
+      const ia = Element.prototype.insertAdjacentHTML; Element.prototype.insertAdjacentHTML = function (w, h) { rec('insertAdjacentHTML', h); return ia.call(this, w, h); };
+      const st = CSSStyleDeclaration.prototype.setProperty; CSSStyleDeclaration.prototype.setProperty = function (k, v, i) { rec('style.' + k, v); return st.call(this, k, v, i); };
+    });
+    await page.goto(STAGING + p, { waitUntil: 'domcontentloaded', timeout: 45000 }).catch(() => {}); await sleep(9000);
+    const wh = await page.evaluate(() => window.__bi || []).catch(() => []); wh.slice(0, 2).forEach(x => rows.push({ page: p, status: 'src', url: x, stack: '', type: 'writer' }));
+    await ctx.close();
   }
   const uniq = [...new Map(rows.map(r => [r.url, r])).values()];
-  add('images.no-404', 'Images', 'No image request on the staging pages returns an error', uniq.length === 0, uniq.map(r => `${r.status} ${r.url.slice(-70)} <= ${r.type} ${r.stack || r.from}`).join(' || ') || 'none');
+  add('images.no-404', 'Images', 'No image request on the staging pages returns an error', uniq.length === 0, rows.slice(0, 6).map(r => `[${r.page}] ${r.status} ${r.type === 'writer' ? r.url : r.url.slice(-70) + ' <= ' + r.type + ' ' + (r.stack || r.from)}`).join(' || ') || 'none');
   log('images done');
 }
 

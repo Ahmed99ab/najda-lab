@@ -19,7 +19,7 @@ async function loadParts() {
     if (!f.endsWith('.json')) continue; const d = J(await readFile(path.join(OUT, 'data', f), 'utf8')); M.metas.push(d.meta);
     for (const k of ['screens', 'desktop', 'lint', 'states', 'errors', 'audits', 'journeys', 'staging']) if (d[k]) Object.assign(M[k], d[k]);
     for (const k of ['keys', 'caps', 'groups']) if (d[k]) M[k] = d[k];
-    if (d.videos) M.videos = d.videos; if (d.clipProbe) M.clipProbe = d.clipProbe; if (d.checks) M.deep = d; if (d.videocheck) M.videocheck = d.videocheck;
+    if (d.videos) M.videos = d.videos; if (d.clipProbe) M.clipProbe = d.clipProbe; if (d.checks) { M.deep = M.deep || { checks: [], clips: [], a11y: [] }; M.deep.checks.push(...d.checks); M.deep.clips.push(...(d.clips || [])); M.deep.a11y.push(...(d.a11y || [])); } if (d.videocheck) M.videocheck = d.videocheck;
   }
   return M;
 }
@@ -82,6 +82,7 @@ async function main() {
   // gallery + dashboard assets
   await mkdir(path.join(SITE, 'assets'), { recursive: true }); await mkdir(path.join(SITE, 'video'), { recursive: true });
   const usedAssets = new Set(); const addAsset = f => { if (f) usedAssets.add(f); return f; };
+  if (Object.keys(M.screens).length < 84) { console.error('refusing to publish: only ' + Object.keys(M.screens).length + ' of 84 screens captured (partial run); the previous site stays live'); process.exit(3); }
   const summary = await summarize(M, meta, addAsset, built, problems);
   // deep behavioural checks (clips, stories, accessibility, RTL, responsive, keyboard)
   const D = M.deep || { checks: [], clips: [], a11y: [] }; D.checks.forEach(c => addAsset(c.evidence)); D.clips.forEach(c => addAsset(c.shot));

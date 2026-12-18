@@ -105,6 +105,7 @@ const parts = { matrix: partMatrix, audit: partAudit, journeys: partJourneys, st
 async function main() {
   await ensureDirs();
   if (part === 'video') { const { partVideo } = await import('./video.mjs'); const b = await launch(); const r = await partVideo(b, { log }); await b.close(); return finish(r); }
+  if (part === 'auth') { const { partAuth } = await import('./auth.mjs'); return finish(await partAuth({ log })); }
   if (part === 'deep') { const { partDeep } = await import('./deep.mjs'); const b = await launch(); const r = await partDeep(b, { log }); await b.close(); return finish(r); }
   const fn = parts[part]; if (!fn) throw new Error('unknown part ' + part);
   const browser = await launch(); const r = await fn(browser); await browser.close(); await finish(r);
