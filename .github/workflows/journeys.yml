@@ -93,7 +93,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
-          if [ -f journeys-new/data/summary.json ] && [ -f journeys-new/index.html ]; then rm -rf journeys && mv journeys-new journeys; else rm -rf journeys-new; mkdir -p journeys-raw && cp -r jr-out/data journeys-raw/; fi
+          bash journeys-src/publish-guard.sh
+          if [ ! -d journeys-new ] && [ ! -f journeys/index.html ]; then echo 'no dashboard to publish'; exit 1; fi
           git config user.name 'Najda QA'; git config user.email 'actions@users.noreply.github.com'
           git add -A journeys
           if [ "$(git diff --cached --diff-filter=D --name-only | wc -l)" -gt 600 ]; then echo 'mass deletion detected: aborting publish'; git reset -q; exit 1; fi
