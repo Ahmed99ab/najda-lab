@@ -87,15 +87,16 @@ jobs:
           # keep the previous release for regression comparison and the history of past runs
           if [ -f journeys/data/summary.json ]; then mkdir -p jr-out/prev && cp journeys/data/summary.json jr-out/prev/summary.json; fi
           if [ -d journeys/history ]; then cp -R journeys/history jr-out/history; fi
-          [ -f journeys-src/build.mjs ] && JR_OUT=$PWD/jr-out JR_SITE=$PWD/journeys-new node journeys-src/build.mjs || echo "no build step yet"
+          JR_OUT=$PWD/jr-out JR_SITE=$PWD/journeys-new node journeys-src/build.mjs || { echo "BUILD REFUSED/FAILED: the published dashboard is left untouched"; rm -rf journeys-new; }
       - name: Publish to journeys/
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
-          if [ -d journeys-new ]; then rm -rf journeys && mv journeys-new journeys; else mkdir -p journeys-raw && cp -r jr-out/data journeys-raw/; fi
+          if [ -f journeys-new/data/summary.json ] && [ -f journeys-new/index.html ]; then rm -rf journeys && mv journeys-new journeys; else rm -rf journeys-new; mkdir -p journeys-raw && cp -r jr-out/data journeys-raw/; fi
           git config user.name 'Najda QA'; git config user.email 'actions@users.noreply.github.com'
           git add -A journeys
+          if [ "$(git diff --cached --diff-filter=D --name-only | wc -l)" -gt 600 ]; then echo 'mass deletion detected: aborting publish'; git reset -q; exit 1; fi
           [ -d journeys-raw ] && git add -A journeys-raw || true
           if ! git diff --cached --quiet; then
             git commit -m "journey review: regenerated ($GITHUB_SHA)"
