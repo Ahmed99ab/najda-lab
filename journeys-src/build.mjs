@@ -6,7 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { JOURNEYS } from './defs.mjs';
 import { STAGING_STEPS } from './staging.mjs';
-import { FINDINGS } from './findings.mjs';
+import { FINDINGS, CAPABILITIES } from './findings.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.resolve(process.env.JR_OUT || 'jr-out'), SITE = path.resolve(process.env.JR_SITE || 'journeys-new');
@@ -89,6 +89,7 @@ async function main() {
   const a11yRoll = {}; for (const o of D.a11y) for (const v of o.violations || []) { const k = `${o.target}:${v.id}`; (a11yRoll[k] ||= { target: o.target, id: v.id, impact: v.impact, help: v.help, nodes: 0, screens: [], sample: v.sample }); a11yRoll[k].nodes += v.n; if (!a11yRoll[k].screens.includes(o.screen)) a11yRoll[k].screens.push(o.screen); }
   summary.deep = { checks: D.checks, clips: D.clips, a11y: Object.values(a11yRoll), a11yRuns: D.a11y.length };
   const auto = D.checks.filter(c => c.pass === false).map(c => ({ id: 'auto:' + c.id, sev: 'med', area: c.area, kind: 'broken', status: 'open', en: 'Check failed: ' + c.title, ar: 'فشل الفحص: ' + c.title, detail_en: c.detail, detail_ar: c.detail, evidence: ['quality'] }));
+  summary.capabilities = CAPABILITIES;
   summary.findings = [...FINDINGS.map(f => ({ status: 'open', ...f })), ...auto];
   // regression against the previous release
   const prevP = path.join(OUT, 'prev', 'summary.json'); let prev = null; try { prev = JSON.parse(await readFile(prevP, 'utf8')); } catch { }

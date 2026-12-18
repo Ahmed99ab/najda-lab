@@ -29,3 +29,18 @@ export const FINDINGS = [
   F('low', 'Not tested', 'NOT TESTED', 'open', 'Everything that needs a physical device', 'كل ما يحتاج جهازاً فعلياً',
     'See the separate Device checklist (camera, GPS, push, share sheets, wallet, Telegram in-app, Safari/Firefox, real network loss, native Instant Update and rollback, screen readers).', 'راجع قائمة الأجهزة.', ['device-checklist.html'], null),
 ];
+
+// Capability classes, assigned from observed behaviour only. FUNCTIONAL = state change + persistence + authorization observed against staging.
+// A disabled button or an explanatory toast is never FUNCTIONAL.
+export const CAPABILITIES = [
+  ['Discussions: publish, read back, delete', 'FUNCTIONAL', 'auth.disc-create/persist/delete: real staging writes, 403 for non-owners'],
+  ['Likes, comments, follows', 'FUNCTIONAL', 'auth.like (count returned), auth.comment, auth.follow against the staging API'],
+  ['Account deletion with content erase', 'FUNCTIONAL', 'auth.cleanup: server erase + identity removal'],
+  ['Cat profile (base of Pet Pass)', 'PARTIAL', 'create + read back works (auth.pet-profile); QR, privacy levels, timeline, health records and reminders are shown only in the preview'],
+  ['Pet Pass health records and reminders', 'SIMULATED', 'preview screens with sample data; no staging flow driven yet'],
+  ['Persistent Radar (alerts near me)', 'PARTIAL', 'subscribe UI exists on staging; delivery of a notification is not verified (needs a device)'],
+  ['Lost Mode on a cat profile', 'SIMULATED', 'preview only; the public lost-cat report flow exists on staging but was not driven by the authenticated lane'],
+  ['Stories viewer (progress, hold, swipe, like, share)', 'SIMULATED', 'verified in the preview; staging story publishing not driven yet'],
+  ['Clips playback, autoplay, off-screen pause', 'BLOCKED', 'YouTube embeds: playback is not observable across origins; device checklist'],
+  ['Push notifications, microphone, camera, haptics', 'BLOCKED', 'physical device required'],
+];
