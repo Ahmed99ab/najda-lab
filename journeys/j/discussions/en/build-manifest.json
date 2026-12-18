@@ -1,6 +1,6 @@
 {
   "journey": "discussions-en",
-  "inputSHA256": "47c7ce1784296b1f8244e1ae9db835b8de55ea2f9d2fcf3af551ae32c9e558ec",
+  "inputSHA256": "941bdc9b023385f8b1d4b51bbea012eb832c368f647f02fbc9ae3b823e64168d",
   "frameworkSHA256": {
     "build.py": "8d9ccd248e270bb6d97f41732635c24543ead437f17a76c6c1dedfadfae557c0",
     "journey.js": "deba79ef16ac554ab476c29f89136f3a82c22cb3417254fe1d431e6239d082c8",

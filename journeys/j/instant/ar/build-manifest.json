@@ -1,6 +1,6 @@
 {
   "journey": "instant-ar",
-  "inputSHA256": "442b84951790017413ea0f3ab767ccb4c7b78257b4a47c29dcded8b54ffa477a",
+  "inputSHA256": "818ad4a39a55315a95c23758c6c5f602ea364341b935b6e3e88afc0c25a1afe4",
   "frameworkSHA256": {
     "build.py": "8d9ccd248e270bb6d97f41732635c24543ead437f17a76c6c1dedfadfae557c0",
     "journey.js": "deba79ef16ac554ab476c29f89136f3a82c22cb3417254fe1d431e6239d082c8",
