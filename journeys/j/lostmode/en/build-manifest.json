@@ -1,6 +1,6 @@
 {
   "journey": "lostmode-en",
-  "inputSHA256": "e958f8e29ff1db7a2230291b762861761171c04e918d50e405be9a072feefa5b",
+  "inputSHA256": "c5edce503223ceca2f373e56c95502a9db9a1c3ecce9c23f468135cbc630fe12",
   "frameworkSHA256": {
     "build.py": "8d9ccd248e270bb6d97f41732635c24543ead437f17a76c6c1dedfadfae557c0",
     "journey.js": "deba79ef16ac554ab476c29f89136f3a82c22cb3417254fe1d431e6239d082c8",
