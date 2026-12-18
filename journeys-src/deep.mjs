@@ -67,6 +67,26 @@ async function stories(browser, log) {
 }
 
 
+
+// ---------- Clips with the YouTube iframe API: the page's players have enablejsapi=1, so state arrives as postMessage infoDelivery (1 playing, 2 paused, 3 buffering).
+// Chrome headless may block YouTube (network/consent); then everything stays NOT TESTED with the reason, never faked.
+async function clipsApi(browser, log) {
+  const ctx = await browser.newContext({ viewport: M, hasTouch: true, isMobile: true, locale: 'en-US' }); const page = await ctx.newPage();
+  await page.addInitScript(() => { window.__yt = {}; addEventListener('message', ev => { try { const d = typeof ev.data === 'string' ? JSON.parse(ev.data) : ev.data; const st = d && d.info && d.info.playerState; if (st === undefined) return; const fr = [...document.querySelectorAll('iframe.hc-if')].find(f => f.contentWindow === ev.source); if (!fr) return; const sl = fr.closest('.hc-s'); const idx = [...document.querySelectorAll('.hc-s')].indexOf(sl); (window.__yt[idx] ||= []).push([Date.now(), st]); } catch { } }); });
+  await page.goto(`${STAGING}/hub/clips`, { waitUntil: 'domcontentloaded', timeout: 45000 }).catch(() => {}); await page.waitForSelector('.hc-s', { timeout: 60000 }).catch(() => {}); await sleep(1500);
+  await page.evaluate(() => { const f = document.querySelector('iframe.hc-if'); if (f) f.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), '*'); });
+  const last = i => page.evaluate(k => { const a = window.__yt[k] || []; return a.length ? a[a.length - 1][1] : null; }, i);
+  const ifc = () => page.evaluate(() => document.querySelectorAll('iframe.hc-if').length);
+  let st0 = null; for (let k = 0; k < 25 && st0 !== 1; k++) { await sleep(1000); st0 = await last(0); }
+  const observable = st0 !== null;
+  if (!observable) { for (const id of ['clips.api-playing', 'clips.api-swipe-pause', 'clips.api-cleanup']) add(id, 'Clips (player API)', id, null, 'No player state messages arrived from YouTube in the headless browser (embed blocked or consent): NOT TESTED here, device checklist'); await ctx.close(); return; }
+  add('clips.api-playing', 'Clips (player API)', 'The visible clip is actually playing (playerState 1) after autoplay with mute', st0 === 1, `state of clip 1 after load: ${st0}`, await shot(page));
+  const res = []; for (let i = 1; i <= 3; i++) { await page.evaluate(k => { const s = document.querySelectorAll('.hc-s'); s[0].parentElement.scrollTo({ top: s[k].offsetTop, behavior: 'instant' }); }, i); let cur = null; for (let k = 0; k < 20 && cur !== 1; k++) { await sleep(1000); cur = await last(i); } await sleep(1500); res.push({ i, cur, prev: await last(i - 1), iframes: await ifc() }); }
+  add('clips.api-swipe-pause', 'Clips (player API)', 'After swiping, the new clip plays and the previous one is paused (never two playing)', res.every(r => r.cur === 1 && r.prev !== 1), res.map(r => `→#${r.i + 1}: now=${r.cur} prev=${r.prev}`).join(' | '));
+  add('clips.api-cleanup', 'Clips (player API)', 'Players are cleaned up: no more than 3 iframes stay alive', Math.max(...res.map(r => r.iframes)) <= 3, `iframes alive: ${res.map(r => r.iframes).join(',')}`);
+  await ctx.close(); log('clips api done');
+}
+
 // ---------- broken image requests on staging, with the initiator stack from CDP (root-cause evidence)
 async function images(browser, log) {
   const rows = [];
@@ -127,6 +147,6 @@ async function a11y(browser, log) {
 }
 export async function partDeep(browser, { log }) {
   const out = { checks: R, clips: [], a11y: [] };
-  for (const [name, fn] of [['clips', clips], ['stories', stories], ['images', images], ['a11y', a11y]]) { try { const r = await fn(browser, log); if (name === 'clips') out.clips = r; if (name === 'a11y') out.a11y = r; } catch (e) { add(name + '.crash', name, name + ' deep test crashed', false, String(e.message).split('\n')[0]); } }
+  for (const [name, fn] of [['clips', clips], ['stories', stories], ['clipsApi', clipsApi], ['images', images], ['a11y', a11y]]) { try { const r = await fn(browser, log); if (name === 'clips') out.clips = r; if (name === 'a11y') out.a11y = r; } catch (e) { add(name + '.crash', name, name + ' deep test crashed', false, String(e.message).split('\n')[0]); } }
   return out;
 }
