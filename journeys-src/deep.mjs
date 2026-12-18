@@ -66,6 +66,21 @@ async function stories(browser, log) {
   await ctx.close(); log('stories done');
 }
 
+
+// ---------- broken image requests on staging, with the initiator stack from CDP (root-cause evidence)
+async function images(browser, log) {
+  const rows = [];
+  for (const p of ['/', '/hub', '/hub/cats', '/hub/network', '/hub/clips']) {
+    const ctx = await browser.newContext({ viewport: M, locale: 'ar-SA' }); const page = await ctx.newPage(); const cdp = await ctx.newCDPSession(page); await cdp.send('Network.enable'); const init = {};
+    cdp.on('Network.requestWillBeSent', e => { if (e.type === 'Image') init[e.requestId] = { url: e.request.url, stack: ((e.initiator.stack && e.initiator.stack.callFrames) || []).slice(0, 4).map(f => `${f.functionName || '?'}@${(f.url || '').split('/').pop()}:${f.lineNumber}`).join(' < '), type: e.initiator.type, from: e.initiator.url ? e.initiator.url.split('/').pop() : '' }; });
+    cdp.on('Network.responseReceived', e => { if (e.type === 'Image' && e.response.status >= 400 && init[e.requestId]) rows.push({ page: p, status: e.response.status, ...init[e.requestId] }); });
+    await page.goto(STAGING + p, { waitUntil: 'domcontentloaded', timeout: 45000 }).catch(() => {}); await sleep(9000); await ctx.close();
+  }
+  const uniq = [...new Map(rows.map(r => [r.url, r])).values()];
+  add('images.no-404', 'Images', 'No image request on the staging pages returns an error', uniq.length === 0, uniq.map(r => `${r.status} ${r.url.slice(-70)} <= ${r.type} ${r.stack || r.from}`).join(' || ') || 'none');
+  log('images done');
+}
+
 // ---------- accessibility, contrast, RTL, responsive, keyboard
 async function axeRun(page, rules) { await page.addScriptTag({ path: require.resolve('axe-core/axe.min.js') }); return page.evaluate(async (r) => { const res = await axe.run(document, r ? { runOnly: r } : {}); return res.violations.map(v => ({ id: v.id, impact: v.impact, n: v.nodes.length, help: v.help, sample: v.nodes[0] && v.nodes[0].target.join(' ').slice(0, 90) })); }, rules || null); }
 async function a11y(browser, log) {
@@ -102,6 +117,6 @@ async function a11y(browser, log) {
 }
 export async function partDeep(browser, { log }) {
   const out = { checks: R, clips: [], a11y: [] };
-  for (const [name, fn] of [['clips', clips], ['stories', stories], ['a11y', a11y]]) { try { const r = await fn(browser, log); if (name === 'clips') out.clips = r; if (name === 'a11y') out.a11y = r; } catch (e) { add(name + '.crash', name, name + ' deep test crashed', false, String(e.message).split('\n')[0]); } }
+  for (const [name, fn] of [['clips', clips], ['stories', stories], ['images', images], ['a11y', a11y]]) { try { const r = await fn(browser, log); if (name === 'clips') out.clips = r; if (name === 'a11y') out.a11y = r; } catch (e) { add(name + '.crash', name, name + ' deep test crashed', false, String(e.message).split('\n')[0]); } }
   return out;
 }
