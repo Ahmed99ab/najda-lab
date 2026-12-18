@@ -1,8 +1,13 @@
 {
- "head": "84387db",
+ "head": "17cca9b",
  "designHead": "7bb6c27",
- "generatedAt": "2026-12-15T16:24:16.589Z",
+ "generatedAt": "2026-12-18T13:38:53.967Z",
  "versions": [
+  {
+   "id": "17cca9b",
+   "at": "2026-12-18T16:37:56+03:00",
+   "subject": "staging root unified with Beacon nav, clips: adjacent players load paused, touch targets; regression tests"
+  },
   {
    "id": "84387db",
    "at": "2026-12-15T19:22:41+03:00",
@@ -197,11 +202,6 @@
    "id": "9c2ca1c",
    "at": "2026-12-14T22:52:35+03:00",
    "subject": "lab: preview — Najda Network (Radar, Matches, Deals, Live, Discussions, Communities), permanent links"
-  },
-  {
-   "id": "1206c6b",
-   "at": "2026-12-14T20:36:33+03:00",
-   "subject": "lab: preview — pass photo frame eyes position"
   }
  ],
  "builds": [
