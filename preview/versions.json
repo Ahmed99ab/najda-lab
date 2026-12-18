@@ -1,8 +1,13 @@
 {
- "head": "80b5bb4",
+ "head": "aeced5c",
  "designHead": "7bb6c27",
- "generatedAt": "2026-12-18T16:34:50.118Z",
+ "generatedAt": "2026-12-18T19:58:28.343Z",
  "versions": [
+  {
+   "id": "aeced5c",
+   "at": "2026-12-18T22:57:33+03:00",
+   "subject": "chore(preview): refresh live snapshot after the finish batch"
+  },
   {
    "id": "80b5bb4",
    "at": "2026-12-18T19:32:59+03:00",
@@ -197,11 +202,6 @@
    "id": "2aa2ca1",
    "at": "2026-12-14T22:56:43+03:00",
    "subject": "lab: Network implementation plan and evidence"
-  },
-  {
-   "id": "eea417b",
-   "at": "2026-12-14T22:54:59+03:00",
-   "subject": "lab: preview — Network tile contrast uses theme tokens"
   }
  ],
  "builds": [
