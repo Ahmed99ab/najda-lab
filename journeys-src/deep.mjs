@@ -94,7 +94,7 @@ async function interactions(browser, log) {
   const snap = () => page.evaluate(() => ({ h: document.querySelector('#phone').innerHTML.length + ':' + document.querySelector('#phone').innerHTML.slice(0, 4000).split('').reduce((a, c) => (a * 31 + c.charCodeAt(0)) | 0, 7), f: JSON.stringify(st.f), t: (document.querySelector('.toast') || {}).textContent || '', s: st.state }));
   const one = async (id, title, screen, find, prep) => {
     try {
-      await pv.go(screen); await sleep(900); if (prep) { await page.evaluate(prep); await sleep(3200); }
+      await pv.go(screen); await sleep(900); if (prep) { await page.evaluate(`(${prep})()`); await sleep(3500); }
       const has = await page.evaluate(find => { const el = (new Function('return (' + find + ')()'))(); if (!el) return false; el.setAttribute('data-uij', '1'); return true; }, find); if (!has) { add('int.' + id, 'Interactions', title, false, 'control not found'); return; }
       const dis = await page.evaluate(() => document.querySelector('[data-uij]').disabled === true); const b = await snap(); const pop = []; ctx.on('page', p => pop.push(p));
       await page.evaluate(() => document.querySelector('[data-uij]').click()); await sleep(900); const a = await snap(); const href = await page.evaluate(() => { const e = document.querySelector('[data-uij]'); return e && e.tagName === 'A' ? e.href + '|' + e.target + '|' + e.rel : ''; });

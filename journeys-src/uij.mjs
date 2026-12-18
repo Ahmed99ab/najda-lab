@@ -5,10 +5,11 @@ import { STAGING, saveAsset, sleep } from './lib.mjs';
 const R = []; const add = (id, area, title, pass, detail, evidence) => { R.push({ id, area, title, pass, detail: String(detail ?? '').slice(0, 300), evidence: evidence || null }); return pass; };
 const M = { width: 390, height: 844 };
 const shot = async page => saveAsset(await page.screenshot({ type: 'jpeg', quality: 55, animations: 'disabled' }));
-const step = async (id, area, title, fn) => { try { const r = await fn(); add(id, area, title, !!r.ok, r.detail, r.page ? await shot(r.page) : null); return r.ok; } catch (e) { add(id, area, title, false, 'error: ' + String(e.message).split('\n')[0].slice(0, 200)); return false; } };
+let CUR = null;
+const step = async (id, area, title, fn) => { try { const r = await fn(); add(id, area, title, !!r.ok, r.detail, r.page ? await shot(r.page) : null); return r.ok; } catch (e) { let ev = null, txt = ''; try { if (CUR) { ev = await shot(CUR); txt = ' | page: ' + (await CUR.evaluate(() => document.body.innerText.slice(0, 120).replace(/\n+/g, ' / '))); } } catch { } add(id, area, title, false, 'error: ' + String(e.message).split('\n')[0].slice(0, 130) + txt, ev); return false; } };
 export async function partUij(browser, { log }) {
   for (const scheme of ['light', 'dark']) {
-    const ctx = await browser.newContext({ viewport: M, hasTouch: true, isMobile: true, locale: 'ar-SA', colorScheme: scheme }); const page = await ctx.newPage(); const T = scheme === 'light' ? '' : ' (dark mode)', P = id => (scheme === 'light' ? '' : 'dark.') + id;
+    const ctx = await browser.newContext({ viewport: M, hasTouch: true, isMobile: true, locale: 'ar-SA', colorScheme: scheme }); const page = await ctx.newPage(); CUR = page; const T = scheme === 'light' ? '' : ' (dark mode)', P = id => (scheme === 'light' ? '' : 'dark.') + id;
     let code = '', link = '';
     const name = 'Uij' + Date.now().toString(36).slice(-6);
     await page.goto(`${STAGING}/hub/me/cat`, { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => {}); await sleep(5000);
@@ -38,7 +39,7 @@ export async function partUij(browser, { log }) {
     }
     await step(P('ui.radar'), 'Radar (UI)', 'Radar: save a search in the hub screen, it persists after reload, and can be deleted' + T, async () => {
       await page.goto(`${STAGING}/hub/services/radar`, { waitUntil: 'domcontentloaded' }); await page.waitForSelector('#hbRq', { timeout: 45000 }); await page.fill('#hbRq', 'قطة بيضاء ' + name); await page.click('#hbAlert'); await page.waitForSelector('#hbRmine li', { timeout: 25000 });
-      await page.reload({ waitUntil: 'domcontentloaded' }); await page.waitForSelector('#hbRmine li', { timeout: 30000 }); const listed = await page.evaluate(n => document.querySelector('#hbRmine').innerText.includes(n), name); const sh = await shot(page);
+      await page.reload({ waitUntil: 'domcontentloaded' }); await page.waitForSelector('#hbRmine li', { timeout: 30000 }); const listed = await page.evaluate(n => document.querySelector('#hbRmine').innerText.toLowerCase().includes(n.toLowerCase()), name); const sh = await shot(page);
       await page.click('[data-rdel]'); await page.waitForFunction(() => !document.querySelector('#hbRmine li'), null, { timeout: 20000 }); return { ok: listed, detail: 'saved, persisted after reload, deleted', page }; });
     // real account deletion with the page's own fresh token (the same call the profile screen makes)
     await step(P('ui.erase'), 'Account (UI session)', 'Deleting the account erases the cat: the old public link is gone' + T, async () => { const r = await page.evaluate(async api => { const t = await firebase.auth().currentUser.getIdToken(); const x = await fetch(api + '/hub/social/account/delete', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Najda-Token': t }, body: JSON.stringify({ confirm: 'DELETE' }) }); const j = await x.json(); try { await firebase.auth().currentUser.delete(); } catch (e) { } return j; }, 'https://najda-api-staging.najda-cats.workers.dev'); let gone = false; if (link) { const p2 = await ctx.newPage(); await p2.goto(link, { waitUntil: 'domcontentloaded' }); await p2.waitForFunction(() => /غير متاحة/.test(document.body.innerText), null, { timeout: 20000 }).then(() => { gone = true; }).catch(() => {}); } return { ok: r.ok === true && gone, detail: `erase ok=${r.ok}, public link gone=${gone}` }; });

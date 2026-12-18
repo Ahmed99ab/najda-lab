@@ -7,7 +7,7 @@ import { PV } from './preview.mjs';
 const SZ = { width: 480, height: 900 };
 async function rec(browser, id, fn, { staging = false, lang = 'en', mode = 'dark', signed = false } = {}) {
   const dir = path.join(OUT, 'video', '_tmp-' + id);
-  const ctx = await browser.newContext({ viewport: staging ? { width: 390, height: 844 } : SZ, recordVideo: { dir, size: staging ? { width: 390, height: 844 } : SZ }, deviceScaleFactor: 1, colorScheme: mode, locale: lang === 'ar' ? 'ar-SA' : 'en-US' });
+  const ctx = await browser.newContext({ viewport: staging ? { width: 390, height: 844 } : { width: 390, height: 900 }, recordVideo: { dir, size: staging ? { width: 390, height: 844 } : { width: 390, height: 900 } }, deviceScaleFactor: 1, colorScheme: mode, locale: lang === 'ar' ? 'ar-SA' : 'en-US' });
   const page = await ctx.newPage(); const out = { id, lang, mode, frames: [], notes: {}, error: null };
   const frame = async (label) => { out.frames.push({ label, file: await saveAsset(await page.screenshot({ type: 'jpeg', quality: 55, animations: 'disabled' })) }); };
   try {
@@ -69,9 +69,9 @@ export async function partVideo(browser, { log }) {
   }
   res.videos.push(await rec(browser, 'staging-report-search', async ({ page, frame }) => {
     await page.addInitScript(() => { try { localStorage.setItem('najda-language', 'ar'); } catch { } });
-    await page.goto(STAGING + '/?ux2=off', { waitUntil: 'load' }); await sleep(2500); await frame('website landing');
-    await page.locator('[data-tab="report"]').first().click({ timeout: 4000 }).catch(() => {}); await sleep(1200); await frame('report sheet');
-    await page.keyboard.press('Escape'); await page.goto(STAGING + '/hub', { waitUntil: 'load' }); await sleep(2500); await frame('hub discover');
+    await page.goto(STAGING + '/', { waitUntil: 'load' }); await sleep(4000); await frame('website root (unified Beacon experience)');
+    await page.goto(STAGING + '/hub/cats', { waitUntil: 'load' }); await sleep(3500); await frame('Najda Cats page');
+    await page.goto(STAGING + '/hub', { waitUntil: 'load' }); await sleep(2500); await frame('hub discover');
     await page.evaluate(() => { const i = document.querySelector('#hbQ') || (document.querySelector('button[aria-label="بحث"]')?.click(), document.querySelector('#hbQ')); if (i) { i.value = 'قط أبيض الرياض'; i.dispatchEvent(new Event('input', { bubbles: true })); i.closest('form').dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })); } });
     await sleep(3500); await page.evaluate(() => document.querySelectorAll('.hb-card,.hb-pet').forEach(c => { if (!/sd-/.test(c.dataset.id || '')) c.style.filter = 'blur(7px)'; })); await frame('hub search results');
   }, { staging: true, lang: 'ar' }));
