@@ -1,8 +1,13 @@
 {
- "head": "17cca9b",
+ "head": "03655b2",
  "designHead": "7bb6c27",
- "generatedAt": "2026-12-18T13:38:53.967Z",
+ "generatedAt": "2026-12-18T13:42:38.975Z",
  "versions": [
+  {
+   "id": "03655b2",
+   "at": "2026-12-18T16:41:51+03:00",
+   "subject": "preview: touch-target minimums"
+  },
   {
    "id": "17cca9b",
    "at": "2026-12-18T16:37:56+03:00",
@@ -197,11 +202,6 @@
    "id": "f929df7",
    "at": "2026-12-14T22:53:55+03:00",
    "subject": "lab: preview — Network labels follow language"
-  },
-  {
-   "id": "9c2ca1c",
-   "at": "2026-12-14T22:52:35+03:00",
-   "subject": "lab: preview — Najda Network (Radar, Matches, Deals, Live, Discussions, Communities), permanent links"
   }
  ],
  "builds": [
