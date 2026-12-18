@@ -1,6 +1,6 @@
 {
   "journey": "clinics-ar",
-  "inputSHA256": "6cf861a0ce049f3578ea000e9c3e50b6271988fd21d6f88cc34cd93af2407d11",
+  "inputSHA256": "fb69aaedcb425689273e560f975936e349c1c5784e3f98c1edf2757efb82dbe2",
   "frameworkSHA256": {
     "build.py": "8d9ccd248e270bb6d97f41732635c24543ead437f17a76c6c1dedfadfae557c0",
     "journey.js": "deba79ef16ac554ab476c29f89136f3a82c22cb3417254fe1d431e6239d082c8",

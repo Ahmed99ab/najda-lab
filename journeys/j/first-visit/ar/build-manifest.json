@@ -1,6 +1,6 @@
 {
   "journey": "first-visit-ar",
-  "inputSHA256": "9b8159a9554ab4bb3be47c7212a8cd818f37482ebbb586608248b616a39c081e",
+  "inputSHA256": "fec5e9e52c8f5610b5b50cccbba05c2c0da0fedd24372e2da9ccecd95f22b9be",
   "frameworkSHA256": {
     "build.py": "8d9ccd248e270bb6d97f41732635c24543ead437f17a76c6c1dedfadfae557c0",
     "journey.js": "deba79ef16ac554ab476c29f89136f3a82c22cb3417254fe1d431e6239d082c8",
