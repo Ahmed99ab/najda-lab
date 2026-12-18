@@ -1,6 +1,6 @@
 {
   "journey": "emergency-en",
-  "inputSHA256": "6434e7f77f8c8a9a4f64718bc95e57774334570375cacd4e799dc920fc71f011",
+  "inputSHA256": "e9ed7838d821088614dba8f9bb30d54c04c7f786b846ff176bb66a7b2ae1ef17",
   "frameworkSHA256": {
     "build.py": "8d9ccd248e270bb6d97f41732635c24543ead437f17a76c6c1dedfadfae557c0",
     "journey.js": "deba79ef16ac554ab476c29f89136f3a82c22cb3417254fe1d431e6239d082c8",
