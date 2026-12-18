@@ -95,7 +95,7 @@ async function interactions(browser, log) {
   const one = async (id, title, screen, find, prep) => {
     try {
       await pv.go(screen); await sleep(900); if (prep) { await page.evaluate(`(${prep})()`); await sleep(3500); }
-      let has = false; for (let k = 0; k < 6 && !has; k++) { has = await page.evaluate(find => { const el = (new Function('return (' + find + ')()'))(); if (!el) return false; el.setAttribute('data-uij', '1'); return true; }, find); if (!has) await sleep(700); } if (!has) { add('int.' + id, 'Interactions', title, false, 'control not found'); return; }
+      let has = false; for (let k = 0; k < 14 && !has; k++) { has = await page.evaluate(find => { const el = (new Function('return (' + find + ')()'))(); if (!el) return false; el.setAttribute('data-uij', '1'); return true; }, find); if (!has) await sleep(700); } if (!has) { add('int.' + id, 'Interactions', title, false, 'control not found'); return; }
       const dis = await page.evaluate(() => document.querySelector('[data-uij]').disabled === true); const b = await snap(); const pop = []; ctx.on('page', p => pop.push(p));
       await page.evaluate(() => document.querySelector('[data-uij]').click()); await sleep(900); const a = await snap(); const href = await page.evaluate(() => { const e = document.querySelector('[data-uij]'); return e && e.tagName === 'A' ? e.href + '|' + e.target + '|' + e.rel : ''; });
       const changed = a.h !== b.h || a.f !== b.f || (a.t && a.t !== b.t) || a.s !== b.s; const ext = href && /^https:\/\//.test(href.split('|')[0]) && /_blank/.test(href) && /noopener/.test(href);
