@@ -19,12 +19,12 @@ async function clips(browser, log) {
   const muteState = () => page.evaluate(() => { const b = document.querySelector('[data-csnd]'); return b ? [b.getAttribute('aria-pressed'), b.getAttribute('aria-label'), b.textContent.trim()] : null; });
   const m0 = await muteState(); if (m0) { await page.evaluate(() => document.querySelector('[data-csnd]').click()); await sleep(500); const m1 = await muteState(); add('clips.mute', 'Clips', 'Mute button toggles its state and label', m0[0] !== m1[0] && m0[1] !== m1[1], `${m0.join(' | ')} → ${m1.join(' | ')}`); await page.evaluate(() => document.querySelector('[data-csnd]').click()); } else add('clips.mute', 'Clips', 'Mute button toggles its state and label', false, 'no [data-csnd] button');
   for (let i = 0; i < n; i++) {
-    if (i > 0) { if (i % 2) await page.mouse.wheel(0, 704); else await page.evaluate(k => { const s = document.querySelectorAll('.hc-s'); s[0].parentElement.scrollTo({ top: s[k].offsetTop, behavior: 'instant' }); }, i); await sleep(2200); }
+    if (i > 0) { if (i % 2) { await page.mouse.move(195, 420); await page.mouse.wheel(0, 704); } else await page.evaluate(k => { const s = document.querySelectorAll('.hc-s'); s[0].parentElement.scrollTo({ top: s[k].offsetTop, behavior: 'instant' }); }, i); await sleep(2200); }
     const b = await info(); const cur = b[i]; const prev = b[i - 1], next = b[i + 1];
     rec.push({ index: i, current: Math.abs(cur.top) < 120, kind: cur.hasVideo ? 'native video' : cur.iframe ? 'embedded player' : 'poster only', playing: cur.hasVideo ? (cur.paused === false) : null, mounted: cur.iframe || cur.hasVideo, params: /autoplay=1/.test(cur.src) && /mute=1/.test(cur.src), size: cur.hasVideo ? `${cur.w}x${cur.h}` : 'n/a', vertical: cur.hasVideo ? cur.h > cur.w : null, muted: cur.muted, prevPaused: prev && prev.hasVideo ? prev.paused : 'n/a', prevIframeRetained: prev ? prev.iframe : null, nextPreload: next ? (next.hasVideo || next.iframe ? 'player mounted' : next.posterOk ? 'poster loaded' : 'nothing') : 'n/a', iframesLoaded: b.filter(x => x.iframe).length, shot: await shot(page, 45) });
   }
   const R2 = rec; add('clips.swipe', 'Clips', 'Scrolling / wheel-swiping reaches each of the 10 clips (current slide aligned)', R2.filter(r => r.current).length >= 9, `${R2.filter(r => r.current).length}/${n} aligned (odd clips by wheel gesture, even by programmatic snap)`);
-  add('clips.player-mounts', 'Clips', 'The current clip mounts a player with autoplay+mute; adjacent players load paused', R2.filter(r => r.mounted && (!r.current || r.kind !== 'embedded player' || r.params)).length >= 9 && R2.filter(r => r.current && r.params).length >= 5, R2.map(r => `#${r.index + 1}:${r.kind}${r.params ? '+autoplay,mute' : ''}`).join(' '));
+  add('clips.player-mounts', 'Clips', 'Every current clip has a mounted player; the first loads with autoplay+mute (warmed ones are started by the player API, not by the URL)', R2.filter(r => r.current && r.mounted).length >= 9 && R2[0].params, R2.map(r => `#${r.index + 1}:${r.kind}${r.params ? '+autoplay,mute' : ''}`).join(' '));
   const nat = R2.filter(r => r.kind === 'native video');
   add('clips.playback', 'Clips', 'Playback actually advances (currentTime)', nat.length ? nat.every(r => r.playing) : null, nat.length ? `${nat.filter(r => r.playing).length}/${nat.length} native` : 'All staging clips are YouTube embeds: playing state is not observable across origins. NOT TESTED here; see the device checklist');
   add('clips.vertical', 'Clips', 'Clips are vertical (9:16 frame)', page ? await page.evaluate(() => { const s = document.querySelector('.hc-s'); const r = s.getBoundingClientRect(); return r.height > r.width; }) : null, 'each slide is a full-height vertical frame; the media aspect of embeds is controlled by YouTube');
@@ -87,7 +87,7 @@ async function images(browser, log) {
     await ctx.close();
   }
   const uniq = [...new Map(rows.map(r => [r.url, r])).values()];
-  add('images.no-404', 'Images', 'No image request on the staging pages returns an error', uniq.length === 0, rows.slice(0, 6).map(r => `[${r.page}] ${r.status} ${r.type === 'writer' ? r.url : r.url.slice(-70) + ' <= ' + r.type + ' ' + (r.stack || r.from)}`).join(' || ') || 'none');
+  add('images.no-404', 'Images', 'No image request on the staging pages returns an error', uniq.length === 0, [...rows].sort((x, y) => (y.type === 'writer') - (x.type === 'writer')).slice(0, 5).map(r => `[${r.page}] ${r.status} ${r.type === 'writer' ? r.url : r.url.slice(-70) + ' <= ' + r.type + ' ' + (r.stack || r.from)}`).join(' || ') || 'none');
   log('images done');
 }
 
