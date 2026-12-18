@@ -1,6 +1,6 @@
 {
   "journey": "clips-en",
-  "inputSHA256": "d36a334ad3763cf8e2200628cccc9fae9d160ea4392fb235f1b8e42a891dd73e",
+  "inputSHA256": "3deddce60ed8fdf9abc5352b97e928f2cf8cd39a7dd59e718367736cf2466861",
   "frameworkSHA256": {
     "build.py": "8d9ccd248e270bb6d97f41732635c24543ead437f17a76c6c1dedfadfae557c0",
     "journey.js": "deba79ef16ac554ab476c29f89136f3a82c22cb3417254fe1d431e6239d082c8",
